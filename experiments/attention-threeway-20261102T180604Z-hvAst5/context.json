@@ -1,0 +1,49 @@
+{
+  "started_at_utc": "2026-11-02T18:06:06.373483+00:00",
+  "cwd": "/ocean/projects/cis260267p/cliu68/11868-final-project",
+  "hostname": "v002.ib.bridges2.psc.edu",
+  "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+  "slurm_job_id": "50131454",
+  "cuda_visible_devices": "0",
+  "source_sha256": {
+    "benchmark_attention_forward.py": "11b5a56ec24e20e0bd862adb81aa06047de4bb3188ae11397e49b1cc39eaaca6",
+    "check_attention_benchmark.py": "73c4d884bc1f557511cea4fccb2188cecfac44ce7012c132fa71054c2eba5af3",
+    "run_attention_threeway.sh": "fc581a241470aa9b8547b505deb4c4993f294edc78255e36e6f72628a6256e8f",
+    "ATTENTION_FORWARD_BENCHMARK.md": "76d4cf3d300c7f75e6f0bb32f60f4722ec00b5d89cc31c0262007da6e2f95cda"
+  },
+  "git_head": {
+    "exit_code": 0,
+    "output": "ba13f11946e919d08e5ec83c13021d7e413ed733"
+  },
+  "git_status": {
+    "exit_code": 0,
+    "output": "## chen/flash-attention...origin/chen/flash-attention\n?? compile_flash_attention.sh\n?? experiments/\n?? minitorch.egg-info/\n?? minitorch/__pycache__/\n?? minitorch/cuda_kernels/\n?? project/__pycache__/\n?? src/flash_attention.cu\n?? src/flash_attention_forward.cu\n?? workdir_vocab10000_lr0.02_embd256/"
+  },
+  "nvcc": {
+    "exit_code": 0,
+    "output": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2024 NVIDIA Corporation\nBuilt on Tue_Feb_27_16:19:38_PST_2024\nCuda compilation tools, release 12.4, V12.4.99\nBuild cuda_12.4.r12.4/compiler.33961263_0"
+  },
+  "gpu": {
+    "exit_code": 0,
+    "output": "Tesla V100-SXM2-32GB, 580.178.04"
+  },
+  "planned_sweeps": {
+    "batch_1": [
+      39,
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "batch_128": [
+      39,
+      64,
+      128,
+      256,
+      512
+    ]
+  },
+  "warmup_per_method": 3,
+  "repeats_per_method": 12
+}

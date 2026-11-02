@@ -3,6 +3,7 @@
 
 import argparse
 import csv
+import ctypes
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -18,7 +19,14 @@ import traceback
 
 
 ROOT = Path(__file__).resolve().parents[1]
-METHODS = ("unfused", "flash")
+METHODS = ("unfused", "fused", "flash")
+ORDERS = (
+    ("unfused", "fused", "flash"), ("fused", "flash", "unfused"),
+    ("flash", "unfused", "fused"), ("flash", "fused", "unfused"),
+    ("fused", "unfused", "flash"), ("unfused", "flash", "fused"),
+)
+RATIOS = (("unfused", "fused"), ("unfused", "flash"), ("fused", "flash"))
+COMPARISONS = ("fused_vs_unfused", "flash_vs_unfused")
 SOURCE_FILES = (
     "experiments/benchmark_attention_forward.py",
     "experiments/test_flash_attention_forward.py",
@@ -26,11 +34,24 @@ SOURCE_FILES = (
     "minitorch/modules_transfomer.py", "minitorch/cuda_kernel_ops.py",
     "minitorch/tensor.py", "minitorch/tensor_data.py",
     "minitorch/tensor_functions.py", "minitorch/tensor_ops.py",
-    "minitorch/nn.py", "src/combine.cu",
+    "minitorch/nn.py", "src/combine.cu", "src/softmax_kernel.cu",
+    "src/includes/block_reduce.h", "src/includes/kernels.h",
     "minitorch/cuda_kernels/combine.so",
     "minitorch/cuda_kernels/softmax_kernel.so",
     "minitorch/cuda_kernels/layernorm_kernel.so",
 )
+
+
+def validate_case_shape(case):
+    b, h, n, d = case["shape"]
+    if n > 1024:
+        raise ValueError("Existing fused softmax supports sequence lengths up to 1024")
+    if b > 65535:
+        raise ValueError("Existing fused softmax requires batch size <= 65535")
+    if b * h > 65535:
+        raise ValueError("Existing matrix multiplication requires batch * heads <= 65535")
+    if b * h * n * n * 4 > 2**31 - 1:
+        raise ValueError("Existing fused softmax score byte count exceeds signed int32")
 
 
 def suite_cases(suite, sweep_batch_size=1, lengths=None):
@@ -52,11 +73,13 @@ def suite_cases(suite, sweep_batch_size=1, lengths=None):
         cases.extend({"name": f"{prefix}length_{n}", "group": "sweep",
                       "shape": [sweep_batch_size, 8, n, 32], "causal": True}
                      for n in lengths)
+    for case in cases:
+        validate_case_shape(case)
     return cases
 
 
 def method_order(index):
-    return METHODS if index % 2 == 0 else METHODS[::-1]
+    return ORDERS[index % len(ORDERS)]
 
 
 def timing_summary(samples, expected_count):
@@ -70,13 +93,20 @@ def timing_summary(samples, expected_count):
 
 
 def finalize_case(case, repeats):
-    if case.get("correctness", {}).get("status") != "passed":
+    correctness = case.get("correctness", {})
+    if correctness.get("status") != "passed" or any(
+        correctness.get("comparisons", {}).get(name, {}).get("status") != "passed"
+        for name in COMPARISONS
+    ):
         raise ValueError("Correctness must pass before reporting speedup")
     timing = {name: timing_summary(case["samples_ms"][name], repeats) for name in METHODS}
-    speedup = timing["unfused"]["median_ms"] / timing["flash"]["median_ms"]
-    if not math.isfinite(speedup) or speedup <= 0:
-        raise ValueError("Invalid speedup")
-    case.update(timing=timing, speedup_unfused_over_flash=speedup, status="passed")
+    ratios = {}
+    for numerator, denominator in RATIOS:
+        ratio = timing[numerator]["median_ms"] / timing[denominator]["median_ms"]
+        if not math.isfinite(ratio) or ratio <= 0:
+            raise ValueError("Invalid speedup")
+        ratios[f"speedup_{numerator}_over_{denominator}"] = ratio
+    case.update(timing=timing, status="passed", **ratios)
 
 
 def measure_call(call, synchronize):
@@ -102,17 +132,17 @@ def fingerprint(path):
 
 
 def result_table(report):
-    lines = ["| Case | B | H | N | D | Unfused ms | Flash ms | Unfused / Flash | Status |",
-             "|---|---:|---:|---:|---:|---:|---:|---:|---|"]
+    lines = ["| Case | B | H | N | D | Unfused ms | Fused ms | Flash ms | Unfused / Fused | Unfused / Flash | Fused / Flash | Status |",
+             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
     for case in report["cases"]:
         b, h, n, d = case["shape"]
         if case["status"] == "passed":
-            old = f"{case['timing']['unfused']['median_ms']:.4f}"
-            new = f"{case['timing']['flash']['median_ms']:.4f}"
-            ratio = f"{case['speedup_unfused_over_flash']:.3f}x"
+            times = [f"{case['timing'][method]['median_ms']:.4f}" for method in METHODS]
+            ratios = [f"{case[f'speedup_{a}_over_{b}']:.3f}x" for a, b in RATIOS]
         else:
-            old = new = ratio = "—"
-        lines.append(f"| {case['name']} | {b} | {h} | {n} | {d} | {old} | {new} | {ratio} | {case['status']} |")
+            times = ratios = ["—"] * 3
+        values = " | ".join(times + ratios)
+        lines.append(f"| {case['name']} | {b} | {h} | {n} | {d} | {values} | {case['status']} |")
     return "\n".join(lines)
 
 
@@ -122,9 +152,10 @@ def write_reports(report, output_dir):
     temporary = output_dir / ".results.json.tmp"
     temporary.write_text(text, encoding="utf-8")
     temporary.replace(output_dir / "results.json")
-    fields = ["case", "group", "B", "H", "N", "D", "causal", "dtype", "status",
-              "unfused_median_ms", "flash_median_ms", "speedup_unfused_over_flash",
-              "unfused_min_ms", "unfused_max_ms", "flash_min_ms", "flash_max_ms", "error"]
+    fields = ["case", "group", "B", "H", "N", "D", "causal", "dtype", "status"]
+    fields += [f"{method}_{metric}" for method in METHODS
+               for metric in ("median_ms", "min_ms", "max_ms")]
+    fields += [f"speedup_{a}_over_{b}" for a, b in RATIOS] + ["error"]
     with (output_dir / "results.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
@@ -136,18 +167,92 @@ def write_reports(report, output_dir):
                 for method in METHODS:
                     for metric in ("median_ms", "min_ms", "max_ms"):
                         row[f"{method}_{metric}"] = case["timing"][method][metric]
-                row["speedup_unfused_over_flash"] = case["speedup_unfused_over_flash"]
+                for a, b in RATIOS:
+                    key = f"speedup_{a}_over_{b}"
+                    row[key] = case[key]
             writer.writerow(row)
     notes = ("Times are median wall-clock milliseconds per complete forward call. "
-             "Both paths start with prepared CPU inputs and end with contiguous CPU [B,N,H*D] outputs.\n\n"
+             "All three paths start with prepared CPU inputs and end with contiguous CPU [B,N,H*D] outputs.\n\n"
              "Allocation, CPU/GPU transfers, causal masking and output merging are included. "
              "Input preparation, initialization, validation, Q/K/V projections, backward and training are excluded.\n\n"
-             "A ratio above 1 means Flash is faster; below 1 means it is slower. "
-             "Compare the two methods within each row. Compare length trends only across rows with the same batch size. "
+             "Each ratio divides the first method's median by the second method's median; above 1 means the second is faster. "
+             "Compare methods within each row. Compare length trends only across rows with the same batch size. "
              "These are not isolated kernel timings or a full-training speedup. Peak memory is not measured.\n")
     (output_dir / "results.md").write_text(
         f"# Attention forward benchmark\n\nStatus: {report['status']}\n\n"
         + result_table(report) + "\n\n" + notes, encoding="utf-8")
+
+
+class SharedPrimaryContext:
+    """Keep PyCUDA and the existing PyTorch stream on the same context."""
+
+    def __init__(self, cuda, torch):
+        self.cuda, self.torch = cuda, torch
+        self.primary = None
+        self.pushed = False
+        self.driver = ctypes.CDLL("libcuda.so.1")
+        for name, args in (
+            ("cuCtxGetCurrent", [ctypes.POINTER(ctypes.c_void_p)]),
+            ("cuCtxGetDevice", [ctypes.POINTER(ctypes.c_int)]),
+            ("cuStreamGetCtx", [ctypes.c_void_p, ctypes.POINTER(ctypes.c_void_p)]),
+        ):
+            function = getattr(self.driver, name)
+            function.argtypes, function.restype = args, ctypes.c_int
+        original = cuda.Context.get_current()
+        if original is None:
+            raise RuntimeError("No CUDA context. Run inside your allocated GPU job.")
+        ordinal = ctypes.c_int()
+        self.call("cuCtxGetDevice", ctypes.byref(ordinal))
+        self.device_ordinal = ordinal.value
+        try:
+            self.primary = original.get_device().retain_primary_context()
+            self.primary.push()
+            self.pushed = True
+            self.handle = self.current_handle()
+            # Initialize the stream used by the existing fused wrapper before timing.
+            torch.cuda.set_device(self.device_ordinal)
+            torch.cuda.init()
+            self.check()
+        except BaseException:
+            self.close()
+            raise
+
+    def call(self, name, *args):
+        status = getattr(self.driver, name)(*args)
+        if status != 0:
+            raise RuntimeError(f"{name} failed with CUDA driver status {status}")
+
+    def current_handle(self):
+        handle = ctypes.c_void_p()
+        self.call("cuCtxGetCurrent", ctypes.byref(handle))
+        if handle.value is None:
+            raise RuntimeError("No active CUDA driver context")
+        return handle.value
+
+    def check(self):
+        if self.current_handle() != self.handle:
+            raise RuntimeError("CUDA context changed during the three-way benchmark")
+        if self.torch.cuda.current_device() != self.device_ordinal:
+            raise RuntimeError("PyTorch selected a different CUDA device")
+        stream = self.torch.cuda.current_stream().cuda_stream
+        owner = ctypes.c_void_p()
+        self.call("cuStreamGetCtx", ctypes.c_void_p(stream), ctypes.byref(owner))
+        if owner.value != self.handle or self.current_handle() != self.handle:
+            raise RuntimeError("The fused stream does not share the active primary context")
+
+    def close(self):
+        if self.primary is None:
+            return
+        primary, self.primary = self.primary, None
+        try:
+            if self.pushed:
+                try:
+                    self.cuda.Context.synchronize()
+                finally:
+                    self.cuda.Context.pop()
+                    self.pushed = False
+        finally:
+            primary.detach()
 
 
 class CudaRuntime:
@@ -164,27 +269,39 @@ class CudaRuntime:
         import minitorch
         from minitorch.cuda_kernel_ops import CudaKernelOps
         import pycuda.driver as cuda
+        import torch
         from experiments import test_flash_attention_forward as flash
 
-        context = cuda.Context.get_current()
-        if context is None:
-            raise RuntimeError("No CUDA context. Run inside your allocated GPU job.")
-        device = context.get_device()
-        # Use only the host API in the current PyCUDA context.
-        flash.np = np
-        self.api = flash.FlashAttention(library)
-        self.np, self.mt, self.cuda = np, minitorch, cuda
-        self.backend = minitorch.TensorBackend(CudaKernelOps)
-        self.environment = {
-            "numpy": np.__version__, "gpu": device.name(),
-            "compute_capability": list(device.compute_capability()),
-            "gpu_total_memory_bytes": device.total_memory(),
-            "cuda_driver_version": cuda.get_driver_version(),
-            "driver_query": command_output(["nvidia-smi", "--query-gpu=name,driver_version", "--format=csv,noheader"]),
-            "nvcc": command_output(["nvcc", "--version"]),
-            "cuda_context": "Existing MiniTorch/PyCUDA context; no torch.cuda operations",
-            "baseline_max_reduce_module": sys.modules["minitorch.nn"].max_reduce.__module__,
-        }
+        self.context = SharedPrimaryContext(cuda, torch)
+        try:
+            device = cuda.Context.get_device()
+            flash.np = np
+            self.api = flash.FlashAttention(library)
+            self.np, self.mt, self.cuda = np, minitorch, cuda
+            self.backend = minitorch.TensorBackend(CudaKernelOps)
+            self.environment = {
+                "numpy": np.__version__, "torch": torch.__version__, "gpu": device.name(),
+                "compute_capability": list(device.compute_capability()),
+                "gpu_total_memory_bytes": device.total_memory(),
+                "cuda_driver_version": cuda.get_driver_version(),
+                "driver_query": command_output(["nvidia-smi", "--query-gpu=name,driver_version", "--format=csv,noheader"]),
+                "nvcc": command_output(["nvcc", "--version"]),
+                "cuda_context": "Shared active primary context for all three methods; original autoinit context retained until process exit",
+                "cuda_context_handle": hex(self.context.handle),
+                "cuda_device_ordinal": self.context.device_ordinal,
+                "fused_torch_stream": int(torch.cuda.current_stream().cuda_stream),
+                "context_stream_match_checked": True,
+                "baseline_max_reduce_module": sys.modules["minitorch.nn"].max_reduce.__module__,
+            }
+        except BaseException:
+            self.close()
+            raise
+
+    def check_context(self):
+        self.context.check()
+
+    def close(self):
+        self.context.close()
 
     def prepare(self, case, seed):
         np, mt = self.np, self.mt
@@ -197,12 +314,16 @@ class CudaRuntime:
         k_transposed = k.permute(0, 1, 3, 2)
         if any(t.requires_grad() for t in (q, k_transposed, v)):
             raise RuntimeError("Benchmark inputs must not require gradients")
-        module = mt.MultiHeadAttention(n_embd=h*d, n_head=h, causal=case["causal"],
-                                      p_dropout=0.0, backend=self.backend, use_fused_kernel=False)
-        module.eval()
+        modules = {
+            name: mt.MultiHeadAttention(n_embd=h*d, n_head=h, causal=case["causal"],
+                                       p_dropout=0.0, backend=self.backend, use_fused_kernel=fused)
+            for name, fused in (("unfused", False), ("fused", True))
+        }
+        for module in modules.values():
+            module.eval()
 
-        def unfused():
-            output = module.self_attention(q, k_transposed, v)
+        def minitorch_call(name):
+            output = modules[name].self_attention(q, k_transposed, v)
             if output.requires_grad() or not output._tensor.is_contiguous():
                 raise RuntimeError("Expected a contiguous forward-only baseline output")
             # to_numpy() would launch an extra CUDA copy in this repository.
@@ -219,14 +340,23 @@ class CudaRuntime:
                     raise AssertionError(f"Unexpected {name} output shape or dtype")
                 if not value.flags.c_contiguous or not np.isfinite(value).all():
                     raise AssertionError(f"Invalid {name} output")
-            error = np.abs(outputs["flash"].astype(np.float64) - outputs["unfused"])
-            limit = 2e-4 + 2e-4 * np.abs(outputs["unfused"].astype(np.float64))
-            metrics = {"status": "passed", "max_abs_error": float(error.max()),
-                       "max_tolerance_ratio": float((error / limit).max()),
+            reference = outputs["unfused"].astype(np.float64)
+            limit = 2e-4 + 2e-4 * np.abs(reference)
+            comparisons = {}
+            for method in ("fused", "flash"):
+                error = np.abs(outputs[method].astype(np.float64) - reference)
+                comparisons[f"{method}_vs_unfused"] = {
+                    "status": "passed" if np.all(error <= limit) else "failed",
+                    "max_abs_error": float(error.max()),
+                    "max_tolerance_ratio": float((error / limit).max()),
+                }
+            metrics = {"status": "passed", "comparisons": comparisons,
+                       "max_abs_error": max(x["max_abs_error"] for x in comparisons.values()),
+                       "max_tolerance_ratio": max(x["max_tolerance_ratio"] for x in comparisons.values()),
                        "atol": 2e-4, "rtol": 2e-4,
                        "reference": "Existing MiniTorch unfused FP32 self_attention"}
-            if np.any(error > limit):
-                raise AssertionError(f"Outputs disagree: {metrics}")
+            if any(x["status"] != "passed" for x in comparisons.values()):
+                metrics["status"] = "failed"
             for i, (array, tensor) in enumerate(zip(arrays, tensors)):
                 if hashlib.sha256(array.tobytes()).hexdigest() != initial_hashes[i]:
                     raise AssertionError("Flash path modified an input")
@@ -234,14 +364,21 @@ class CudaRuntime:
                     raise AssertionError("Baseline path modified an input")
             return metrics
 
-        return {"unfused": unfused, "flash": flash}, validate, self.cuda.Context.synchronize
+        calls = {"unfused": lambda: minitorch_call("unfused"),
+                 "fused": lambda: minitorch_call("fused"), "flash": flash}
+        return calls, validate, self.cuda.Context.synchronize
 
 
 def run_case(runtime, case, warmup, repeats, seed):
     case.update(status="running", seed=seed, samples_ms={name: [] for name in METHODS},
                 measurement_order=[], correctness_checks=0)
     calls, validate, synchronize = runtime.prepare(case, seed)
-    outputs = {name: calls[name]() for name in METHODS}
+    check_context = getattr(runtime, "check_context", lambda: None)
+    outputs = {}
+    for name in METHODS:
+        check_context()
+        outputs[name] = calls[name]()
+        check_context()
     synchronize()
     case["correctness"] = validate(outputs)
     if case["correctness"].get("status") != "passed":
@@ -250,15 +387,19 @@ def run_case(runtime, case, warmup, repeats, seed):
     del outputs
     for index in range(warmup):
         for name in method_order(index):
+            check_context()
             output = calls[name]()
             synchronize()
+            check_context()
             del output
     for index in range(repeats):
         outputs = {}
         order = method_order(index)
         case["measurement_order"].append(list(order))
         for name in order:
+            check_context()
             output, elapsed_ms = measure_call(calls[name], synchronize)
+            check_context()
             # Reject invalid samples before they can enter a JSON report.
             timing_summary([elapsed_ms], 1)
             case["samples_ms"][name].append(elapsed_ms)
@@ -270,6 +411,9 @@ def run_case(runtime, case, warmup, repeats, seed):
         case["correctness_checks"] += 1
         for key in ("max_abs_error", "max_tolerance_ratio"):
             case["correctness"][key] = max(case["correctness"][key], checked[key])
+            for comparison in COMPARISONS:
+                current = case["correctness"]["comparisons"][comparison]
+                current[key] = max(current[key], checked["comparisons"][comparison][key])
         del output, outputs
     finalize_case(case, repeats)
 
@@ -283,7 +427,8 @@ def main(argv=None, runtime_factory=None):
     parser.add_argument("--output-dir", type=Path, help="Create a new directory; never reuse one")
     parser.add_argument("--library", type=Path, default=ROOT / "minitorch/cuda_kernels/flash_attention_forward.so")
     parser.add_argument("--warmup", type=int, default=3)
-    parser.add_argument("--repeats", type=int, default=10)
+    parser.add_argument("--repeats", type=int, default=12,
+                        help="Use a multiple of 6 for balanced three-method ordering")
     parser.add_argument("--seed", type=int, default=11111)
     args = parser.parse_args(argv)
     if args.warmup < 1 or args.repeats < 2 or args.seed < 0:
@@ -306,6 +451,8 @@ def main(argv=None, runtime_factory=None):
         return 2
     report = {
         "status": "running", "started_at_utc": datetime.now(timezone.utc).isoformat(),
+        "schema_version": 2, "methods": list(METHODS),
+        "ordering_balanced": args.repeats % len(ORDERS) == 0,
         "command": sys.argv if argv is None else [str(Path(__file__)), *argv],
         "suite": args.suite, "seed": args.seed, "warmup_per_method": args.warmup,
         "sweep_batch_size": args.sweep_batch_size,
@@ -323,17 +470,18 @@ def main(argv=None, runtime_factory=None):
         "timing_scope": {
             "clock": "perf_counter_ns wall time; synchronize before start and before stop",
             "inputs": "Prepared CPU tensors for MiniTorch and contiguous CPU NumPy arrays for Flash; identical FP32 values",
-            "outputs": "Contiguous CPU NumPy [B,N,H*D]; both paths merge attention heads inside the timer",
+            "outputs": "Contiguous CPU NumPy [B,N,H*D]; all three paths merge attention heads inside the timer",
             "included": ["Python call overhead", "output/intermediate allocation", "H2D/D2H copies", "attention math", "causal masking", "head merge", "ending synchronization"],
-            "excluded": ["imports and initialization", "input generation and native input wrappers", "K transpose view setup", "warmup", "correctness checks", "QKV/output projections", "dropout", "autograd and backward", "training"],
-            "ordering": "Alternate unfused-first and flash-first for each paired repetition",
-            "summary": "Median per method; speedup = unfused median / Flash median",
+            "excluded": ["imports and initialization", "input generation and native input wrappers", "K transpose view setup", "warmup", "correctness and context checks", "QKV/output projections", "dropout", "autograd and backward", "training"],
+            "ordering": "Cycle all six permutations; positions and pair precedence balance every six repetitions",
+            "summary": "Median per method; ratios = unfused/fused, unfused/Flash, fused/Flash",
             "memory": "Peak memory not measured; allocations are included in wall time",
         },
     }
     write_reports(report, output_dir)
     print(f"Reports: {output_dir}", flush=True)
     active = None
+    runtime = None
     code = 1
     try:
         runtime = (runtime_factory or CudaRuntime)(library)
@@ -347,9 +495,8 @@ def main(argv=None, runtime_factory=None):
             offset = int.from_bytes(hashlib.sha256(case["name"].encode()).digest()[:4], "little")
             run_case(runtime, case, args.warmup, args.repeats, args.seed + offset)
             write_reports(report, output_dir)
-            print(f"PASS {case['name']}: unfused={case['timing']['unfused']['median_ms']:.4f} ms, "
-                  f"flash={case['timing']['flash']['median_ms']:.4f} ms, "
-                  f"ratio={case['speedup_unfused_over_flash']:.3f}x", flush=True)
+            times = ", ".join(f"{name}={case['timing'][name]['median_ms']:.4f} ms" for name in METHODS)
+            print(f"PASS {case['name']}: {times}", flush=True)
             active = None
         if not cases or any(case["status"] != "passed" for case in cases):
             raise RuntimeError("Not all selected cases completed")
@@ -362,9 +509,19 @@ def main(argv=None, runtime_factory=None):
         if active is not None:
             active.update(status="failed", error=report["error"])
             active.pop("timing", None)
-            active.pop("speedup_unfused_over_flash", None)
+            for a, b in RATIOS:
+                active.pop(f"speedup_{a}_over_{b}", None)
         print(report["error"], file=sys.stderr, flush=True)
     finally:
+        if runtime is not None and hasattr(runtime, "close"):
+            try:
+                runtime.close()
+            except Exception as exc:
+                cleanup_error = f"Cleanup failed: {type(exc).__name__}: {exc}"
+                report.update(status="failed", cleanup_error=cleanup_error)
+                report.setdefault("error", cleanup_error)
+                code = 1
+                print(cleanup_error, file=sys.stderr, flush=True)
         report["finished_at_utc"] = datetime.now(timezone.utc).isoformat()
         report["passed_cases"] = sum(case["status"] == "passed" for case in cases)
         write_reports(report, output_dir)

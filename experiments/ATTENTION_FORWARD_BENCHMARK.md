@@ -1,6 +1,140 @@
 # Attention 前向整体耗时对照
 
-`experiments/benchmark_attention_forward.py` 比较现有 MiniTorch 普通 `self_attention` 路径与独立 FlashAttention host 接口。两边使用同一组 CPU FP32 Q/K/V，均执行 causal attention，并返回合并多头后的 CPU NumPy 数组，形状为 `[B, N, H*D]`。
+当前 `experiments/benchmark_attention_forward.py` 在同一次运行中比较三条路径：MiniTorch 普通 `self_attention`、现有 fused `self_attention` 和独立 FlashAttention host 接口。三条路径使用相同 CPU FP32 Q/K/V、相同 causal 语义，并返回连续 CPU `[B,N,H*D]` 数组。
+
+**本轮三组对照已在 V100 上完成，11/11 个形状全部通过，整轮退出码为 0。** GPU 由用户申请并运行，助手核对结果后取回归档；没有运行新的训练或执行 commit/push。完整[三组结果表](attention-threeway-20261102T180604Z-hvAst5/summary.md)、[汇总 CSV](attention-threeway-20261102T180604Z-hvAst5/summary.csv)、[B1 原始报告](attention-threeway-20261102T180604Z-hvAst5/batch_1/results/results.json)和[B128 原始报告](attention-threeway-20261102T180604Z-hvAst5/batch_128/results/results.json)均已保存。
+
+准备阶段曾遇到登录节点项目 Python 读取标准库超时，系统 Python 3.6 的辅助检查也有一项因缺少 `perf_counter_ns` 失败。这些历史失败保留。随后用户在计算节点 `v002` 使用项目 Python 3.12.14，30 项 CPU 检查在 1.044 秒内全部通过，见[预检查日志](attention-threeway-20261102T180604Z-hvAst5/preflight.log)，并成功完成以下 GPU 实验；这不代表此前登录节点问题已经修复。
+
+## 最新三组结果
+
+固定 H=8、D=32、FP32、causal，三种时间均为完整前向调用的中位数，单位为毫秒。每条路径预热 3 次、测量 12 次；六种执行顺序各出现两次。
+
+| B | N | 普通 ms | Fused ms | Flash ms | 普通 / Fused | Fused / Flash |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 39 | 10.5595 | 8.1235 | 0.4764 | 1.300x | 17.051x |
+| 1 | 64 | 11.2923 | 8.9624 | 0.5083 | 1.260x | 17.633x |
+| 1 | 128 | 15.3999 | 12.0053 | 0.6090 | 1.283x | 19.714x |
+| 1 | 256 | 36.1370 | 27.6087 | 0.8122 | 1.309x | 33.993x |
+| 1 | 512 | 122.8875 | 92.1675 | 1.2250 | 1.333x | 75.239x |
+| 1 | 1024 | 515.5404 | 404.5580 | 2.1348 | 1.274x | 189.505x |
+| 128 | 39 | 122.0597 | 97.2202 | 6.5335 | 1.255x | 14.880x |
+| 128 | 64 | 307.8062 | 246.4551 | 11.5859 | 1.249x | 21.272x |
+| 128 | 128 | 1118.8104 | 904.7639 | 24.9886 | 1.237x | 36.207x |
+| 128 | 256 | 4107.5746 | 3285.7519 | 52.4424 | 1.250x | 62.654x |
+| 128 | 512 | 15345.5271 | 12107.2975 | 100.5854 | 1.267x | 120.368x |
+
+按各行中位数计算，现有 fused 比普通路径减少约 19%–25% 的耗时。B128/N512 从普通的 15.346 秒降到 fused 的 12.107 秒，而 Flash 为 0.100585 秒：Flash 相对普通为 152.562x，相对 fused 为 120.368x。fused 有收益，但局部 softmax 融合未消除两次矩阵乘法、完整分数矩阵以及算子之间的传输和分配。本结果仍包含这些整体调用开销，没有分别量化每个因素的贡献；不能解释为纯 kernel 或训练的加速比。
+
+11 个形状均通过输出一致性及输入未修改检查，每形状 13 轮验证（同一输入的首次与重复验证，共 143 轮，不是 143 组独立随机输入）。fused 对普通输出最大绝对误差为 `1.0132789611816406e-6`，Flash 对普通为 `1.1920928955078125e-6`，容差保持 `atol=rtol=2e-4`。已从原始样本复算中位数、范围、三个比值与执行顺序，JSON/CSV/汇总表一致。
+
+保留测量波动：132 轮配对中，fused 有 4 轮慢于普通（B1/N39 与 B1/N256 各两轮），但每个形状的中位数都更快；Flash 在全部 132 轮都快于 fused。B128/N39 的 Flash 有一次 17.544262 ms，其余样本影响由中位数减弱；B128/N512 的 Flash 范围为 99.235–101.376 ms。当前结论来自本次作业，不是跨作业统计结论。
+
+运行环境为作业 `50131454`、节点 `v002.ib.bridges2.psc.edu`、V100-SXM2-32GB、CUDA toolkit 12.4.99、驱动 580.178.04、Python 3.12.14、NumPy 2.3.5、torch 2.9.1+cu128。B1 记录跨度 UTC 18:06:06–18:07:45，B128 为 18:08:02–18:18:41；这些跨度包含初始化和校验，不是单次前向耗时。实际共享 primary context/stream 检查通过，普通 max reduction 来自 `minitorch.cuda_kernel_ops`。
+
+原始 22 个文件（147240 字节）已从 PSC 按原路径保存到 Mac 并逐字节核对 SHA-256，包括源码快照、环境、日志、退出码和结果；CSV 保留原始换行。原始报告及源码快照未因本次说明更新而改写。此前两组实验的 171.186x 等结果仍在下文单独保留；本轮同时重新测量三种方法，节点、上下文设置和测量顺序有变化，不将两轮差异称为 CUDA 源码优化或退化。
+
+## 本轮完整运行
+
+入口 `bash experiments/run_attention_threeway.sh` 依次完成以下两个扫描，共 11 个形状，每个形状都重新测量三条路径：
+
+| batch size | 序列长度 N | H | D |
+|---:|---|---:|---:|
+| 1 | 39、64、128、256、512、1024 | 8 | 32 |
+| 128 | 39、64、128、256、512 | 8 | 32 |
+
+B=128、N=39 覆盖此前训练真正使用的 attention 形状；输入仍是固定随机 Q/K/V，没有读取训练激活或重新训练。
+
+在 **PSC 登录节点**，由用户申请一张 V100，预留 30 分钟：
+
+```bash
+srun --partition=GPU-shared --gres=gpu:v100:1 --time=00:30:00 --pty bash
+```
+
+进入 **PSC GPU 作业环境**后执行：
+
+```bash
+cd /ocean/projects/cis260267p/cliu68/11868-final-project
+module load cuda/12.4.0
+source .venv/bin/activate
+bash experiments/run_attention_threeway.sh
+```
+
+入口固定使用该项目 `.venv/bin/python`，并要求已有 `SLURM_JOB_ID`。它创建全新 `experiments/attention-threeway-<UTC 时间戳>-<随机后缀>/`，先在当前节点执行限时 90 秒的 CPU 检查，保存 `preflight.log` 与退出码；检查失败或超时就停止，不启动测速。通过后保存源码快照、Git/工具链/GPU 信息，以及两个子目录 `batch_1/`、`batch_128/` 的原始报告、`run.log` 和退出码。任一组失败就停止，保留已完成结果与错误，不把剩余组视为通过。
+
+两组都成功后，入口生成顶层 **`summary.md` 和 `summary.csv`**，合并实际测得的 11 行；不会将旧两组对照的时间拼进新表。顶层 `exit-code.txt` 为 0 且汇总和两份报告均通过，才算整轮成功。无需为本轮 Python 测速脚本的改动重新编译 CUDA；现有四份共享库仍需存在。
+
+## 三条路径与计时范围
+
+| 名称 | 实际调用 | 完整 N×N 分数矩阵 |
+|---|---|---|
+| `unfused` | `MultiHeadAttention.self_attention`，模块设置 `use_fused_kernel=False` | 生成 |
+| `fused` | 同一现有方法，模块设置 `use_fused_kernel=True`，调用融合 softmax | 生成 |
+| `flash` | FP32 FlashAttention host API，`with_lse=False` | 不生成 |
+
+普通和 fused 路径沿用原实现，包括各自 mask、临时张量和 CPU/GPU 传输。这里的 fused 是已有 softmax 局部融合；它仍会物化完整分数矩阵，并未将中间数据全程留在 GPU。因此 `fused / flash` 也包含减少传输和分配的收益，不能全部解释为 FlashAttention 分块本身的加速。
+
+三条路径的计时都从准备好的 CPU 输入开始，直到连续 CPU 输出已经可用。计时包含调用内分配、CPU/GPU 传输、attention 计算、causal mask、多头合并和结束同步；调用前同步在计时外。输入生成与包装、K 转置视图、模块初始化、正确性检查、预热、Q/K/V 与输出投影、dropout、autograd、backward 和训练均不计时。普通/fused 输出直接读取连续 CPU storage，避免 `to_numpy()` 额外触发 CUDA contiguous。
+
+现有 fused 接口会调用 `torch.cuda.current_stream()`。本轮先正常导入 MiniTorch，再保留并压入同一 GPU 的 primary context，让三条路径都在该 context 下运行；PyTorch CUDA 与 stream 初始化在计时外完成。每个方法调用前后也在计时外通过 CUDA driver 检查当前 context 与 PyTorch stream 所属 context 是否一致；结束时同步，并释放本脚本压入的 context 引用。该互操作流程已在本轮覆盖的 GPU 用例中通过，实际 context/stream 信息保存在 JSON 报告中。此前两轮只使用 MiniTorch/PyCUDA 的 autoinit context，未调用 `torch.cuda`；新旧两轮的环境处理有区别，不把跨轮时间差称为 kernel 优化收益。现有 CUDA kernel 未因本轮准备而修改。
+
+默认每条路径预热 **3 次**，正式测量 **12 次**。三条路径的六种执行顺序轮流出现，每种顺序执行两次，使每种方法在第一、第二、第三位置各出现四次，并平衡两两先后关系。`--repeats` 仍接受不少于 2 的自定义值；不是 6 的倍数时报告会标明顺序未完全平衡，推荐正式实验保留 12。
+
+首次调用之后、每组三条路径测量之后，在计时外分别比较 `fused` 与 `unfused`、`flash` 与 `unfused`，并检查输入没有被修改。容差均为 `atol=2e-4`、`rtol=2e-4`；JSON 分别保存两项误差，也保存整体最大误差。这是对当前普通 FP32 路径的对照，不是再次执行独立 FP64 参考测试。某项不通过就停止，失败形状不输出任何加速比。
+
+## 形状限制与单独运行
+
+当前三组对照保留 `--suite train`、`--suite sweep` 和默认 `--suite all`：
+
+| suite | 选中的形状 |
+|---|---|
+| `train` | `[128,8,39,32]`，名称为 `train_shape` |
+| `sweep` | 默认 `[1,8,N,32]`，N=39、64、128、256、512、1024 |
+| `all` | 上述训练形状和默认扫描，共 7 个形状 |
+
+`--sweep-batch-size` 和 `--lengths` 只改变扫描部分，训练形状不变。B 与 N 必须是正 int32，长度不得重复。三组对照还会在导入 GPU 后端和创建结果目录前检查选中形状：
+
+- 现有 fused launcher 只支持 `N <= 1024`。
+- 其输入字节数使用有符号 int，要求 `B*H*N*N*4 <= 2^31-1`。
+- 旧 kernel 的 grid 还要求 `B <= 65535` 和 `B*H <= 65535`；本轮选择的形状均满足。
+- 因此 B=1/N=1024、B=128/N=512 可选；B=128/N=1024 的 4 GiB score 数组会超出该整数范围，直接拒绝。此前两组实验还因主机内存估算超额度而延期，两个原因分别保留，均不是已观察到 OOM。
+
+在 **PSC 登录节点**可安全列出本轮形状，不导入 CUDA 后端：
+
+```bash
+cd /ocean/projects/cis260267p/cliu68/11868-final-project
+.venv/bin/python -B experiments/benchmark_attention_forward.py \
+    --suite sweep --sweep-batch-size 1 --lengths 39 64 128 256 512 1024 --list-cases
+.venv/bin/python -B experiments/benchmark_attention_forward.py \
+    --suite sweep --sweep-batch-size 128 --lengths 39 64 128 256 512 --list-cases
+```
+
+`python -B experiments/check_attention_benchmark.py` 可在 **Mac 或 PSC 登录节点**运行。它检查形状参数、三条路径的执行顺序、计时边界、输出报告、失败与中断处理，不导入 GPU 依赖；这些检查不代表 CUDA 数值验证或测速通过。
+
+只测一组时，在 **PSC GPU 作业环境**使用新的输出目录，例如：
+
+```bash
+python -u -B experiments/benchmark_attention_forward.py --suite train \
+    --output-dir experiments/attention-threeway-training-shape
+```
+
+已有目录会被拒绝。默认 seed 为 11111，同一用例名称的输入不随 suite 选择改变。`--library` 可指定另一份 FlashAttention 共享库，报告记录路径与哈希。原始报告的源码快照用于保存当时实现；不要从归档 `source/` 子目录直接启动快照，因为脚本的 ROOT 依赖所在位置。
+
+## 阅读新报告
+
+每个扫描生成 `results.json`、`results.csv` 和 `results.md`。完整入口另生成两组共用的 `summary.md`、`summary.csv`。三条路径的时间均是中位数毫秒；JSON 还保留全部原始 `samples_ms`、执行顺序、最小值、最大值、样本数、两项正确性比较、源码/共享库哈希和环境。
+
+| 比值字段 | 分子 / 分母 | 大于 1 的含义 |
+|---|---|---|
+| `speedup_unfused_over_fused` | 普通 / fused | fused 更快 |
+| `speedup_unfused_over_flash` | 普通 / FlashAttention | FlashAttention 更快 |
+| `speedup_fused_over_flash` | fused / FlashAttention | FlashAttention 更快 |
+
+比值小于 1 的结果也保留。只比较同一行的三种方法；观察长度趋势时固定 batch size。总报告 `status=passed`、所选形状全部通过并且退出码为 0，才记录为成功。未开始的形状为 `not_run`；缺库、GPU/context 不可用、数值不符、中断和部分样本均不算通过。
+
+本实验没有测纯 kernel 时间、各方法峰值显存、反向或完整训练速度，不能将任何一项比值与之前训练的 3438 秒直接相乘。后续数据全程驻留 GPU 的对照是另一个阶段。
+
+## 历史两组对照结果
 
 此前 FlashAttention 的 27/27 GPU 数值用例已通过；首轮新旧路径配对测速也已在 V100 上完成，7/7 组通过。原始[结果表](attention-forward-run-20261101-234825-YsX5UN/results/results.md)、[详细报告](attention-forward-run-20261101-234825-YsX5UN/results/results.json)和[运行日志](attention-forward-run-20261101-234825-YsX5UN/run.log)已归档。结果针对本项目现有 MiniTorch 普通路径的完整前向调用，不代表纯 kernel 或整轮训练加速。本文提供重现方法，后续运行以各自新报告为准。
 
@@ -23,105 +157,9 @@
 
 B=128 扫描的 50 对测量均为 Flash 更快，最大输出绝对差为 `1.1920928955078125e-6`。报告记录普通路径的 max reduction 来自 `minitorch.cuda_kernel_ops`。这些结果只支持相对于本项目当前完整调用路径的结论，不能泛化为纯 kernel、其他 attention 实现或整轮训练的加速比。
 
-## 测什么
 
-| 项目 | 范围 |
-|---|---|
-| 普通路径 | `MultiHeadAttention.self_attention`，`use_fused_kernel=False` |
-| FlashAttention 路径 | FP32 CUDA host 接口，关闭可选 LSE 输出 |
-| 计时 | Python 墙钟耗时，包含调用内的分配、CPU/GPU 传输、计算、同步和输出合并 |
-| causal mask | 两边语义一致；普通路径每次创建 mask 的开销计入耗时 |
-| 计时外 | 固定输入生成、输入类型包装、K 转置视图、模块初始化、正确性对照和预热 |
-| 不包含 | Q/K/V 投影、输出投影、dropout、自动求导、反向传播和训练 |
-
-普通路径预先准备不需要梯度的 MiniTorch Q/kT/V，FlashAttention 预先准备连续 NumPy Q/K/V，数据值一致。普通路径在 `self_attention` 内完成输出合并；新路径的 `[B,H,N,D]` 转置、连续化及多头合并也计入耗时。两边复用 MiniTorch/PyCUDA 的当前 CUDA context，不调用 `torch.cuda` 创建另一个 context；每次调用前后同步，结束时已有 CPU 输出，结束同步的开销计入耗时。
-
-这是 attention 前向整体调用的比较。普通后端的多个算子可能反复分配与传输，新实现将 attention 融合成一次调用；耗时差包含这些因素，不能全部归因于 kernel 本身或 HBM/SRAM 优化。本实验不测纯 kernel 时间或峰值显存，也不能用它与之前整轮训练的 3438 秒直接计算加速比。
-
-默认每条路径预热 3 次，再进行 10 组配对测量，并交替先运行普通路径或 FlashAttention，减少固定执行顺序的影响。正式测量前，以及每组配对测量后，都在计时外检查输出一致性和输入未被改动。对照使用当前普通 FP32 路径，`atol=2e-4`、`rtol=2e-4`；这不是再次执行独立 FP64 参考测试。
-
-| suite | 用例 | `[B, H, N, D]` |
-|---|---|---|
-| `train` | `train_shape`，此前训练中的 attention 形状 | `[128, 8, 39, 32]` |
-| `sweep` | `length_39` 等，固定 batch/head/head dimension，改变长度 | 默认 `[1, 8, N, 32]`，N 为 39、64、128、256、512、1024 |
-| `all` | 上述全部用例，默认选择 | 默认共 7 个形状 |
-
-`train_shape` 使用固定随机 Q/K/V，复用训练形状；它没有重跑模型或读取训练中间激活。默认长度扫描固定 B=1，不能与 B=128 的训练形状之间的差异单独归因为 N 的影响。
-
-`--sweep-batch-size` 修改扫描组的 B，默认 1；`--lengths` 指定扫描长度及执行顺序，默认 `39 64 128 256 512 1024`。B 和 N 必须为正 int32，长度不能重复。这两个选项只改变 `sweep` 部分，`train_shape` 保持 `[128,8,39,32]`；B=128 的扫描用例名为 `batch_128_length_39` 等。
-
-## 固定 B=128 的扩展
+## 历史 B=128 运行与延期记录
 
 经用户授权，该轮已在作业 `50117343`（`v014`）完成 B=128、H=8、D=32，N=39、64、128、256、512 的扫描，每路径 3 次预热、10 组配对测量。[进程资源记录](attention-forward-b128-run-20261102T051131Z-1p4ek2/process-resources.txt)显示整个 Python 进程 wall time 为 **5 分 11.75 秒**，包含初始化、预热、校验与所有测量；进程峰值主机 RSS 为 **7537976 KiB，约 7.19 GiB**。这不是单次调用耗时，也不是各方法分别的峰值内存或 GPU 峰值显存。
 
-本作业分配的主机内存为 22750 MiB，约 22.2 GiB。B=128、N=1024 时，一个 FP32 `[B,H,N,N]` 数组就占 4 GiB；根据普通路径同时存活的中间数组，主机内存峰值估算至少约 24 GiB，已经超过分配量。因此本轮没有选择 N=1024，在[延期记录](attention-forward-b128-run-20261102T051131Z-1p4ek2/deferred_cases.json)中标为 `not_run_memory_estimate`。这是源码分析后的资源选择，没有实际运行该形状，也不是已发生 OOM；GPU 的 32 GiB 显存不能替代主机内存。脚本仍支持选择 N=1024，后续需在合适的内存分配下验证。
-
-在 **PSC 登录节点**可先查看本轮形状，不启动 GPU：
-
-```bash
-python experiments/benchmark_attention_forward.py --suite sweep \
-    --sweep-batch-size 128 --lengths 39 64 128 256 512 --list-cases
-```
-
-在 **已获授权的 PSC GPU 作业环境**复现本轮配置：
-
-```bash
-ATTN_B128_RUN_DIR="$(mktemp -d experiments/attention-forward-b128-$(date +%Y%m%d-%H%M%S)-XXXXXX)"
-set -o pipefail
-python experiments/benchmark_attention_forward.py --suite sweep \
-    --sweep-batch-size 128 --lengths 39 64 128 256 512 \
-    --warmup 3 --repeats 10 --output-dir "$ATTN_B128_RUN_DIR/results" \
-    2>&1 | tee "$ATTN_B128_RUN_DIR/run.log"
-```
-
-以上命令沿用下方的项目目录、CUDA 模块和 `.venv` 设置。历史作业号只用于标识本轮，不能假设以后仍有效。
-
-## 在 PSC 运行
-
-先保证新脚本已在 PSC 项目目录中。它依赖现有环境，以及 `minitorch/cuda_kernels/` 下已编译的 `combine.so`、`softmax_kernel.so`、`layernorm_kernel.so` 和 `flash_attention_forward.so`。前三个库是 MiniTorch 导入所需，最后一个是新前向实现。
-
-在 **PSC 登录节点**可以安全查看用例；此模式不导入 GPU 后端，不申请 GPU：
-
-```bash
-cd /ocean/projects/cis260267p/cliu68/11868-final-project
-source .venv/bin/activate
-python experiments/benchmark_attention_forward.py --list-cases
-```
-
-实际测速需要 **PSC GPU 作业环境**。若当前没有有效 GPU 分配，由用户在 **PSC 登录节点**亲自执行：
-
-```bash
-srun --partition=GPU-shared --gres=gpu:v100:1 --time=00:20:00 --pty bash
-```
-
-分配成功后，在 **PSC GPU 作业环境**执行：
-
-```bash
-cd /ocean/projects/cis260267p/cliu68/11868-final-project
-module load cuda/12.4.0
-source .venv/bin/activate
-
-ATTN_RUN_DIR="$(mktemp -d experiments/attention-forward-run-$(date +%Y%m%d-%H%M%S)-XXXXXX)"
-set -o pipefail
-python experiments/benchmark_attention_forward.py --suite all \
-    --output-dir "$ATTN_RUN_DIR/results" 2>&1 | tee "$ATTN_RUN_DIR/run.log"
-```
-
-这组命令为本次运行建立独立目录，把终端输出也保存为 `run.log`，结果放在其 `results/` 子目录。`pipefail` 保留程序的失败退出状态。若不传 `--output-dir`，脚本默认创建 `experiments/attention-forward-benchmark-<UTC 时间戳>/`，终端会显示位置。只测训练形状可用 `--suite train`，只做长度扫描可用 `--suite sweep`。如需指定结果位置，使用尚不存在的新目录：
-
-```bash
-python experiments/benchmark_attention_forward.py --suite all \
-    --output-dir experiments/attention-forward-my-run
-```
-
-已有目录不会被覆盖。`--warmup` 至少为 1，`--repeats` 至少为 2；默认 `--seed 11111`，同一用例的输入不随 suite 选择改变。`--library` 可指定另一份 FlashAttention 共享库，报告会记录其路径及哈希。不要在登录节点直接执行测速模式：MiniTorch 的 CUDA 后端导入会初始化 GPU。
-
-`python -B experiments/check_attention_benchmark.py` 可以在 Mac 或 PSC 登录节点运行。它包含 20 项 CPU 检查，覆盖自定义 B/长度、计时顺序、报告和失败处理，不导入 GPU 依赖，不产生真实性能结果。
-
-## 阅读报告
-
-每次运行生成 `results.json`、`results.csv` 和 `results.md`。先看 Markdown 表格，再用 JSON 核对原始 `samples_ms`、执行顺序 `measurement_order`、`correctness`、`sweep_batch_size`/`sweep_lengths`、环境及源码/库哈希；CSV 方便后续画图。新报告的 `baseline_max_reduce_module` 记录普通路径实际选择的 max reduction 模块，不能笼统假定所有普通算子都在 GPU 执行。保留失败、较慢和无明显提升的结果。
-
-表格的耗时是每条路径各次测量的中位数，单位为毫秒；JSON 还保存最小值、最大值和样本数。`speedup_unfused_over_flash` 为“普通路径中位数 / FlashAttention 中位数”，大于 1 表示新路径更快，小于 1 表示新路径更慢。只比较同一形状下的两条路径，并查看重复样本的波动，避免只选最快的一次。
-
-只有退出码为 0、总报告 `status=passed` 且所选用例全部通过，才记录为本次测速成功。某用例失败会停止后续测量，保留已取得的样本与错误；未开始的用例标为 `not_run`，失败用例不输出加速比。缺库、GPU 不可用、数值不符或中途失败都不能当作通过。GPU 由用户申请；AI 不执行 `git commit` 或 `git push`。
+本作业分配的主机内存为 22750 MiB，约 22.2 GiB。B=128、N=1024 时，一个 FP32 `[B,H,N,N]` 数组就占 4 GiB；根据普通路径同时存活的中间数组，主机内存峰值估算至少约 24 GiB，已经超过分配量。因此本轮没有选择 N=1024，在[延期记录](attention-forward-b128-run-20261102T051131Z-1p4ek2/deferred_cases.json)中标为 `not_run_memory_estimate`。这是源码分析后的资源选择，没有实际运行该形状，也不是已发生 OOM；GPU 的 32 GiB 显存不能替代主机内存。这是历史两组对照的延期原因。当前三组对照还受到上述 fused 接口整数范围限制，不能仅增加主机内存就直接运行该形状。
