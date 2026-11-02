@@ -1,0 +1,2 @@
+# Keep tested binaries locally; version their source, build logs and hashes.
+/experiments/attention-resident-*/build-artifact/*.so
