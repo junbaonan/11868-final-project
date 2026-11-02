@@ -1,0 +1,822 @@
+{
+  "status": "passed",
+  "started_at_utc": "2026-11-02T04:48:25.658342+00:00",
+  "command": [
+    "experiments/benchmark_attention_forward.py",
+    "--suite",
+    "all",
+    "--output-dir",
+    "experiments/attention-forward-run-20261101-234825-YsX5UN/results"
+  ],
+  "suite": "all",
+  "seed": 11111,
+  "warmup_per_method": 3,
+  "repeats_per_method": 10,
+  "dtype": "float32",
+  "cases": [
+    {
+      "name": "train_shape",
+      "group": "train",
+      "shape": [
+        128,
+        8,
+        39,
+        32
+      ],
+      "causal": true,
+      "status": "passed",
+      "seed": 305825836,
+      "samples_ms": {
+        "unfused": [
+          127.651459,
+          129.588127,
+          200.259388,
+          122.539501,
+          123.683663,
+          124.115817,
+          124.78677,
+          125.070205,
+          123.9136,
+          125.16359
+        ],
+        "flash": [
+          6.353956,
+          6.697087,
+          6.377777,
+          6.652681,
+          6.411256,
+          6.788486,
+          6.366774,
+          6.715181,
+          6.384827,
+          6.750728
+        ]
+      },
+      "measurement_order": [
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ]
+      ],
+      "correctness_checks": 11,
+      "correctness": {
+        "status": "passed",
+        "max_abs_error": 1.3113021850585938e-06,
+        "max_tolerance_ratio": 0.0022290301757189063,
+        "atol": 0.0002,
+        "rtol": 0.0002,
+        "reference": "Existing MiniTorch unfused FP32 self_attention"
+      },
+      "timing": {
+        "unfused": {
+          "median_ms": 124.9284875,
+          "min_ms": 122.539501,
+          "max_ms": 200.259388,
+          "sample_count": 10
+        },
+        "flash": {
+          "median_ms": 6.5319685,
+          "min_ms": 6.353956,
+          "max_ms": 6.788486,
+          "sample_count": 10
+        }
+      },
+      "speedup_unfused_over_flash": 19.12570268824781
+    },
+    {
+      "name": "length_39",
+      "group": "sweep",
+      "shape": [
+        1,
+        8,
+        39,
+        32
+      ],
+      "causal": true,
+      "status": "passed",
+      "seed": 1585018064,
+      "samples_ms": {
+        "unfused": [
+          9.602458,
+          9.873676,
+          9.637818,
+          9.781561,
+          9.648619,
+          9.5689,
+          9.694746,
+          9.525021,
+          9.672157,
+          9.541472
+        ],
+        "flash": [
+          0.463139,
+          0.497328,
+          0.446651,
+          0.459077,
+          0.477389,
+          0.481161,
+          0.451086,
+          0.457618,
+          0.450219,
+          0.460337
+        ]
+      },
+      "measurement_order": [
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ]
+      ],
+      "correctness_checks": 11,
+      "correctness": {
+        "status": "passed",
+        "max_abs_error": 4.76837158203125e-07,
+        "max_tolerance_ratio": 0.0011517175583142434,
+        "atol": 0.0002,
+        "rtol": 0.0002,
+        "reference": "Existing MiniTorch unfused FP32 self_attention"
+      },
+      "timing": {
+        "unfused": {
+          "median_ms": 9.6432185,
+          "min_ms": 9.525021,
+          "max_ms": 9.873676,
+          "sample_count": 10
+        },
+        "flash": {
+          "median_ms": 0.459707,
+          "min_ms": 0.446651,
+          "max_ms": 0.497328,
+          "sample_count": 10
+        }
+      },
+      "speedup_unfused_over_flash": 20.976879838679857
+    },
+    {
+      "name": "length_64",
+      "group": "sweep",
+      "shape": [
+        1,
+        8,
+        64,
+        32
+      ],
+      "causal": true,
+      "status": "passed",
+      "seed": 1895279510,
+      "samples_ms": {
+        "unfused": [
+          10.529896,
+          10.898494,
+          10.642735,
+          10.597329,
+          10.671511,
+          10.556653,
+          10.489772,
+          10.616041,
+          10.5418,
+          10.578536
+        ],
+        "flash": [
+          0.493656,
+          0.529316,
+          0.496321,
+          0.501231,
+          0.4927,
+          0.501486,
+          0.488712,
+          0.51565,
+          0.48533,
+          0.496421
+        ]
+      },
+      "measurement_order": [
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ]
+      ],
+      "correctness_checks": 11,
+      "correctness": {
+        "status": "passed",
+        "max_abs_error": 4.76837158203125e-07,
+        "max_tolerance_ratio": 0.0010933092665351108,
+        "atol": 0.0002,
+        "rtol": 0.0002,
+        "reference": "Existing MiniTorch unfused FP32 self_attention"
+      },
+      "timing": {
+        "unfused": {
+          "median_ms": 10.5879325,
+          "min_ms": 10.489772,
+          "max_ms": 10.898494,
+          "sample_count": 10
+        },
+        "flash": {
+          "median_ms": 0.496371,
+          "min_ms": 0.48533,
+          "max_ms": 0.529316,
+          "sample_count": 10
+        }
+      },
+      "speedup_unfused_over_flash": 21.33068309792474
+    },
+    {
+      "name": "length_128",
+      "group": "sweep",
+      "shape": [
+        1,
+        8,
+        128,
+        32
+      ],
+      "causal": true,
+      "status": "passed",
+      "seed": 174946644,
+      "samples_ms": {
+        "unfused": [
+          14.351177,
+          14.513343,
+          14.569704,
+          14.738932,
+          14.442,
+          14.636589,
+          14.608621,
+          15.05137,
+          14.71106,
+          14.539616
+        ],
+        "flash": [
+          0.578409,
+          0.593721,
+          0.577065,
+          0.601885,
+          0.596235,
+          0.61979,
+          0.592167,
+          0.598027,
+          0.585668,
+          0.643275
+        ]
+      },
+      "measurement_order": [
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ]
+      ],
+      "correctness_checks": 11,
+      "correctness": {
+        "status": "passed",
+        "max_abs_error": 4.76837158203125e-07,
+        "max_tolerance_ratio": 0.0013472040953772769,
+        "atol": 0.0002,
+        "rtol": 0.0002,
+        "reference": "Existing MiniTorch unfused FP32 self_attention"
+      },
+      "timing": {
+        "unfused": {
+          "median_ms": 14.5891625,
+          "min_ms": 14.351177,
+          "max_ms": 15.05137,
+          "sample_count": 10
+        },
+        "flash": {
+          "median_ms": 0.594978,
+          "min_ms": 0.577065,
+          "max_ms": 0.643275,
+          "sample_count": 10
+        }
+      },
+      "speedup_unfused_over_flash": 24.520507480948876
+    },
+    {
+      "name": "length_256",
+      "group": "sweep",
+      "shape": [
+        1,
+        8,
+        256,
+        32
+      ],
+      "causal": true,
+      "status": "passed",
+      "seed": 170296734,
+      "samples_ms": {
+        "unfused": [
+          33.031474,
+          33.277155,
+          33.858442,
+          33.487055,
+          33.67528,
+          33.06349,
+          32.31131,
+          35.101533,
+          33.913828,
+          33.380409
+        ],
+        "flash": [
+          0.791625,
+          0.807141,
+          0.805506,
+          0.802068,
+          0.792904,
+          0.806831,
+          0.797278,
+          0.852897,
+          0.79065,
+          0.87483
+        ]
+      },
+      "measurement_order": [
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ]
+      ],
+      "correctness_checks": 11,
+      "correctness": {
+        "status": "passed",
+        "max_abs_error": 4.470348358154297e-07,
+        "max_tolerance_ratio": 0.0016163705317807325,
+        "atol": 0.0002,
+        "rtol": 0.0002,
+        "reference": "Existing MiniTorch unfused FP32 self_attention"
+      },
+      "timing": {
+        "unfused": {
+          "median_ms": 33.433732,
+          "min_ms": 32.31131,
+          "max_ms": 35.101533,
+          "sample_count": 10
+        },
+        "flash": {
+          "median_ms": 0.803787,
+          "min_ms": 0.79065,
+          "max_ms": 0.87483,
+          "sample_count": 10
+        }
+      },
+      "speedup_unfused_over_flash": 41.59526342177716
+    },
+    {
+      "name": "length_512",
+      "group": "sweep",
+      "shape": [
+        1,
+        8,
+        512,
+        32
+      ],
+      "causal": true,
+      "status": "passed",
+      "seed": 1105776419,
+      "samples_ms": {
+        "unfused": [
+          124.593853,
+          127.144159,
+          123.216356,
+          122.101054,
+          123.327794,
+          122.132295,
+          123.34364,
+          122.125576,
+          124.2262,
+          124.721256
+        ],
+        "flash": [
+          1.369904,
+          3.736894,
+          1.396901,
+          1.167285,
+          1.35546,
+          1.176006,
+          1.387934,
+          1.157845,
+          1.370144,
+          1.35634
+        ]
+      },
+      "measurement_order": [
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ]
+      ],
+      "correctness_checks": 11,
+      "correctness": {
+        "status": "passed",
+        "max_abs_error": 5.960464477539062e-07,
+        "max_tolerance_ratio": 0.0019603147606839896,
+        "atol": 0.0002,
+        "rtol": 0.0002,
+        "reference": "Existing MiniTorch unfused FP32 self_attention"
+      },
+      "timing": {
+        "unfused": {
+          "median_ms": 123.33571699999999,
+          "min_ms": 122.101054,
+          "max_ms": 127.144159,
+          "sample_count": 10
+        },
+        "flash": {
+          "median_ms": 1.3631220000000002,
+          "min_ms": 1.157845,
+          "max_ms": 3.736894,
+          "sample_count": 10
+        }
+      },
+      "speedup_unfused_over_flash": 90.48032164399076
+    },
+    {
+      "name": "length_1024",
+      "group": "sweep",
+      "shape": [
+        1,
+        8,
+        1024,
+        32
+      ],
+      "causal": true,
+      "status": "passed",
+      "seed": 3073148149,
+      "samples_ms": {
+        "unfused": [
+          499.82651,
+          499.318893,
+          500.922164,
+          499.84127,
+          498.873457,
+          500.396138,
+          500.159465,
+          498.842439,
+          499.505032,
+          497.85167
+        ],
+        "flash": [
+          2.108822,
+          2.201692,
+          2.494272,
+          2.153754,
+          2.09908,
+          2.141939,
+          2.150316,
+          2.116079,
+          2.11338,
+          2.225818
+        ]
+      },
+      "measurement_order": [
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ],
+        [
+          "unfused",
+          "flash"
+        ],
+        [
+          "flash",
+          "unfused"
+        ]
+      ],
+      "correctness_checks": 11,
+      "correctness": {
+        "status": "passed",
+        "max_abs_error": 6.556510925292969e-07,
+        "max_tolerance_ratio": 0.0024357626286431425,
+        "atol": 0.0002,
+        "rtol": 0.0002,
+        "reference": "Existing MiniTorch unfused FP32 self_attention"
+      },
+      "timing": {
+        "unfused": {
+          "median_ms": 499.665771,
+          "min_ms": 497.85167,
+          "max_ms": 500.922164,
+          "sample_count": 10
+        },
+        "flash": {
+          "median_ms": 2.1461275,
+          "min_ms": 2.09908,
+          "max_ms": 2.494272,
+          "sample_count": 10
+        }
+      },
+      "speedup_unfused_over_flash": 232.82203457157135
+    }
+  ],
+  "source_commit": "ba13f11946e919d08e5ec83c13021d7e413ed733",
+  "git_status": "## chen/flash-attention...origin/chen/flash-attention\n?? compile_flash_attention.sh\n?? experiments/\n?? minitorch.egg-info/\n?? minitorch/__pycache__/\n?? minitorch/cuda_kernels/\n?? project/__pycache__/\n?? src/flash_attention.cu\n?? src/flash_attention_forward.cu\n?? workdir_vocab10000_lr0.02_embd256/",
+  "sha256": {
+    "experiments/benchmark_attention_forward.py": "e04d251cc39bb0c21750b4d537522bbbe204277e0171a8205decbc4a95ec6c35",
+    "experiments/test_flash_attention_forward.py": "4df764d0b7ee83d7543cbcb303e4c6cb65fc240a8424f7a59a1184a4d37ab29f",
+    "src/flash_attention_forward.cu": "26c9b681d174b15b20469b8f2974976ffad55ff35419b6a67834984445bb4d0c",
+    "compile_flash_attention.sh": "622b2c5a11421402f458914671cc1e50f12bb1a34f9a5b88c10ea1dfe5435058",
+    "minitorch/modules_transfomer.py": "17a6041a9702ff86ace3a0b3bb4a414a98e13f021e8178e3681e5b1004a3e265",
+    "minitorch/cuda_kernel_ops.py": "d8d83f3ad3ff09b0a763a57a3228584f12a90fdf3f1dc77abd407a94567492b7",
+    "minitorch/tensor.py": "74cde8d866974f239027418bea29f26d36690c3c422e451f759ce1f530233276",
+    "minitorch/tensor_data.py": "bc0904d1bdf076d84a286a1890f1846c5e06cd77614dbf61798121c83fb3b8a9",
+    "minitorch/tensor_functions.py": "368a4575479e131ac71201744b7ef0bd920c287a5d886accdee3f7ff38205fb3",
+    "minitorch/tensor_ops.py": "2f24e50540c525464299ffda76235ae6104167498bfc6c4985c445c3928d432e",
+    "minitorch/nn.py": "da01e5b5d6a8f370f86adcc98a5a3cd7f506e22cd903ef2163c7a7295f844f35",
+    "src/combine.cu": "2ac66727eacdbf90f383bca997762db4b61deb287b424aae896b577891c8f01e",
+    "minitorch/cuda_kernels/combine.so": "2bc76243c8d4f6e9a63efd183f80803441dcb24e086c19971352d8d8284050d8",
+    "minitorch/cuda_kernels/softmax_kernel.so": "3969a826d9b454931de4f96069bc4225d2b6e5629bc8a244ae33d8f988e959d0",
+    "minitorch/cuda_kernels/layernorm_kernel.so": "cf54274c08926b566723d913191bbc17167516eab857566d971ee6c17c1d2ae9"
+  },
+  "flash_library": "/ocean/projects/cis260267p/cliu68/11868-final-project/minitorch/cuda_kernels/flash_attention_forward.so",
+  "flash_library_sha256": "b6dceb270df71af1068eb69ff36ff757b3ec6ef66818377301061192777a0048",
+  "environment": {
+    "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+    "platform": "Linux-4.18.0-553.22.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "hostname": "v014.ib.bridges2.psc.edu",
+    "slurm_job_id": "50117343",
+    "cuda_visible_devices": "0",
+    "numpy": "2.3.5",
+    "gpu": "Tesla V100-SXM2-32GB",
+    "compute_capability": [
+      7,
+      0
+    ],
+    "gpu_total_memory_bytes": 34072559616,
+    "cuda_driver_version": 13000,
+    "driver_query": "Tesla V100-SXM2-32GB, 580.178.04",
+    "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2024 NVIDIA Corporation\nBuilt on Tue_Feb_27_16:19:38_PST_2024\nCuda compilation tools, release 12.4, V12.4.99\nBuild cuda_12.4.r12.4/compiler.33961263_0",
+    "cuda_context": "Existing MiniTorch/PyCUDA context; no torch.cuda operations"
+  },
+  "timing_scope": {
+    "clock": "perf_counter_ns wall time; synchronize before start and before stop",
+    "inputs": "Prepared CPU tensors for MiniTorch and contiguous CPU NumPy arrays for Flash; identical FP32 values",
+    "outputs": "Contiguous CPU NumPy [B,N,H*D]; both paths merge attention heads inside the timer",
+    "included": [
+      "Python call overhead",
+      "output/intermediate allocation",
+      "H2D/D2H copies",
+      "attention math",
+      "causal masking",
+      "head merge",
+      "ending synchronization"
+    ],
+    "excluded": [
+      "imports and initialization",
+      "input generation and native input wrappers",
+      "K transpose view setup",
+      "warmup",
+      "correctness checks",
+      "QKV/output projections",
+      "dropout",
+      "autograd and backward",
+      "training"
+    ],
+    "ordering": "Alternate unfused-first and flash-first for each paired repetition",
+    "summary": "Median per method; speedup = unfused median / Flash median",
+    "memory": "Peak memory not measured; allocations are included in wall time"
+  },
+  "finished_at_utc": "2026-11-02T04:49:52.855696+00:00",
+  "passed_cases": 7
+}

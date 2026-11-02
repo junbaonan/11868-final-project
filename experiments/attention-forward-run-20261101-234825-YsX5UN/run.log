@@ -1,0 +1,25 @@
+Reports: /ocean/projects/cis260267p/cliu68/11868-final-project/experiments/attention-forward-run-20261101-234825-YsX5UN/results
+Running train_shape [128, 8, 39, 32] ...
+PASS train_shape: unfused=124.9285 ms, flash=6.5320 ms, ratio=19.126x
+Running length_39 [1, 8, 39, 32] ...
+PASS length_39: unfused=9.6432 ms, flash=0.4597 ms, ratio=20.977x
+Running length_64 [1, 8, 64, 32] ...
+PASS length_64: unfused=10.5879 ms, flash=0.4964 ms, ratio=21.331x
+Running length_128 [1, 8, 128, 32] ...
+PASS length_128: unfused=14.5892 ms, flash=0.5950 ms, ratio=24.521x
+Running length_256 [1, 8, 256, 32] ...
+PASS length_256: unfused=33.4337 ms, flash=0.8038 ms, ratio=41.595x
+Running length_512 [1, 8, 512, 32] ...
+PASS length_512: unfused=123.3357 ms, flash=1.3631 ms, ratio=90.480x
+Running length_1024 [1, 8, 1024, 32] ...
+PASS length_1024: unfused=499.6658 ms, flash=2.1461 ms, ratio=232.822x
+| Case | B | H | N | D | Unfused ms | Flash ms | Unfused / Flash | Status |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| train_shape | 128 | 8 | 39 | 32 | 124.9285 | 6.5320 | 19.126x | passed |
+| length_39 | 1 | 8 | 39 | 32 | 9.6432 | 0.4597 | 20.977x | passed |
+| length_64 | 1 | 8 | 64 | 32 | 10.5879 | 0.4964 | 21.331x | passed |
+| length_128 | 1 | 8 | 128 | 32 | 14.5892 | 0.5950 | 24.521x | passed |
+| length_256 | 1 | 8 | 256 | 32 | 33.4337 | 0.8038 | 41.595x | passed |
+| length_512 | 1 | 8 | 512 | 32 | 123.3357 | 1.3631 | 90.480x | passed |
+| length_1024 | 1 | 8 | 1024 | 32 | 499.6658 | 2.1461 | 232.822x | passed |
+PASSED: 7/7 cases. Reports: /ocean/projects/cis260267p/cliu68/11868-final-project/experiments/attention-forward-run-20261101-234825-YsX5UN/results
