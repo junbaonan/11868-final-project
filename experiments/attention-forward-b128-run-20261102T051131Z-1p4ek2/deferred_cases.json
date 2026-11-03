@@ -1,0 +1,14 @@
+[
+  {
+    "status": "not_run_memory_estimate",
+    "shape": [
+      128,
+      8,
+      1024,
+      32
+    ],
+    "allocated_host_memory_mib": 22750,
+    "estimated_coexisting_intermediate_host_gib": 24,
+    "reason": "Six score-sized host arrays alone exceed the existing allocation; input/runtime storage is additional. Source estimate, not an observed OOM."
+  }
+]

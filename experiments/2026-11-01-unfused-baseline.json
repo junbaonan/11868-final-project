@@ -1,0 +1,85 @@
+{
+  "experiment": "MiniTorch unfused machine translation training baseline",
+  "date": "2026-11-01",
+  "status": "completed_157_of_157_batches",
+  "source": {
+    "commit": "ba13f11946e919d08e5ec83c13021d7e413ed733",
+    "branch": "chen/flash-attention",
+    "tracked_changes_at_post_run_inspection": false
+  },
+  "environment": {
+    "host_from_user_terminal": "v007",
+    "gpu": "Tesla V100-SXM2-32GB",
+    "driver": "580.178.04",
+    "python_version_from_prior_venv_inspection": "3.12.14",
+    "cuda_toolkit_version": "not captured",
+    "cuda_module_in_setup_instructions": "cuda/12.4.0",
+    "dependencies_reference": "requirements.txt; exact installed package lock not captured"
+  },
+  "command": "/usr/bin/time -p python -u -m project.run_machine_translation --use-fused-kernel False",
+  "configuration_from_source_defaults": {
+    "layers": 4,
+    "heads": 8,
+    "embedding_dim": 256,
+    "head_dim": 32,
+    "batch_size": 128,
+    "last_batch_size": 32,
+    "epochs": 1,
+    "samples_per_epoch": 20000,
+    "model_max_length": 40,
+    "actual_input_length": 39,
+    "vocab_size": 10000,
+    "dropout": 0.1,
+    "optimizer": "Adam",
+    "learning_rate": 0.02,
+    "seed": 11111,
+    "use_fused_kernel": false
+  },
+  "dataset": {
+    "name": "bbaaaa/iwslt14-de-en-preprocess",
+    "loaded_from": "existing Hugging Face cache after Hub lookup failed",
+    "cached_config": "de-en",
+    "cached_version": "1.0.0",
+    "cached_directory_hash": "c56d7dc0dcc7c6e27d0a917a0ab0f40083999465",
+    "filtered_train": 97976,
+    "filtered_validation": 4512,
+    "test_after_cap": 100
+  },
+  "results": {
+    "completed_batches": 157,
+    "training_loop_seconds_from_progress_bar": 3438,
+    "process_wall_seconds": 3646.27,
+    "process_cpu_user_seconds": 2686.82,
+    "process_cpu_system_seconds": 689.9,
+    "first_batch_loss_displayed": 9.41,
+    "last_batch_loss_displayed": 5.97,
+    "minimum_batch_loss_displayed": 5.79,
+    "last_batch_input_positions_per_second_displayed": 164,
+    "mean_batch_wall_seconds_derived": 21.898089171974522,
+    "training_loop_input_positions_per_second_derived": 226.8760907504363
+  },
+  "interpretation": [
+    "训练完成前向、反向和优化器更新；日志未发现 traceback 或 NaN loss。",
+    "首末 batch loss 不是 epoch 平均 loss，数据不同，下降不等于验证集质量已验证。",
+    "进度条 tokens_per_sec 是当前 batch 的训练计算吞吐量，计时不含 collate；末批只有 32 条。",
+    "整轮吞吐量由 20000*39/3438 推算，包含 padding 和源语言位置，不是有效目标 token 吞吐量；计时包含 batch 整理。",
+    "real 包含启动、数据和 tokenizer 准备及训练；训练循环时间取自精度为秒的进度条。",
+    "user/sys 是 CPU 时间，不能解释为 GPU kernel 时间。",
+    "源码提交和运行日志已记录；未保存完整编译记录、安装锁文件或本次进程退出码。"
+  ],
+  "not_run_or_not_measured": {
+    "existing_attention_numerical_tests": "not run; existing implementation assumed correct per user",
+    "validation_or_bleu": "not run",
+    "attention_kernel_timing": "not measured",
+    "peak_gpu_memory": "not measured",
+    "repeat_runs": "not run",
+    "model_checkpoint": "not saved by existing trainer",
+    "flash_attention": "not implemented"
+  },
+  "evidence": {
+    "original_psc_log": "/ocean/projects/cis260267p/cliu68/baseline-unfused-20261101-164448.log",
+    "archived_log": "experiments/logs/2026-11-01-unfused-baseline.log",
+    "log_bytes": 42069,
+    "log_sha256": "6245f5f481b06fabc025c34dff9a8d8188af63b40297299297d8da32a8c0ba4a"
+  }
+}

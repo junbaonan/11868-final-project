@@ -1,0 +1,131 @@
+{
+  "started_at_utc": "2026-11-02T20:33:22.330267+00:00",
+  "cwd": "/ocean/projects/cis260267p/cliu68/11868-final-project",
+  "hostname": "v016.ib.bridges2.psc.edu",
+  "python": "3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]",
+  "slurm_job_id": "50146541",
+  "slurm_cpus_per_task": null,
+  "cpu_affinity": [
+    22,
+    31,
+    32,
+    33,
+    34
+  ],
+  "cuda_visible_devices": "0",
+  "source_sha256": {
+    "compile_attention_resident.sh": "b7fd6f3ed329e7a8b9c4349f805a277bc54bc23658edccb073d769e4941d9e92",
+    "src/attention_resident.cu": "635ec8383367cbf43e626f0edf04b52f398b144b95dfdc563f8669abf4ffcf88",
+    "src/combine.cu": "2ac66727eacdbf90f383bca997762db4b61deb287b424aae896b577891c8f01e",
+    "src/softmax_kernel.cu": "0a0afafbdf9253f4dc7f139444ffbaf54e1210b89c04109bbd1a3f0c40520fdd",
+    "src/flash_attention_forward.cu": "26c9b681d174b15b20469b8f2974976ffad55ff35419b6a67834984445bb4d0c",
+    "experiments/benchmark_attention_resident.py": "f78dbbc3e340481e131f82a05060c6dc4ce9261f3157a9a2def0e14c4cd10175",
+    "experiments/check_attention_resident.py": "decefafea3c127d179ea4725a26f94eaa9be9b3326aaa686447abe86edfa719d",
+    "experiments/run_attention_resident.sh": "a689341508adfa133042687bc0a09c0a082ba8e97d5f6be1db816a959708297e",
+    "experiments/ATTENTION_RESIDENT_BENCHMARK.md": "f315b3a51a4d98341b172443c6de28c78fca158c3864ca6b48e714b1c17cc737",
+    "src/includes/block_reduce.h": "910e99f672accaf0f54d75d2600dc1c84d991e6dec9561087fdef833f61969b6",
+    "src/includes/common.h": "1c1d6c7f44e38f9475349599210776fe509410fb3132acca5ab60b74d2ae93bb",
+    "src/includes/cuda_util.h": "4f953541e5f1f9a9a123670a4d7f0ca15d066ac9f169473989715c7095cab608",
+    "src/includes/kernels.h": "0c08526ab6b5a5eca6a9162b86e58c483d5163da6df6aef9b2cd6882a59df2c5"
+  },
+  "git_head": {
+    "exit_code": 0,
+    "output": "ba13f11946e919d08e5ec83c13021d7e413ed733"
+  },
+  "git_status": {
+    "exit_code": 0,
+    "output": "## chen/flash-attention...origin/chen/flash-attention\n?? compile_attention_resident.sh\n?? compile_flash_attention.sh\n?? experiments/\n?? minitorch.egg-info/\n?? minitorch/__pycache__/\n?? minitorch/cuda_kernels/\n?? project/__pycache__/\n?? src/attention_resident.cu\n?? src/flash_attention.cu\n?? src/flash_attention_forward.cu\n?? workdir_vocab10000_lr0.02_embd256/"
+  },
+  "nvcc": {
+    "exit_code": 0,
+    "output": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2024 NVIDIA Corporation\nBuilt on Tue_Feb_27_16:19:38_PST_2024\nCuda compilation tools, release 12.4, V12.4.99\nBuild cuda_12.4.r12.4/compiler.33961263_0"
+  },
+  "gpu": {
+    "exit_code": 0,
+    "output": "Tesla V100-SXM2-32GB, 580.178.04"
+  },
+  "planned_shapes": [
+    [
+      1,
+      8,
+      39,
+      32
+    ],
+    [
+      1,
+      8,
+      64,
+      32
+    ],
+    [
+      1,
+      8,
+      128,
+      32
+    ],
+    [
+      1,
+      8,
+      256,
+      32
+    ],
+    [
+      1,
+      8,
+      512,
+      32
+    ],
+    [
+      1,
+      8,
+      1024,
+      32
+    ],
+    [
+      128,
+      8,
+      39,
+      32
+    ],
+    [
+      128,
+      8,
+      64,
+      32
+    ],
+    [
+      128,
+      8,
+      128,
+      32
+    ],
+    [
+      128,
+      8,
+      256,
+      32
+    ],
+    [
+      128,
+      8,
+      512,
+      32
+    ]
+  ],
+  "warmup_per_method": 3,
+  "repeats_per_method": 12,
+  "command": [
+    "/ocean/projects/cis260267p/cliu68/11868-final-project/.venv/bin/python",
+    "-u",
+    "-B",
+    "experiments/benchmark_attention_resident.py",
+    "--suite",
+    "all",
+    "--warmup",
+    "3",
+    "--repeats",
+    "12",
+    "--output-dir",
+    "/ocean/projects/cis260267p/cliu68/11868-final-project/experiments/attention-resident-20261102T203321Z-RfwCof/results"
+  ]
+}

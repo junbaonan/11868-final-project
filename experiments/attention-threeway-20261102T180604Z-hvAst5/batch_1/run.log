@@ -1,0 +1,22 @@
+Reports: /ocean/projects/cis260267p/cliu68/11868-final-project/experiments/attention-threeway-20261102T180604Z-hvAst5/batch_1/results
+Running length_39 [1, 8, 39, 32] ...
+PASS length_39: unfused=10.5595 ms, fused=8.1235 ms, flash=0.4764 ms
+Running length_64 [1, 8, 64, 32] ...
+PASS length_64: unfused=11.2923 ms, fused=8.9624 ms, flash=0.5083 ms
+Running length_128 [1, 8, 128, 32] ...
+PASS length_128: unfused=15.3999 ms, fused=12.0053 ms, flash=0.6090 ms
+Running length_256 [1, 8, 256, 32] ...
+PASS length_256: unfused=36.1370 ms, fused=27.6087 ms, flash=0.8122 ms
+Running length_512 [1, 8, 512, 32] ...
+PASS length_512: unfused=122.8875 ms, fused=92.1675 ms, flash=1.2250 ms
+Running length_1024 [1, 8, 1024, 32] ...
+PASS length_1024: unfused=515.5404 ms, fused=404.5580 ms, flash=2.1348 ms
+| Case | B | H | N | D | Unfused ms | Fused ms | Flash ms | Unfused / Fused | Unfused / Flash | Fused / Flash | Status |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| length_39 | 1 | 8 | 39 | 32 | 10.5595 | 8.1235 | 0.4764 | 1.300x | 22.165x | 17.051x | passed |
+| length_64 | 1 | 8 | 64 | 32 | 11.2923 | 8.9624 | 0.5083 | 1.260x | 22.216x | 17.633x | passed |
+| length_128 | 1 | 8 | 128 | 32 | 15.3999 | 12.0053 | 0.6090 | 1.283x | 25.288x | 19.714x | passed |
+| length_256 | 1 | 8 | 256 | 32 | 36.1370 | 27.6087 | 0.8122 | 1.309x | 44.493x | 33.993x | passed |
+| length_512 | 1 | 8 | 512 | 32 | 122.8875 | 92.1675 | 1.2250 | 1.333x | 100.316x | 75.239x | passed |
+| length_1024 | 1 | 8 | 1024 | 32 | 515.5404 | 404.5580 | 2.1348 | 1.274x | 241.491x | 189.505x | passed |
+PASSED: 6/6 cases. Reports: /ocean/projects/cis260267p/cliu68/11868-final-project/experiments/attention-threeway-20261102T180604Z-hvAst5/batch_1/results
