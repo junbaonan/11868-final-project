@@ -382,11 +382,10 @@ class MatMul(Function):
 
 class Attn_Softmax(Function):
     @staticmethod
-    def forward(ctx: Context, q: Tensor, k: Tensor, v: Tensor, causal: Tensor) -> Tensor:
-      is_causal = bool(causal.item())      
-      out, m, l = q.f.flash_attention_fw(q, k, v, is_causal)
-      ctx.save_for_backward(q, k, v, out, m, l, is_causal)
-      return out
+    def forward(ctx: Context, inp: Tensor, mask: Tensor) -> Tensor:
+        out = inp.f.attn_softmax_fw(inp.contiguous(), mask.contiguous())
+        ctx.save_for_backward(out)
+        return out
 
     @staticmethod
     def backward(ctx: Context, out_grad: Tensor) -> Tensor:

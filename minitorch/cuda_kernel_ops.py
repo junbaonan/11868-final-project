@@ -384,9 +384,11 @@ class CudaKernelOps(TensorOps):
         lib_flash.launch_flash_attention.argtypes = (
             [ptr] * 6 + [ctypes.c_int] * 3 + [ctypes.c_bool, ctypes.c_void_p]
         )
-        lib_flash.launch_flash_attention.restype = None # means return nothing, i.e. void f() in c/c++
+        lib_flash.launch_flash_attention.restype = ctypes.c_int
+        lib_flash.flash_attention_error_string.argtypes = [ctypes.c_int]
+        lib_flash.flash_attention_error_string.restype = ctypes.c_char_p
 
-        lib_flash.launch_flash_attention(
+        status = lib_flash.launch_flash_attention(
             q._tensor._storage,
             k._tensor._storage,
             v._tensor._storage,
@@ -400,6 +402,8 @@ class CudaKernelOps(TensorOps):
             torch.cuda.current_stream().cuda_stream,
         )
         
+        if status:
+            raise RuntimeError(lib_flash.flash_attention_error_string(status).decode())
         return out, m, l
 
     @staticmethod

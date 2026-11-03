@@ -136,10 +136,15 @@ __global__ void flash_attention_forward(
     }
 }
 
-extern "C" void launch_flash_attention(
-    float* Q,
-    float* K,
-    float* V,
+extern "C" const char* flash_attention_error_string(int status)
+{
+    return cudaGetErrorString(static_cast<cudaError_t>(status));
+}
+
+extern "C" int launch_flash_attention(
+    const float* Q,
+    const float* K,
+    const float* V,
     float* O,
     float* m,
     float* l,
@@ -150,26 +155,19 @@ extern "C" void launch_flash_attention(
     cudaStream_t stream
 )
 {
+    if (batch_heads <= 0 || T <= 0 || d <= 0 || d > 64) {
+        return static_cast<int>(cudaErrorInvalidValue);
+    }
     size_t tensor_bytes = static_cast<size_t>(batch_heads) * T * d * sizeof(float); // [BH, T, d]
     size_t stat_bytes = static_cast<size_t>(batch_heads) * T * sizeof(float); // [BH, T]
     // will overflow if no converting to size_t
-    float* gpu_Q;
-    float* gpu_K;
-    float* gpu_V;
-    float* gpu_O;
-    float* gpu_m;
-    float* gpu_l;
-
-    cudaMalloc(reinterpret_cast<void**>(&gpu_Q), tensor_bytes);
-    cudaMalloc(reinterpret_cast<void**>(&gpu_K), tensor_bytes);
-    cudaMalloc(reinterpret_cast<void**>(&gpu_V), tensor_bytes);
-    cudaMalloc(reinterpret_cast<void**>(&gpu_O), tensor_bytes);
-    cudaMalloc(reinterpret_cast<void**>(&gpu_m), stat_bytes);
-    cudaMalloc(reinterpret_cast<void**>(&gpu_l), stat_bytes);
-
-    cudaMemcpyAsync(gpu_Q, Q, tensor_bytes, cudaMemcpyHostToDevice, stream); // target, from, space, cpu->gpu, which gpu task queue
-    cudaMemcpyAsync(gpu_K, K, tensor_bytes, cudaMemcpyHostToDevice, stream);
-    cudaMemcpyAsync(gpu_V, V, tensor_bytes, cudaMemcpyHostToDevice, stream);
+    float* gpu_Q = nullptr;
+    float* gpu_K = nullptr;
+    float* gpu_V = nullptr;
+    float* gpu_O = nullptr;
+    float* gpu_m = nullptr;
+    float* gpu_l = nullptr;
+    cudaError_t status = cudaSuccess;
 
     const int block_row = 32;
     const int block_col = 32;
@@ -181,6 +179,18 @@ extern "C" void launch_flash_attention(
         + block_row * block_col // S
     ) * sizeof(float);
 
+#define FA_CUDA(call) do { status = (call); if (status != cudaSuccess) goto cleanup; } while (0)
+    FA_CUDA(cudaMalloc(reinterpret_cast<void**>(&gpu_Q), tensor_bytes));
+    FA_CUDA(cudaMalloc(reinterpret_cast<void**>(&gpu_K), tensor_bytes));
+    FA_CUDA(cudaMalloc(reinterpret_cast<void**>(&gpu_V), tensor_bytes));
+    FA_CUDA(cudaMalloc(reinterpret_cast<void**>(&gpu_O), tensor_bytes));
+    FA_CUDA(cudaMalloc(reinterpret_cast<void**>(&gpu_m), stat_bytes));
+    FA_CUDA(cudaMalloc(reinterpret_cast<void**>(&gpu_l), stat_bytes));
+
+    FA_CUDA(cudaMemcpyAsync(gpu_Q, Q, tensor_bytes, cudaMemcpyHostToDevice, stream));
+    FA_CUDA(cudaMemcpyAsync(gpu_K, K, tensor_bytes, cudaMemcpyHostToDevice, stream));
+    FA_CUDA(cudaMemcpyAsync(gpu_V, V, tensor_bytes, cudaMemcpyHostToDevice, stream));
+
     flash_attention_forward<block_row, block_col>
         <<<batch_heads, block_row, shared_bytes, stream>>>(
             gpu_Q, gpu_K, gpu_V,
@@ -188,16 +198,20 @@ extern "C" void launch_flash_attention(
             T, d, causal
         );
 
-    cudaMemcpyAsync(O, gpu_O, tensor_bytes, cudaMemcpyDeviceToHost, stream); //return from gpu to cpu
-    cudaMemcpyAsync(m, gpu_m, stat_bytes, cudaMemcpyDeviceToHost, stream);
-    cudaMemcpyAsync(l, gpu_l, stat_bytes, cudaMemcpyDeviceToHost, stream);
+    FA_CUDA(cudaGetLastError());
+    FA_CUDA(cudaMemcpyAsync(O, gpu_O, tensor_bytes, cudaMemcpyDeviceToHost, stream));
+    FA_CUDA(cudaMemcpyAsync(m, gpu_m, stat_bytes, cudaMemcpyDeviceToHost, stream));
+    FA_CUDA(cudaMemcpyAsync(l, gpu_l, stat_bytes, cudaMemcpyDeviceToHost, stream));
+    FA_CUDA(cudaStreamSynchronize(stream));
 
-    cudaStreamSynchronize(stream); // waiting tasks in gpu stream all complete
-
+cleanup:
+    if (status != cudaSuccess) cudaStreamSynchronize(stream);
     cudaFree(gpu_Q);
     cudaFree(gpu_K);
     cudaFree(gpu_V);
     cudaFree(gpu_O);
     cudaFree(gpu_m);
     cudaFree(gpu_l);
+#undef FA_CUDA
+    return static_cast<int>(status);
 }

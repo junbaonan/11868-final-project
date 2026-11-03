@@ -1,0 +1,53 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[accepted]{mlsys2024}
+\setcitestyle{numbers}
+\mlsystitlerunning{FlashAttention in MiniTorch}
+\newcommand{\pending}[1]{\par\noindent\textbf{[Draft TODO: #1]}\par}
+\begin{document}
+\twocolumn[
+\mlsystitle{Reproducing FlashAttention in MiniTorch\\Mid-term Report}
+\begin{mlsysauthorlist}
+\mlsysauthor{Junbao Nan}{cmu}
+\mlsysauthor{Chen Liu}{cmu}
+\mlsysauthor{Yutong Yao}{cmu}
+\end{mlsysauthorlist}
+\mlsysaffiliation{cmu}{Carnegie Mellon University}
+\vskip 0.2in
+]
+% Course report: omit conference publication/copyright notice.
+\section{Introduction and Motivation}
+\pending{Condense the approved proposal introduction. State the memory/IO problem and the goal of reproducing original FlashAttention forward and backward in MiniTorch.}
+\section{Related Work and Background}
+\pending{Adapt the approved proposal background. Cite original FlashAttention and the MiniTorch baseline; distinguish algorithm reproduction from matching official kernel performance.}
+\section{Methodology}
+For each batch and head, the target operation is
+\[
+O=\operatorname{softmax}(QK^\top/\sqrt{d}+M)V,
+\]
+where $Q,K,V\in\mathbb{R}^{T\times d}$ and $M$ is the optional causal mask.
+\pending{Describe K/V outer tiling, Q inner tiling, stable online softmax, and the normalized output update.}
+\section{Implementation Details}
+The current forward implementation uses contiguous FP32 inputs, optional causal masking, and $32\times32$ score tiles. It stores row-wise maxima $m$ and exponential sums $l$ for subsequent backward recomputation. The initial validation scope is $d\leq64$.
+\pending{Describe Python Tensor/Function/backend bindings and the CUDA host launcher. Explicitly separate host-array calls including transfers from future GPU-resident measurements.}
+\section{Experiments and Current Results}
+\subsection{Correctness}
+\pending{Insert actual PSC test outcomes, shapes, tolerances, output/LSE errors, and MiniTorch integration results. Until confirmed, describe validation as pending rather than passed.}
+\subsection{Performance}
+\pending{Insert Yao's measurements on the validated project kernel. Preserve Chen's earlier temporary-kernel results as separate evidence; do not relabel them as results of this implementation. Report GPU, shapes, timing scope, warmup and repeats.}
+\section{Analysis and Limitations}
+\pending{Analyze measured behavior. Current design uses one CUDA block per batch/head and scalar dot products; tiling alone does not guarantee speedup. State that backward, end-to-end training, and GPU-resident benchmarking are not yet complete.}
+\section{Remaining Work and Timeline}
+\pending{List backward recomputation and dQ/dK/dV, gradient checks, integration, profiling and final experiments. Add concrete owners and dates after team/TA discussion.}
+\section{Team Member Contributions}
+\pending{Confirm actual completed contributions with all members: Junbao core kernel; Chen correctness/benchmark integration; Yutong profiling and performance analysis. Distinguish completed work from planned responsibilities.}
+\begin{thebibliography}{2}
+\bibitem{flashattention} Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra, and Christopher R\'e. FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness. NeurIPS, 2022.
+\bibitem{minitorch} MiniTorch. \url{https://minitorch.github.io/}.
+\end{thebibliography}
+\end{document}

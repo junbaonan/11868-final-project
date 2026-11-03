@@ -14,7 +14,9 @@ class FlashAttention:
         self.lib.launch_flash_attention.argtypes = (
             [ptr] * 6 + [ctypes.c_int] * 3 + [ctypes.c_bool, ctypes.c_void_p]
         )
-        self.lib.launch_flash_attention.restype = None
+        self.lib.launch_flash_attention.restype = ctypes.c_int
+        self.lib.flash_attention_error_string.argtypes = [ctypes.c_int]
+        self.lib.flash_attention_error_string.restype = ctypes.c_char_p
 
     def host(self, q, k, v, causal=False, with_lse=True):
         if q.ndim != 4 or any(x.shape != q.shape for x in (k, v)):
@@ -28,8 +30,10 @@ class FlashAttention:
         m = np.empty((B, H, T), dtype=np.float32)
         l = np.empty_like(m)
         # Native code synchronizes before return; this is a host-array API.
-        self.lib.launch_flash_attention(
+        status = self.lib.launch_flash_attention(
             q.reshape(-1), k.reshape(-1), v.reshape(-1), out.reshape(-1),
             m.reshape(-1), l.reshape(-1), B * H, T, d, causal, None,
         )
+        if status:
+            raise RuntimeError(self.lib.flash_attention_error_string(status).decode())
         return out, m + np.log(l) if with_lse else None
