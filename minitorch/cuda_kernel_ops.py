@@ -26,6 +26,7 @@ import torch
 lib = ctypes.CDLL("minitorch/cuda_kernels/combine.so")
 lib_softmax = ctypes.CDLL("minitorch/cuda_kernels/softmax_kernel.so")
 lib_layernorm = ctypes.CDLL("minitorch/cuda_kernels/layernorm_kernel.so")
+lib_flash = ctypes.CDLL("minitorch/cuda_kernels/flash_attention.so")
 datatype = np.float32
 
 # function map
@@ -371,6 +372,35 @@ class CudaKernelOps(TensorOps):
             out = out.view(*ls)
             # print(f"Debug in matmul: output shape {out.shape}")
         return out
+      
+    @staticmethod
+    def flash_attention_fw(q: Tensor, k: Tensor, v: Tensor, causal: bool):
+        B, H, T, d = q.shape
+        m = q.zeros((B, H, T))
+        l = q.zeros((B, H, T))
+        out = q.zeros()
+
+        ptr = np.ctypeslib.ndpointer(dtype=datatype, ndim=1, flags="C_CONTIGUOUS") # 1 dim array in memory, tensor shape is stored seperately
+        lib_flash.launch_flash_attention.argtypes = (
+            [ptr] * 6 + [ctypes.c_int] * 3 + [ctypes.c_bool, ctypes.c_void_p]
+        )
+        lib_flash.launch_flash_attention.restype = None # means return nothing, i.e. void f() in c/c++
+
+        lib_flash.launch_flash_attention(
+            q._tensor._storage,
+            k._tensor._storage,
+            v._tensor._storage,
+            out._tensor._storage,
+            m._tensor._storage,
+            l._tensor._storage,
+            B * H,
+            T,
+            d,
+            causal,
+            torch.cuda.current_stream().cuda_stream,
+        )
+        
+        return out, m, l
 
     @staticmethod
     def attn_softmax_fw(inp: Tensor, mask: Tensor):

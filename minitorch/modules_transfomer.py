@@ -105,31 +105,12 @@ class MultiHeadAttention(Module):
         _, _, k_dim, _ = kT.shape
         _, _, _, v_dim = v.shape
         assert q_dim == k_dim == v_dim
-        result = None
-        
-        if not self.use_fused_kernel:
-            # COPY FROM ASSIGN3_3
-            s = (q @ kT) / np.sqrt(self.attn_hidden_dim)
-            if self.causal:
-                mask = self.create_causal_mask(batch_size, num_head, queries_len)
-                s = s + mask
-            a = softmax(s, dim=3)
-            result = a @ v
-            result = result.permute(0, 2, 1, 3).contiguous()
-            result = result.view(batch_size, queries_len, num_head * v_dim)
-        else:
-            # BEGIN ASSIGN4_3
-            s = (q @ kT) / np.sqrt(self.attn_hidden_dim)
-            if self.causal:
-                s += self.create_causal_mask(batch_size, num_head, queries_len)
-            mask = s.zeros((batch_size, 1, 1, queries_len))
-            a = s.attn_softmax(mask)
-            result = a @ v
-            result = result.permute(0, 2, 1, 3).contiguous()
-            result = result.view(batch_size, queries_len, num_head * v_dim)
-            # END ASSIGN4_3
-
-        return result
+        k = kT.permute(0, 1, 3, 2).contiguous() # k: B H T d
+        q = q.contiguous() # because q and v were permuted
+        v = v.contiguous()
+        result = q.flash_attention(k, v, self.causal)
+        result = result.permute(0, 2, 1, 3).contiguous() # result: B T H d
+        return result.view(batch_size, queries_len, num_head * v_dim)
 
     def forward(self, x):
         """Computes MultiHeadAttention with causal masking if needed. 

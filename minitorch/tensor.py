@@ -37,6 +37,7 @@ from .tensor_functions import (
     Tanh,
     Attn_Softmax,
     LayerNorm,
+    FlashAttention
 )
 
 if TYPE_CHECKING:
@@ -425,3 +426,6 @@ class Tensor:
 
     def layernorm(self, gamma: Tensor, beta: Tensor) -> Tensor:
       return LayerNorm.apply(self, gamma, beta)
+    
+    def flash_attention(self, k: Tensor, v: Tensor, causal: bool = False) -> Tensor:
+        return FlashAttention.apply(self, k, v, self._ensure_tensor(causal)) # causal -> shape(1,)

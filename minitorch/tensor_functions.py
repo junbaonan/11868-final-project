@@ -382,12 +382,11 @@ class MatMul(Function):
 
 class Attn_Softmax(Function):
     @staticmethod
-    def forward(ctx: Context, inp: Tensor, mask: Tensor) -> Tensor:
-      #   BEGIN ASSIGN4_1_1
-      out = inp.f.attn_softmax_fw(inp.contiguous(), mask.contiguous())
-      ctx.save_for_backward(out)
+    def forward(ctx: Context, q: Tensor, k: Tensor, v: Tensor, causal: Tensor) -> Tensor:
+      is_causal = bool(causal.item())      
+      out, m, l = q.f.flash_attention_fw(q, k, v, is_causal)
+      ctx.save_for_backward(q, k, v, out, m, l, is_causal)
       return out
-      #   END ASSIGN4_1_1
 
     @staticmethod
     def backward(ctx: Context, out_grad: Tensor) -> Tensor:
@@ -396,7 +395,6 @@ class Attn_Softmax(Function):
       inp_grad = out.f.attn_softmax_bw(out_grad.contiguous(), out)
       return inp_grad, 0.0
       #   END ASSIGN4_1_2
-
 
 class LayerNorm(Function):
     @staticmethod
@@ -417,6 +415,18 @@ class LayerNorm(Function):
       return inp.f.layernorm_bw(out_grad.contiguous(), inp, gamma, beta, var, mean)
       #   END ASSIGN4_2_2
 
+      
+class FlashAttention(Function):
+    @staticmethod
+    def forward(ctx: Context, q: Tensor, k: Tensor, v: Tensor, causal: Tensor) -> Tensor:
+          is_causal = bool(causal.item())      
+          out, m, l = q.f.flash_attention_fw(q, k, v, is_causal)
+          ctx.save_for_backward(q, k, v, out, m, l, is_causal) # m: [B, H, T], l: the denominator in [B, H, T]
+          return out
+
+    @staticmethod
+    def backward(ctx: Context, out_grad: Tensor) -> Tensor:
+      raise NotImplementedError("backward waiting for implemented")
 
 # Helpers for Constructing tensors
 def zeros(shape: UserShape, backend: TensorBackend = SimpleBackend) -> Tensor:

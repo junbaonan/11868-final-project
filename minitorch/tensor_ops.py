@@ -46,6 +46,10 @@ class TensorOps:
     @staticmethod
     def matrix_multiply(a: Tensor, b: Tensor) -> Tensor:
         raise NotImplementedError("Not implemented in this assignment")
+        
+    @staticmethod
+    def flash_attention_fw(q: Tensor, k: Tensor, v: Tensor, causal:bool):
+        raise NotImplementedError("flashattention forward waiting for implement")
 
     cuda = False
 
@@ -98,6 +102,7 @@ class TensorBackend:
         self.attn_softmax_bw = ops.attn_softmax_bw
         self.layernorm_fw = ops.layernorm_fw
         self.layernorm_bw = ops.layernorm_bw
+        self.flash_attention_fw = ops.flash_attention_fw
 
 
 class SimpleOps(TensorOps):
