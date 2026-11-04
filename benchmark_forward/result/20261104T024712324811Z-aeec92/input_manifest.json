@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "base_seed": 3399682469437286303,
+  "numpy_version": "2.3.5",
+  "distribution": "independent standard normal",
+  "layout": "B,H,N,D",
+  "dtype": "float32",
+  "causal": true,
+  "recommended_warmup": 10,
+  "recommended_timed_repeats": 50,
+  "timing": "Load inputs before timing; reuse identical inputs across methods and repeats.",
+  "cases": [
+    {
+      "name": "length_39",
+      "shape": [
+        1,
+        8,
+        39,
+        32
+      ],
+      "seed": 3399682471022293256,
+      "file": "length_39.npz",
+      "causal": true,
+      "current_three_way_supported": true,
+      "sha256": {
+        "q": "fddd1a873a0499a78cc98570569e408bdc0f3631f524d47c4dc2d424137befe6",
+        "k": "d353bb5167318752f4b087a9017b2ce83edb2718a3d2115ce8491d801f7f3670",
+        "v": "84fb35e5a598887e04324328488bc18d7dd7bf609e1b7542769350eb35d12444"
+      }
+    },
+    {
+      "name": "length_64",
+      "shape": [
+        1,
+        8,
+        64,
+        32
+      ],
+      "seed": 3399682471332554702,
+      "file": "length_64.npz",
+      "causal": true,
+      "current_three_way_supported": true,
+      "sha256": {
+        "q": "23e6106e77fbb5b7f60ce9e757d01bbbb20795041eb21e0f67e3ecaa5f11628c",
+        "k": "cd5f04f6735e01656ea1a6b62215e043f9cb78a924bfff603fd2a5a4d6efc2b7",
+        "v": "9f2f0ab4a5fffbb5052cf1bd2cd7646f941ba2b418f9c5c07cb2e030ea1f1534"
+      }
+    },
+    {
+      "name": "length_128",
+      "shape": [
+        1,
+        8,
+        128,
+        32
+      ],
+      "seed": 3399682469612221836,
+      "file": "length_128.npz",
+      "causal": true,
+      "current_three_way_supported": true,
+      "sha256": {
+        "q": "025e1012ddf425d3dcef7a996a30d366eb71ed78b6755109eb77ee0a72d75a97",
+        "k": "30d54d6cb724aa9859ff310b438ee4bb9fd2172a11b91e442bd1f2666c605700",
+        "v": "0f75d7712a4c9893ffe44c1bbf558ec00f0b3f8919e1b334e5ef160887ef2ee7"
+      }
+    },
+    {
+      "name": "length_256",
+      "shape": [
+        1,
+        8,
+        256,
+        32
+      ],
+      "seed": 3399682469607571926,
+      "file": "length_256.npz",
+      "causal": true,
+      "current_three_way_supported": true,
+      "sha256": {
+        "q": "b40958a5908c00a407b5db56639564d351c079326626ab2ff32ce9c93c59c690",
+        "k": "8c6022cd48b774bd1abfd9e86499e368bbd5586859b65fb06e8cf4d96e578292",
+        "v": "7c82f239f3bec7ddbd6b7e913d2c84c46e5f664150d6c94ba009344aaa72b73c"
+      }
+    },
+    {
+      "name": "length_512",
+      "shape": [
+        1,
+        8,
+        512,
+        32
+      ],
+      "seed": 3399682470543051611,
+      "file": "length_512.npz",
+      "causal": true,
+      "current_three_way_supported": true,
+      "sha256": {
+        "q": "f607d2d9fe8412e16c29a3c2a30cd38639b557f9c40944104e4d7d4add727c22",
+        "k": "a6a0ae697acd46fcdffb154fe5d929607d72df76b20d92fc9c799615117d1b10",
+        "v": "f04f46ce9e129618bbff0874ff46b388b9901d1f24652c2fba25048b9fcd97f2"
+      }
+    },
+    {
+      "name": "length_1024",
+      "shape": [
+        1,
+        8,
+        1024,
+        32
+      ],
+      "seed": 3399682472510423341,
+      "file": "length_1024.npz",
+      "causal": true,
+      "current_three_way_supported": true,
+      "sha256": {
+        "q": "1b935dc019720f183c3b950cb776e44561024b293a8aa04a4771ca0963c64a19",
+        "k": "5d616f7fa2726a1a5fc914b96f42b728d86d88317e6c37658839b62623514d98",
+        "v": "9448f2fe4b57085622f4b4fde751362ac7bdf1c2632b4faaf23ee67f184cb849"
+      }
+    }
+  ]
+}
