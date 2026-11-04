@@ -1,0 +1,71 @@
+RUNPOD HANDOFF — MINITORCH FLASHATTENTION MIDTERM
+Written: 2026-11-04T02:04:25+00:00
+Reviewed repository HEAD: b53a875e710a52f99818279fb0c4ef2b90342404
+
+GOAL AND OWNER
+User is Yutong Yao, responsible for benchmarking, profiling and analysis.
+Project reproduces original FlashAttention in CUDA and integrates forward and
+backward with MiniTorch. Midterm focus: validated forward, preliminary comparison
+results, and clear backward progress. Junbao owns kernels; Chen owns baseline,
+correctness and integration; Yutong owns evaluation. See GP/plan.txt and PDFs.
+
+CURRENT STATUS
+- Current src/flash_attention.cu implements FP32 forward, causal/noncausal masks,
+  partial tiles and online softmax; 32x32 tiles, head dimension d <= 64.
+- MiniTorch Tensor/backend/MultiHeadAttention wiring exists.
+- Backward in minitorch/tensor_functions.py raises NotImplementedError; training
+  through this operator is not ready.
+- No confirmed GPU validation of the CURRENT kernel was found in reviewed files.
+  Saved GPU results describe Chen's EARLIER kernel, not Junbao's current kernel.
+- Local check actually run: python3 -B experiments/check_attention_benchmark.py;
+  all 30 CPU benchmark-protocol checks passed. This is not CUDA validation.
+- No GPU build, remote login, benchmark or training run has occurred in this chat.
+
+NEXT TASK ON RUNPOD
+1. Read repository AGENTS.md, GP/plan.txt, GP/log/INDEX.log, and relevant logs.
+   Inspect environment and working tree before changing anything.
+2. Confirm NVIDIA GPU, nvcc, Python dependencies and compatible CUDA environment.
+   Existing PSC sbatch script has cluster/account-specific paths; do not reuse
+   those paths or Slurm submission commands unchanged on Runpod.
+3. From repository root, build with bash -e compile_cuda.sh, run CPU protocol
+   checks, then experiments/test_project_flash_attention.py on GPU. Resolve
+   correctness failures before collecting performance results.
+4. Run experiments/benchmark_attention_forward.py for three paths: standard
+   attention, HW4 fused-softmax attention, and CURRENT project FlashAttention.
+   Initial suggestion: --suite sweep --lengths 39 64 128 --warmup 3 --repeats 12.
+   Uses B1,H8,D32,FP32,causal; seeded random Q/K/V, one input triple per shape.
+   Twelve timed calls per method reuse inputs; summary is median, not mean.
+   This initial workload is a recommendation, not a completed experiment.
+5. Preserve raw results/code and library hashes/environment; write timing/speedup,
+   error table and concise analysis/remaining-work timeline. Extend workloads
+   only as appropriate after the small sweep succeeds.
+
+MEASUREMENT LIMITS
+Existing script includes allocation, CPU/GPU copies, masking and head merge.
+It excludes QKV projections, full model, backward and training. It saves timing
+samples/speedups and error details; independent peak memory is NOT implemented.
+The proposal requests transfer-excluded GPU measurements; resident benchmarking
+for current kernel still needs adaptation. Preserved old resident scripts cannot
+be assumed compatible. Do not mix GPUs or timing scopes to claim a speedup.
+Report pending measurements and slowdowns honestly; old results stay distinct.
+
+PERSISTENT USER RULES
+Keep detailed logs automatically, including commands, rationale, changes, failed
+attempts, actual tests/results and handoff. No reminders or permission needed.
+Local log location: GP/log/, OUTSIDE 11868-final-project/.
+With GP copied to /workspace/GP, remote logs belong in /workspace/GP/log/.
+Treat Mac absolute logging paths in copied instructions as that remote mapping;
+never recreate a repository-internal log directory. Keep local paths unchanged.
+Do NOT git add, commit or push. User handles Git staging/publication.
+
+TRANSFER AND HANDOFF
+Copy whole GP context: repository (including untracked AGENTS.md), sibling log/,
+plan.txt and PDFs. A Git clone alone omits sibling context and untracked files.
+New remote sessions should read these files rather than assume chat continuity.
+Use tmux for SSH disconnects; copy code changes/results/logs back before deleting
+Pod. Pod termination/storage behavior is documented in the workflow session log.
+
+RECORD OF THIS HANDOFF
+User requested this short .log. Only this file and the log index were authored.
+Starting status: modified .DS_Store and untracked AGENTS.md; left untouched.
+No staging, commits, pushes, remote operations or GPU work were performed.
