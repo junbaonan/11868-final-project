@@ -1,0 +1,25 @@
+{
+  "status": "invalidated",
+  "seed": 2198801359430233474,
+  "lengths": [
+    39
+  ],
+  "warmup": 1,
+  "repeats": 6,
+  "project_root": "/11868-final-project",
+  "inputs_cleaned": true,
+  "started_at_utc": "2026-11-04T03:10:14.478289+00:00",
+  "workflow_sha256": {
+    "generate_data.py": "20e5df508ee21f92b74ad0fe7378ec02b713f005f8fc31b4e65876bf7b535035",
+    "benchmark_attention_forward.py": "e921627bd5fb4b10f5bfb37035a2c4c880f57e4f619819a07736bf2578f7e728",
+    "project_flash_attention.py": "2e208ba2abc129699abe11ae4d827ae61b09da46e2512959cb456e67b9407724",
+    "check_attention_benchmark.py": "5b833832e69079067d74c2b7b28d7fea93ff795992365d9d1dac095ec2db84c2",
+    "summarize.py": "f06d880dfe57e3a969574573ee8fef781918e8b03ef33378e32e8f1ab654982d",
+    "run_benchmark.py": "a26b97967245d51116a0f0fc7547d3640d09b08c2155d533612041dc3e53a707",
+    "check_workflow.py": "e4b51f610335ef64a3add7956f519447c946a8bf19542660e3567e3f975a38b1",
+    "memory_profile.py": "dd399306f8860726be8f0d5ccf3908861e87dfe1b7addb6cbc348e674d3effc2",
+    "memory_trace.cpp": "435e9c79f506d7f197f5f0084e6b12064b05b529b222a1680037e145120904cb"
+  },
+  "finished_at_utc": "2026-11-04T03:10:20.453648+00:00",
+  "error": "Development smoke memory values invalidated: CUPTI context aliases were double-counted. Corrected test is 20261104T031058891248Z-e1bc87."
+}

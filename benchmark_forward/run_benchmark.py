@@ -74,16 +74,19 @@ def main(argv=None):
             # Preserve the exact workflow used for this run, without input arrays.
             source = run / 'source'
             source.mkdir()
-            for path in HERE.glob('*.py'):
+            for path in list(HERE.glob('*.py')) + list(HERE.glob('*.cpp')):
                 shutil.copy2(path, source / path.name)
             state['workflow_sha256'] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-                                        for p in source.glob('*.py')}
+                                        for p in source.iterdir()}
             state['status'] = 'running'
             (run / 'workflow.json').write_text(json.dumps(state, indent=2) + '\n')
             execute([sys.executable, '-B', str(HERE / 'benchmark_attention_forward.py'),
                 '--suite', 'sweep', '--lengths', *map(str, args.lengths), '--warmup', str(args.warmup),
                 '--repeats', str(args.repeats), '--seed', str(seed), '--input-dir', str(inputs),
                 '--output-dir', str(run / 'measurement')])
+            print('Latency pass complete; starting separate GPU memory pass.', flush=True)
+            execute([sys.executable, '-B', str(HERE / 'memory_profile.py'),
+                     '--input-dir', str(inputs), '--output', str(run / 'memory.json')])
             state['status'], code = 'passed', 0
     except KeyboardInterrupt:
         state['status'], state['error'], code = 'interrupted', 'Interrupted by signal or keyboard', 130
@@ -109,6 +112,17 @@ def main(argv=None):
         (run / 'workflow.json').write_text(json.dumps(state, indent=2) + '\n')
         # Keep measurement reports at the run root for convenient summaries.
         measurement = run / 'measurement'
+        if (measurement / 'results.json').exists() and (run / 'memory.json').exists():
+            from benchmark_attention_forward import write_reports
+            report = json.loads((measurement / 'results.json').read_text())
+            memory = json.loads((run / 'memory.json').read_text())
+            report['memory_measurement'] = memory
+            by_name = {case['name']: case for case in memory['cases']}
+            for case in report['cases']:
+                case['memory'] = by_name.get(case['name'], {}).get('methods', {})
+            if memory['status'] != 'passed':
+                report['status'] = 'failed'
+            write_reports(report, measurement)
         for name in ('results.json', 'results.csv', 'results.md'):
             if (measurement / name).exists():
                 shutil.copy2(measurement / name, run / name)

@@ -22,7 +22,8 @@ Every run saves a new permanent folder in `result/` containing:
 
 - `results.json`: every timing sample, correctness checks, medians, means,
   sample standard deviations, speedups, environment and source/library hashes.
-- `results.csv` and `results.md`: per-case reports.
+- `results.csv` and `results.md`: per-case timing and GPU allocation memory reports.
+- `memory.json`: separate CUPTI pass with per-method/shape allocation metrics.
 - `input_manifest.json`: seed, per-array hashes and shapes; no array data.
 - `workflow.json`, `run.log`, and `source/`: lifecycle status and workflow snapshot.
 
@@ -68,9 +69,33 @@ This folder is inside the project Git checkout. No staging or publication is per
 ```
 
 The CPU checks validate bookkeeping and cleanup without running the GPU benchmark.
-The new orchestrator has not yet been run on GPU. Earlier GPU kernel checks and
-three-method smoke results passed before this workflow refactor.
+The orchestrator passed a full timing sweep and a one-size GPU smoke test with
+CUPTI memory reporting. CPU lifecycle checks cover cleanup and memory-pass failure.
 
 Times measure complete CPU-to-CPU forward calls, including allocation, transfers,
 masking and head merge. They exclude projections, backward and training. They are
-not transfer-excluded GPU kernel measurements. Peak memory is not measured.
+not transfer-excluded GPU kernel measurements. GPU memory is measured in a separate process after latency timing: one warmed,
+untimed forward call per method and input size. CUPTI traces driver/runtime
+allocation and release events in the executing CUDA context. Reports include
+peak live allocation bytes/MiB, total allocation churn, allocation count, and
+bytes retained at call end. PyTorch's allocator cache is emptied before each
+capture. Missing or dropped allocation events fail the memory pass rather than
+silently recording zero. Previous results without memory fields stay unchanged.
+
+This measures device allocations created during the call. It excludes pre-existing
+context/module memory, host RAM, register/shared-memory usage, and other processes;
+it is not total process VRAM. Allocator reservation can differ from tensor size.
+CUPTI allocation events are documented at
+https://docs.nvidia.com/cupti/api/structCUpti__ActivityMemory4.html .
+
+Memory profiling requires CUDA 12.8 CUPTI headers/library and a C++17 compiler
+(`g++`). The small native helper compiles automatically into ignored `.build/`.
+Set `CUDA_HOME` if your CUDA toolkit is outside `/usr/local/cuda`. Profiling
+permission errors are recorded as failures; latency reports are retained.
+
+Additional checks:
+
+```bash
+/11868-final-project/benchmark_forward/.venv/bin/python -B /11868-final-project/benchmark_forward/check_memory.py
+/11868-final-project/benchmark_forward/.venv/bin/python -B /11868-final-project/benchmark_forward/check_memory.py --gpu
+```

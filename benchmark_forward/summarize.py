@@ -17,24 +17,25 @@ def summarize(result_root):
                     seed=report['seed'], gpu=report.get('environment', {}).get('gpu', ''),
                     case=case['name'], shape='x'.join(map(str, case['shape'])),
                     case_status=case['status'], method=method,
+                    peak_gpu_allocation_mib=case.get('memory', {}).get(method, {}).get('peak_live_mib', ''),
                     **{key: timing.get(key, '') for key in
                        ('median_ms', 'mean_ms', 'stddev_ms', 'min_ms', 'max_ms', 'sample_count')}))
     fields = ['run', 'run_status', 'seed', 'gpu', 'case', 'shape', 'case_status',
-              'method', 'median_ms', 'mean_ms', 'stddev_ms', 'min_ms', 'max_ms', 'sample_count']
+              'method', 'peak_gpu_allocation_mib', 'median_ms', 'mean_ms', 'stddev_ms', 'min_ms', 'max_ms', 'sample_count']
     with (result_root / 'summary.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)
     lines = ['# Saved forward benchmark runs', '',
         'CPU-to-CPU forward timings include allocation and transfers. Rows remain separate by run; no pooled speedup is claimed.', '',
-        '| Run | Run status | Case | Method | Median ms | Mean ms | Stddev ms |',
-        '|---|---|---|---|---:|---:|---:|']
+        '| Run | Run status | Case | Method | Median ms | Mean ms | Stddev ms | Peak GPU allocation MiB |',
+        '|---|---|---|---|---:|---:|---:|---:|']
     for path in sorted(result_root.glob('*/workflow.json')):
         state = json.loads(path.read_text())
         if not (path.parent / 'results.json').exists():
-            lines.append(f"| {path.parent.name} | {state['status']} | no measurements | — | — | — | — |")
+            lines.append(f"| {path.parent.name} | {state['status']} | no measurements | — | — | — | — | — |")
     for row in rows:
-        values = [row[key] for key in ('run', 'run_status', 'case', 'method', 'median_ms', 'mean_ms', 'stddev_ms')]
+        values = [row[key] for key in ('run', 'run_status', 'case', 'method', 'median_ms', 'mean_ms', 'stddev_ms', 'peak_gpu_allocation_mib')]
         lines.append('| ' + ' | '.join(f'{x:.6f}' if isinstance(x, float) else str(x) for x in values) + ' |')
     (result_root / 'summary.md').write_text('\n'.join(lines) + '\n')
     return len(rows)

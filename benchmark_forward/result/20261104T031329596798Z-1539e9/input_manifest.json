@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "base_seed": 8345538075452395854,
+  "numpy_version": "2.3.5",
+  "distribution": "independent standard normal",
+  "layout": "B,H,N,D",
+  "dtype": "float32",
+  "causal": true,
+  "recommended_warmup": 10,
+  "recommended_timed_repeats": 50,
+  "timing": "Load inputs before timing; reuse identical inputs across methods and repeats.",
+  "cases": [
+    {
+      "name": "length_39",
+      "shape": [
+        1,
+        8,
+        39,
+        32
+      ],
+      "seed": 8345538077037402807,
+      "file": "length_39.npz",
+      "causal": true,
+      "current_three_way_supported": true,
+      "sha256": {
+        "q": "97927913a6b6dab1214f5b112e8f8f1c8cecf628e594d81220f5d1da5ae93efe",
+        "k": "1c4b42a3212130d5d55d2447e8055ac5c00f5470084077ac999fa4fbd5e68732",
+        "v": "ce9bb55bc3d8a13548972456293b64e44fa34f68ce8e4d934ca176e5910836e8"
+      }
+    },
+    {
+      "name": "length_64",
+      "shape": [
+        1,
+        8,
+        64,
+        32
+      ],
+      "seed": 8345538077347664253,
+      "file": "length_64.npz",
+      "causal": true,
+      "current_three_way_supported": true,
+      "sha256": {
+        "q": "0236e76c474c4e479c1b338b793311b37f5ba6f1702bfcd97903c96e8f205eef",
+        "k": "a216cbea133836cfdf6613c4c150638f07a5ca57c57ea8dd35467340c0c8a84d",
+        "v": "6752a28acdf8f047287b5d079309228465553c969a4b5e21e7f4fd812bc3ca3e"
+      }
+    },
+    {
+      "name": "length_128",
+      "shape": [
+        1,
+        8,
+        128,
+        32
+      ],
+      "seed": 8345538075627331387,
+      "file": "length_128.npz",
+      "causal": true,
+      "current_three_way_supported": true,
+      "sha256": {
+        "q": "62d19daec42bf5c91e90d2cf89bd26e96dbf34ec51585b39f35cc8e5d8d3fa0e",
+        "k": "1045dd774a7e76df720dd9ca33b45bf63cbe7202927ff76cb4eb51934b460262",
+        "v": "27c2e2d1e31847c36e9c9c52ee5d598da3e30bad8844ce25fc3e5818cdded2eb"
+      }
+    },
+    {
+      "name": "length_256",
+      "shape": [
+        1,
+        8,
+        256,
+        32
+      ],
+      "seed": 8345538075622681477,
+      "file": "length_256.npz",
+      "causal": true,
+      "current_three_way_supported": true,
+      "sha256": {
+        "q": "1d83db2e289025bea8c99d533e9997131dde0e9341eac874bd67ae70c155f2c1",
+        "k": "e8e657eba9ec0cdf744a4d4c6984d2ec4a6190cf4fb267e16f4e6c0f7187ec89",
+        "v": "c7535b547b34a4036a2d601997bdb05a714d90d261dc66fb3f29ea04950e4324"
+      }
+    },
+    {
+      "name": "length_512",
+      "shape": [
+        1,
+        8,
+        512,
+        32
+      ],
+      "seed": 8345538076558161162,
+      "file": "length_512.npz",
+      "causal": true,
+      "current_three_way_supported": true,
+      "sha256": {
+        "q": "fb9d271f04f670f08c3bcc8be9d367cba4c6fe4f2c11aa4459b8e0a459c658cc",
+        "k": "14660d9db850072a02dfce07b0e811106a0b2fb42c937ba679e86f8684b9b2ea",
+        "v": "aeaf663b0deea661ebe32eb68b3e30af8cafa35ca2af5c2a82bb223d4f7976da"
+      }
+    },
+    {
+      "name": "length_1024",
+      "shape": [
+        1,
+        8,
+        1024,
+        32
+      ],
+      "seed": 8345538078525532892,
+      "file": "length_1024.npz",
+      "causal": true,
+      "current_three_way_supported": true,
+      "sha256": {
+        "q": "5dbefae1dc48c1f8fe243cfbac78cc2c0ebf0774b6065426b42fd2acd8dcb858",
+        "k": "3a96a7a2f3ba75f543616e3865f61d6e341cfe93f1ecbaad2f5934ce8c87bb83",
+        "v": "6349306e9a8ff63d4c50cea7338218d854e866342c2723b62b321c3c2ad4da5f"
+      }
+    }
+  ]
+}

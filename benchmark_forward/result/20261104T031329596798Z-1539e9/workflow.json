@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "seed": 8345538075452395854,
+  "lengths": [
+    39,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "warmup": 10,
+  "repeats": 54,
+  "project_root": "/11868-final-project",
+  "inputs_cleaned": true,
+  "started_at_utc": "2026-11-04T03:13:29.597109+00:00",
+  "workflow_sha256": {
+    "generate_data.py": "20e5df508ee21f92b74ad0fe7378ec02b713f005f8fc31b4e65876bf7b535035",
+    "benchmark_attention_forward.py": "b98f609c2a13a273039d58f9396faf7a29e485a854c4361209708aa3dde627f0",
+    "project_flash_attention.py": "2e208ba2abc129699abe11ae4d827ae61b09da46e2512959cb456e67b9407724",
+    "check_attention_benchmark.py": "5b833832e69079067d74c2b7b28d7fea93ff795992365d9d1dac095ec2db84c2",
+    "summarize.py": "f06d880dfe57e3a969574573ee8fef781918e8b03ef33378e32e8f1ab654982d",
+    "run_benchmark.py": "a26b97967245d51116a0f0fc7547d3640d09b08c2155d533612041dc3e53a707",
+    "check_workflow.py": "936bb4242321b394385fce7bad6228e37cde58ffc7b064c34665ce3878747e56",
+    "memory_profile.py": "b0b187daabadb5072db04fb350177d36190c091dc4a411c479e797772790b18e",
+    "check_memory.py": "bb051b2adb7c35a8777f807fa763d9598f857878e68c83af9a9cccc369d2a69c",
+    "memory_trace.cpp": "435e9c79f506d7f197f5f0084e6b12064b05b529b222a1680037e145120904cb"
+  },
+  "finished_at_utc": "2026-11-04T03:15:48.206312+00:00"
+}

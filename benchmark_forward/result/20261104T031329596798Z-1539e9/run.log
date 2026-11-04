@@ -1,0 +1,45 @@
+$ ['/11868-final-project/benchmark_forward/.venv/bin/python', '-B', '/11868-final-project/benchmark_forward/generate_data.py', '--output', '/11868-final-project/benchmark_forward/data/20261104T031329596798Z-1539e9-xek92tbb/inputs', '--seed', '8345538075452395854', '--lengths', '39', '64', '128', '256', '512', '1024']
+PASS: 6 cases, 18 arrays; shapes, dtype, finite values, hashes and regeneration verified
+$ ['/11868-final-project/benchmark_forward/.venv/bin/python', '-B', '/11868-final-project/benchmark_forward/benchmark_attention_forward.py', '--suite', 'sweep', '--lengths', '39', '64', '128', '256', '512', '1024', '--warmup', '10', '--repeats', '54', '--seed', '8345538075452395854', '--input-dir', '/11868-final-project/benchmark_forward/data/20261104T031329596798Z-1539e9-xek92tbb/inputs', '--output-dir', '/11868-final-project/benchmark_forward/result/20261104T031329596798Z-1539e9/measurement']
+Reports: /11868-final-project/benchmark_forward/result/20261104T031329596798Z-1539e9/measurement
+Input seed: 8345538075452395854 (replay with --seed 8345538075452395854)
+Running length_39 [1, 8, 39, 32] ...
+PASS length_39: unfused=7.2335 ms, fused=5.6944 ms, flash=0.6717 ms
+Running length_64 [1, 8, 64, 32] ...
+PASS length_64: unfused=7.6449 ms, fused=5.9997 ms, flash=0.7366 ms
+Running length_128 [1, 8, 128, 32] ...
+PASS length_128: unfused=8.9507 ms, fused=6.9729 ms, flash=1.4364 ms
+Running length_256 [1, 8, 256, 32] ...
+PASS length_256: unfused=23.9684 ms, fused=19.5220 ms, flash=3.7836 ms
+Running length_512 [1, 8, 512, 32] ...
+PASS length_512: unfused=82.9561 ms, fused=71.3258 ms, flash=12.7282 ms
+Running length_1024 [1, 8, 1024, 32] ...
+PASS length_1024: unfused=903.5269 ms, fused=707.0126 ms, flash=43.1900 ms
+| Case | B | H | N | D | Unfused ms | Fused ms | Flash ms | Unfused / Fused | Unfused / Flash | Fused / Flash | Status |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| length_39 | 1 | 8 | 39 | 32 | 7.2335 | 5.6944 | 0.6717 | 1.270x | 10.769x | 8.478x | passed |
+| length_64 | 1 | 8 | 64 | 32 | 7.6449 | 5.9997 | 0.7366 | 1.274x | 10.379x | 8.146x | passed |
+| length_128 | 1 | 8 | 128 | 32 | 8.9507 | 6.9729 | 1.4364 | 1.284x | 6.231x | 4.854x | passed |
+| length_256 | 1 | 8 | 256 | 32 | 23.9684 | 19.5220 | 3.7836 | 1.228x | 6.335x | 5.160x | passed |
+| length_512 | 1 | 8 | 512 | 32 | 82.9561 | 71.3258 | 12.7282 | 1.163x | 6.517x | 5.604x | passed |
+| length_1024 | 1 | 8 | 1024 | 32 | 903.5269 | 707.0126 | 43.1900 | 1.278x | 20.920x | 16.370x | passed |
+PASSED: 6/6 cases. Reports: /11868-final-project/benchmark_forward/result/20261104T031329596798Z-1539e9/measurement
+$ ['/11868-final-project/benchmark_forward/.venv/bin/python', '-B', '/11868-final-project/benchmark_forward/memory_profile.py', '--input-dir', '/11868-final-project/benchmark_forward/data/20261104T031329596798Z-1539e9-xek92tbb/inputs', '--output', '/11868-final-project/benchmark_forward/result/20261104T031329596798Z-1539e9/memory.json']
+MEMORY length_39 unfused: 0.1393 MiB
+MEMORY length_39 fused: 0.1393 MiB
+MEMORY length_39 flash: 0.1547 MiB
+MEMORY length_64 unfused: 0.3751 MiB
+MEMORY length_64 fused: 0.3751 MiB
+MEMORY length_64 flash: 0.2539 MiB
+MEMORY length_128 unfused: 1.5001 MiB
+MEMORY length_128 fused: 1.5001 MiB
+MEMORY length_128 flash: 0.5078 MiB
+MEMORY length_256 unfused: 6.0001 MiB
+MEMORY length_256 fused: 6.0001 MiB
+MEMORY length_256 flash: 1.0156 MiB
+MEMORY length_512 unfused: 24.0001 MiB
+MEMORY length_512 fused: 24.0001 MiB
+MEMORY length_512 flash: 2.0312 MiB
+MEMORY length_1024 unfused: 96.0001 MiB
+MEMORY length_1024 fused: 96.0001 MiB
+MEMORY length_1024 flash: 4.0625 MiB

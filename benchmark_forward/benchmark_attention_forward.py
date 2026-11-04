@@ -160,6 +160,7 @@ def write_reports(report, output_dir):
     fields = ["case", "group", "B", "H", "N", "D", "causal", "dtype", "status"]
     fields += [f"{method}_{metric}" for method in METHODS
                for metric in ("median_ms", "mean_ms", "stddev_ms", "min_ms", "max_ms")]
+    fields += [f"{method}_peak_gpu_allocation_mib" for method in METHODS]
     fields += [f"speedup_{a}_over_{b}" for a, b in RATIOS] + ["error"]
     with (output_dir / "results.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields)
@@ -168,6 +169,8 @@ def write_reports(report, output_dir):
             row = dict(zip(("B", "H", "N", "D"), case["shape"]))
             row.update(case=case["name"], group=case["group"], causal=case["causal"],
                        dtype="float32", status=case["status"], error=case.get("error", ""))
+            for method in METHODS:
+                row[f"{method}_peak_gpu_allocation_mib"] = case.get("memory", {}).get(method, {}).get("peak_live_mib", "")
             if case["status"] == "passed":
                 for method in METHODS:
                     for metric in ("median_ms", "mean_ms", "stddev_ms", "min_ms", "max_ms"):
@@ -182,7 +185,17 @@ def write_reports(report, output_dir):
              "Input preparation, initialization, validation, Q/K/V projections, backward and training are excluded.\n\n"
              "Each ratio divides the first method's median by the second method's median; above 1 means the second is faster. "
              "Compare methods within each row. Compare length trends only across rows with the same batch size. "
-             "These are not isolated kernel timings or a full-training speedup. Peak memory is not measured.\n")
+             "These are not isolated kernel timings or a full-training speedup. GPU memory, when available, is reported in a separate section.\n")
+    if "memory_measurement" in report:
+        memory = report["memory_measurement"]
+        notes += ("\n\n## GPU allocation memory (separate untimed pass)\n\n"
+                  + "Status: " + memory["status"] + "\n\n" + memory.get("scope", "") + "\n\n"
+                  + "| Case | Standard peak MiB | Fused peak MiB | Flash peak MiB |\n"
+                  + "|---|---:|---:|---:|\n")
+        for case in report["cases"]:
+            values = [case.get("memory", {}).get(method, {}).get("peak_live_mib") for method in METHODS]
+            notes += "| " + case["name"] + " | " + " | ".join(
+                "—" if value is None else f"{value:.6f}" for value in values) + " |\n"
     (output_dir / "results.md").write_text(
         f"# Attention forward benchmark\n\nStatus: {report['status']}\n\n"
         + result_table(report) + "\n\n" + notes, encoding="utf-8")
@@ -505,7 +518,7 @@ def main(argv=None, runtime_factory=None):
             "excluded": ["imports and initialization", "input generation and native input wrappers", "K transpose view setup", "warmup", "correctness and context checks", "QKV/output projections", "dropout", "autograd and backward", "training"],
             "ordering": "Cycle all six permutations; positions and pair precedence balance every six repetitions",
             "summary": "Median per method; ratios = unfused/fused, unfused/Flash, fused/Flash",
-            "memory": "Peak memory not measured; allocations are included in wall time",
+            "memory": "Separate untimed CUPTI pass attached by run_benchmark.py; allocations remain included in latency",
         },
     }
     write_reports(report, output_dir)

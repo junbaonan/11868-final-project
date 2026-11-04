@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "scope": "peak live bytes of device allocations created during one forward call; excludes pre-existing allocations, context, modules, host RAM and other processes",
+  "measurement": "CUPTI MEMORY2 allocation/release events; separate process from latency; one untimed warmed call per method/shape; torch cache emptied before each capture",
+  "cases": [
+    {
+      "name": "length_39",
+      "shape": [
+        1,
+        8,
+        39,
+        32
+      ],
+      "methods": {
+        "unfused": {
+          "status": "passed",
+          "peak_live_bytes": 146112,
+          "peak_live_mib": 0.13934326171875,
+          "total_allocated_bytes": 1317812,
+          "allocation_count": 120,
+          "retained_bytes": 0,
+          "captured_event_count": 240,
+          "context_id": 2,
+          "other_context_events_excluded": 240
+        },
+        "fused": {
+          "status": "passed",
+          "peak_live_bytes": 146112,
+          "peak_live_mib": 0.13934326171875,
+          "total_allocated_bytes": 1064552,
+          "allocation_count": 86,
+          "retained_bytes": 0,
+          "captured_event_count": 172,
+          "context_id": 2,
+          "other_context_events_excluded": 172
+        },
+        "flash": {
+          "status": "passed",
+          "peak_live_bytes": 162240,
+          "peak_live_mib": 0.15472412109375,
+          "total_allocated_bytes": 162240,
+          "allocation_count": 6,
+          "retained_bytes": 0,
+          "captured_event_count": 12,
+          "context_id": 2,
+          "other_context_events_excluded": 12
+        }
+      }
+    }
+  ],
+  "environment": {
+    "numpy": "2.3.5",
+    "torch": "2.8.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "compute_capability": [
+      8,
+      9
+    ],
+    "gpu_total_memory_bytes": 25252724736,
+    "cuda_driver_version": 13020,
+    "driver_query": "NVIDIA GeForce RTX 4090, 595.91.07",
+    "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Fri_Feb_21_20:23:50_PST_2025\nCuda compilation tools, release 12.8, V12.8.93\nBuild cuda_12.8.r12.8/compiler.35583870_0",
+    "cuda_context": "Shared active primary context for all three methods; original autoinit context retained until process exit",
+    "cuda_context_handle": "0x96bc790",
+    "cuda_device_ordinal": 0,
+    "fused_torch_stream": 0,
+    "context_stream_match_checked": true,
+    "baseline_max_reduce_module": "minitorch.cuda_kernel_ops"
+  }
+}
