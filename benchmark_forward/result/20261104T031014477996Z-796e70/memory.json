@@ -1,0 +1,65 @@
+{
+  "status": "invalidated",
+  "scope": "peak live bytes of device allocations created during one forward call; excludes pre-existing allocations, context, modules, host RAM and other processes",
+  "measurement": "CUPTI MEMORY2 allocation/release events; separate process from latency; one untimed warmed call per method/shape; torch cache emptied before each capture",
+  "cases": [
+    {
+      "name": "length_39",
+      "shape": [
+        1,
+        8,
+        39,
+        32
+      ],
+      "methods": {
+        "unfused": {
+          "status": "passed",
+          "peak_live_bytes": 292224,
+          "peak_live_mib": 0.2786865234375,
+          "total_allocated_bytes": 2635624,
+          "allocation_count": 240,
+          "retained_bytes": 0,
+          "captured_event_count": 480
+        },
+        "fused": {
+          "status": "passed",
+          "peak_live_bytes": 292224,
+          "peak_live_mib": 0.2786865234375,
+          "total_allocated_bytes": 2129104,
+          "allocation_count": 172,
+          "retained_bytes": 0,
+          "captured_event_count": 344
+        },
+        "flash": {
+          "status": "passed",
+          "peak_live_bytes": 324480,
+          "peak_live_mib": 0.3094482421875,
+          "total_allocated_bytes": 324480,
+          "allocation_count": 12,
+          "retained_bytes": 0,
+          "captured_event_count": 24
+        }
+      }
+    }
+  ],
+  "environment": {
+    "numpy": "2.3.5",
+    "torch": "2.8.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "compute_capability": [
+      8,
+      9
+    ],
+    "gpu_total_memory_bytes": 25252724736,
+    "cuda_driver_version": 13020,
+    "driver_query": "NVIDIA GeForce RTX 4090, 595.91.07",
+    "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Fri_Feb_21_20:23:50_PST_2025\nCuda compilation tools, release 12.8, V12.8.93\nBuild cuda_12.8.r12.8/compiler.35583870_0",
+    "cuda_context": "Shared active primary context for all three methods; original autoinit context retained until process exit",
+    "cuda_context_handle": "0xfb27c40",
+    "cuda_device_ordinal": 0,
+    "fused_torch_stream": 0,
+    "context_stream_match_checked": true,
+    "baseline_max_reduce_module": "minitorch.cuda_kernel_ops"
+  },
+  "error": "Development smoke memory values invalidated: CUPTI context aliases were double-counted. Corrected test is 20261104T031058891248Z-e1bc87."
+}

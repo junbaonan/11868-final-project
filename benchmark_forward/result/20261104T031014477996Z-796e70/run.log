@@ -1,0 +1,15 @@
+$ ['/11868-final-project/benchmark_forward/.venv/bin/python', '-B', '/11868-final-project/benchmark_forward/generate_data.py', '--output', '/11868-final-project/benchmark_forward/data/20261104T031014477996Z-796e70-skcgsqh7/inputs', '--seed', '2198801359430233474', '--lengths', '39']
+PASS: 1 cases, 3 arrays; shapes, dtype, finite values, hashes and regeneration verified
+$ ['/11868-final-project/benchmark_forward/.venv/bin/python', '-B', '/11868-final-project/benchmark_forward/benchmark_attention_forward.py', '--suite', 'sweep', '--lengths', '39', '--warmup', '1', '--repeats', '6', '--seed', '2198801359430233474', '--input-dir', '/11868-final-project/benchmark_forward/data/20261104T031014477996Z-796e70-skcgsqh7/inputs', '--output-dir', '/11868-final-project/benchmark_forward/result/20261104T031014477996Z-796e70/measurement']
+Reports: /11868-final-project/benchmark_forward/result/20261104T031014477996Z-796e70/measurement
+Input seed: 2198801359430233474 (replay with --seed 2198801359430233474)
+Running length_39 [1, 8, 39, 32] ...
+PASS length_39: unfused=7.2446 ms, fused=5.5653 ms, flash=0.6753 ms
+| Case | B | H | N | D | Unfused ms | Fused ms | Flash ms | Unfused / Fused | Unfused / Flash | Fused / Flash | Status |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| length_39 | 1 | 8 | 39 | 32 | 7.2446 | 5.5653 | 0.6753 | 1.302x | 10.728x | 8.241x | passed |
+PASSED: 1/1 cases. Reports: /11868-final-project/benchmark_forward/result/20261104T031014477996Z-796e70/measurement
+$ ['/11868-final-project/benchmark_forward/.venv/bin/python', '-B', '/11868-final-project/benchmark_forward/memory_profile.py', '--input-dir', '/11868-final-project/benchmark_forward/data/20261104T031014477996Z-796e70-skcgsqh7/inputs', '--output', '/11868-final-project/benchmark_forward/result/20261104T031014477996Z-796e70/memory.json']
+MEMORY length_39 unfused: 0.2787 MiB
+MEMORY length_39 fused: 0.2787 MiB
+MEMORY length_39 flash: 0.3094 MiB

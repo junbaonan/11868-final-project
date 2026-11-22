@@ -1,0 +1,3801 @@
+{
+  "status": "passed",
+  "started_at_utc": "2026-11-04T03:13:29.946029+00:00",
+  "schema_version": 2,
+  "methods": [
+    "unfused",
+    "fused",
+    "flash"
+  ],
+  "flash_implementation": "project src/flash_attention.cu via launch_flash_attention; host arrays",
+  "ordering_balanced": true,
+  "command": [
+    "/11868-final-project/benchmark_forward/benchmark_attention_forward.py",
+    "--suite",
+    "sweep",
+    "--lengths",
+    "39",
+    "64",
+    "128",
+    "256",
+    "512",
+    "1024",
+    "--warmup",
+    "10",
+    "--repeats",
+    "54",
+    "--seed",
+    "8345538075452395854",
+    "--input-dir",
+    "/11868-final-project/benchmark_forward/data/20261104T031329596798Z-1539e9-xek92tbb/inputs",
+    "--output-dir",
+    "/11868-final-project/benchmark_forward/result/20261104T031329596798Z-1539e9/measurement"
+  ],
+  "suite": "sweep",
+  "seed": 8345538075452395854,
+  "warmup_per_method": 10,
+  "sweep_batch_size": 1,
+  "sweep_lengths": [
+    39,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "repeats_per_method": 54,
+  "dtype": "float32",
+  "cases": [
+    {
+      "name": "length_39",
+      "group": "sweep",
+      "shape": [
+        1,
+        8,
+        39,
+        32
+      ],
+      "causal": true,
+      "status": "passed",
+      "seed": 8345538077037402807,
+      "samples_ms": {
+        "unfused": [
+          7.633012,
+          7.419081,
+          7.26872,
+          7.083039,
+          7.035888,
+          7.107369,
+          7.754433,
+          7.539432,
+          7.23901,
+          7.26689,
+          7.138769,
+          7.437071,
+          7.071059,
+          7.10409,
+          7.352541,
+          7.425871,
+          7.18338,
+          7.278301,
+          7.447931,
+          7.2411,
+          7.108299,
+          7.069259,
+          7.1917,
+          7.08207,
+          7.09293,
+          7.1146,
+          7.082199,
+          7.058989,
+          7.120749,
+          7.117699,
+          7.095539,
+          7.2424,
+          7.27223,
+          7.22794,
+          7.075099,
+          7.167279,
+          8.595398,
+          7.101509,
+          7.345271,
+          7.3126,
+          7.652162,
+          7.12361,
+          8.450657,
+          7.24228,
+          7.27402,
+          7.29181,
+          7.333381,
+          7.604032,
+          7.148469,
+          7.089589,
+          7.17625,
+          7.34264,
+          7.14592,
+          7.982424
+        ],
+        "fused": [
+          6.625967,
+          6.076154,
+          5.795573,
+          6.578996,
+          5.590481,
+          5.834993,
+          7.698212,
+          6.101094,
+          6.091323,
+          6.259934,
+          6.022804,
+          5.970963,
+          5.645721,
+          5.518561,
+          5.531641,
+          5.534771,
+          5.993183,
+          7.13547,
+          5.495581,
+          5.539491,
+          5.508181,
+          5.597921,
+          5.504561,
+          6.162394,
+          5.545591,
+          6.246925,
+          5.570691,
+          5.54133,
+          5.60499,
+          5.52968,
+          5.50927,
+          5.792332,
+          5.670111,
+          6.180024,
+          5.52553,
+          5.49436,
+          5.589771,
+          5.693701,
+          5.973573,
+          5.674031,
+          5.852502,
+          6.173694,
+          6.025764,
+          5.655141,
+          6.439305,
+          5.692751,
+          6.166154,
+          7.677672,
+          5.53874,
+          5.601362,
+          5.755922,
+          5.695081,
+          5.618521,
+          5.706051
+        ],
+        "flash": [
+          0.675844,
+          0.718524,
+          0.668783,
+          0.797834,
+          0.670743,
+          0.661333,
+          0.695804,
+          1.111046,
+          0.682564,
+          0.664203,
+          0.664183,
+          0.678744,
+          0.668524,
+          0.668724,
+          0.676074,
+          0.674064,
+          0.661474,
+          0.668374,
+          0.681554,
+          0.669894,
+          0.665473,
+          0.671344,
+          0.677184,
+          0.659744,
+          0.660104,
+          0.659694,
+          0.673294,
+          0.665474,
+          0.659144,
+          0.767365,
+          0.743394,
+          0.846974,
+          0.670364,
+          1.065376,
+          0.667064,
+          0.671624,
+          0.678644,
+          0.671193,
+          0.675073,
+          0.676104,
+          0.671784,
+          0.664884,
+          0.778134,
+          0.679634,
+          0.672464,
+          0.691333,
+          0.667144,
+          0.660424,
+          0.773754,
+          0.658103,
+          0.660374,
+          0.665483,
+          0.790734,
+          0.871295
+        ]
+      },
+      "measurement_order": [
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ]
+      ],
+      "correctness_checks": 55,
+      "correctness": {
+        "status": "passed",
+        "comparisons": {
+          "fused_vs_unfused": {
+            "status": "passed",
+            "max_abs_error": 2.384185791015625e-07,
+            "max_tolerance_ratio": 0.0007779279740604585
+          },
+          "flash_vs_unfused": {
+            "status": "passed",
+            "max_abs_error": 2.384185791015625e-07,
+            "max_tolerance_ratio": 0.0006661189836383192
+          }
+        },
+        "max_abs_error": 2.384185791015625e-07,
+        "max_tolerance_ratio": 0.0007779279740604585,
+        "atol": 0.0002,
+        "rtol": 0.0002,
+        "reference": "Existing MiniTorch unfused FP32 self_attention"
+      },
+      "timing": {
+        "unfused": {
+          "median_ms": 7.233475,
+          "min_ms": 7.035888,
+          "max_ms": 8.595398,
+          "mean_ms": 7.302925740740741,
+          "stddev_ms": 0.3110742101705833,
+          "sample_count": 54
+        },
+        "fused": {
+          "median_ms": 5.6943909999999995,
+          "min_ms": 5.49436,
+          "max_ms": 7.698212,
+          "mean_ms": 5.899158148148148,
+          "stddev_ms": 0.4950293535876932,
+          "sample_count": 54
+        },
+        "flash": {
+          "median_ms": 0.6717040000000001,
+          "min_ms": 0.658103,
+          "max_ms": 1.111046,
+          "mean_ms": 0.7053418703703703,
+          "stddev_ms": 0.08994732696334452,
+          "sample_count": 54
+        }
+      },
+      "speedup_unfused_over_fused": 1.2702807025369351,
+      "speedup_unfused_over_flash": 10.768843121374891,
+      "speedup_fused_over_flash": 8.477530281195287,
+      "memory": {
+        "unfused": {
+          "status": "passed",
+          "peak_live_bytes": 146112,
+          "peak_live_mib": 0.13934326171875,
+          "total_allocated_bytes": 1317812,
+          "allocation_count": 120,
+          "retained_bytes": 0,
+          "captured_event_count": 240,
+          "context_id": 2,
+          "other_context_events_excluded": 240
+        },
+        "fused": {
+          "status": "passed",
+          "peak_live_bytes": 146112,
+          "peak_live_mib": 0.13934326171875,
+          "total_allocated_bytes": 1064552,
+          "allocation_count": 86,
+          "retained_bytes": 0,
+          "captured_event_count": 172,
+          "context_id": 2,
+          "other_context_events_excluded": 172
+        },
+        "flash": {
+          "status": "passed",
+          "peak_live_bytes": 162240,
+          "peak_live_mib": 0.15472412109375,
+          "total_allocated_bytes": 162240,
+          "allocation_count": 6,
+          "retained_bytes": 0,
+          "captured_event_count": 12,
+          "context_id": 2,
+          "other_context_events_excluded": 12
+        }
+      }
+    },
+    {
+      "name": "length_64",
+      "group": "sweep",
+      "shape": [
+        1,
+        8,
+        64,
+        32
+      ],
+      "causal": true,
+      "status": "passed",
+      "seed": 8345538077347664253,
+      "samples_ms": {
+        "unfused": [
+          7.809353,
+          7.704012,
+          7.802693,
+          7.645652,
+          7.577832,
+          7.640262,
+          7.985865,
+          7.461001,
+          7.505112,
+          7.510452,
+          7.372401,
+          7.712362,
+          7.995054,
+          7.470631,
+          7.634932,
+          8.165535,
+          7.542402,
+          7.908554,
+          7.768523,
+          7.683812,
+          7.644102,
+          7.664443,
+          7.896023,
+          8.183335,
+          7.897524,
+          7.776223,
+          7.659982,
+          8.188046,
+          7.618262,
+          7.716283,
+          7.557772,
+          7.515612,
+          7.400801,
+          7.411781,
+          7.605842,
+          7.438481,
+          7.464132,
+          7.717672,
+          7.366481,
+          7.979294,
+          7.586422,
+          8.301246,
+          8.346417,
+          9.511372,
+          9.15789,
+          7.332911,
+          7.937044,
+          7.438392,
+          7.530472,
+          7.772883,
+          7.459891,
+          7.492571,
+          7.595682,
+          7.39991
+        ],
+        "fused": [
+          6.037443,
+          6.700757,
+          5.973604,
+          5.990843,
+          5.947843,
+          7.717273,
+          6.107614,
+          5.899853,
+          5.854323,
+          5.844612,
+          5.746312,
+          5.803622,
+          5.772982,
+          5.783822,
+          5.879932,
+          6.165174,
+          6.168234,
+          6.007283,
+          6.049494,
+          6.038813,
+          6.002153,
+          6.710667,
+          5.997293,
+          6.207134,
+          6.253075,
+          6.342156,
+          5.765082,
+          6.062244,
+          6.184564,
+          6.161194,
+          5.798892,
+          5.823472,
+          5.736201,
+          5.901673,
+          5.752032,
+          6.294344,
+          5.863792,
+          7.913854,
+          6.170364,
+          6.696346,
+          5.766832,
+          6.407245,
+          6.947288,
+          7.1773,
+          6.190674,
+          5.900973,
+          5.974083,
+          5.812703,
+          5.769952,
+          5.774982,
+          6.448906,
+          7.25917,
+          5.815343,
+          5.753712
+        ],
+        "flash": [
+          3.377318,
+          0.786155,
+          0.729684,
+          0.729334,
+          0.727934,
+          0.748595,
+          0.763424,
+          0.725564,
+          0.732984,
+          0.729204,
+          0.767484,
+          0.725014,
+          0.730864,
+          0.733184,
+          0.868055,
+          0.881265,
+          0.736944,
+          0.726624,
+          0.729234,
+          0.726354,
+          0.816825,
+          0.796514,
+          0.727964,
+          0.754104,
+          0.757404,
+          0.733664,
+          0.739514,
+          0.747474,
+          0.728714,
+          0.728744,
+          0.738114,
+          0.733894,
+          0.739144,
+          0.745444,
+          0.733884,
+          0.750504,
+          0.735674,
+          0.803394,
+          0.737625,
+          0.729424,
+          0.786294,
+          0.746515,
+          0.827264,
+          0.748814,
+          0.818494,
+          0.733704,
+          0.728873,
+          0.743354,
+          0.736174,
+          0.729764,
+          0.731053,
+          0.762164,
+          0.732764,
+          0.728144
+        ]
+      },
+      "measurement_order": [
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ]
+      ],
+      "correctness_checks": 55,
+      "correctness": {
+        "status": "passed",
+        "comparisons": {
+          "fused_vs_unfused": {
+            "status": "passed",
+            "max_abs_error": 3.5762786865234375e-07,
+            "max_tolerance_ratio": 0.001141575044372503
+          },
+          "flash_vs_unfused": {
+            "status": "passed",
+            "max_abs_error": 3.5762786865234375e-07,
+            "max_tolerance_ratio": 0.0008728888136575115
+          }
+        },
+        "max_abs_error": 3.5762786865234375e-07,
+        "max_tolerance_ratio": 0.001141575044372503,
+        "atol": 0.0002,
+        "rtol": 0.0002,
+        "reference": "Existing MiniTorch unfused FP32 self_attention"
+      },
+      "timing": {
+        "unfused": {
+          "median_ms": 7.644877,
+          "min_ms": 7.332911,
+          "max_ms": 9.511372,
+          "mean_ms": 7.749289518518519,
+          "stddev_ms": 0.39995228567062846,
+          "sample_count": 54
+        },
+        "fused": {
+          "median_ms": 5.9997229999999995,
+          "min_ms": 5.736201,
+          "max_ms": 7.913854,
+          "mean_ms": 6.1504727407407405,
+          "stddev_ms": 0.4852124449032875,
+          "sample_count": 54
+        },
+        "flash": {
+          "median_ms": 0.736559,
+          "min_ms": 0.725014,
+          "max_ms": 3.377318,
+          "mean_ms": 0.8001225,
+          "stddev_ms": 0.35906753779186873,
+          "sample_count": 54
+        }
+      },
+      "speedup_unfused_over_fused": 1.2742049924638188,
+      "speedup_unfused_over_flash": 10.379178042763717,
+      "speedup_fused_over_flash": 8.145610874349508,
+      "memory": {
+        "unfused": {
+          "status": "passed",
+          "peak_live_bytes": 393312,
+          "peak_live_mib": 0.375091552734375,
+          "total_allocated_bytes": 3032212,
+          "allocation_count": 120,
+          "retained_bytes": 0,
+          "captured_event_count": 240,
+          "context_id": 2,
+          "other_context_events_excluded": 240
+        },
+        "fused": {
+          "status": "passed",
+          "peak_live_bytes": 393312,
+          "peak_live_mib": 0.375091552734375,
+          "total_allocated_bytes": 2360852,
+          "allocation_count": 86,
+          "retained_bytes": 0,
+          "captured_event_count": 172,
+          "context_id": 2,
+          "other_context_events_excluded": 172
+        },
+        "flash": {
+          "status": "passed",
+          "peak_live_bytes": 266240,
+          "peak_live_mib": 0.25390625,
+          "total_allocated_bytes": 266240,
+          "allocation_count": 6,
+          "retained_bytes": 0,
+          "captured_event_count": 12,
+          "context_id": 2,
+          "other_context_events_excluded": 12
+        }
+      }
+    },
+    {
+      "name": "length_128",
+      "group": "sweep",
+      "shape": [
+        1,
+        8,
+        128,
+        32
+      ],
+      "causal": true,
+      "status": "passed",
+      "seed": 8345538075627331387,
+      "samples_ms": {
+        "unfused": [
+          8.93587,
+          8.95109,
+          9.114871,
+          8.820448,
+          8.864299,
+          8.762139,
+          8.866359,
+          8.91075,
+          9.648823,
+          8.804698,
+          9.04765,
+          8.844099,
+          8.912239,
+          9.391631,
+          8.856059,
+          8.768438,
+          8.844988,
+          8.796278,
+          8.890429,
+          9.324731,
+          8.837269,
+          8.776129,
+          8.90863,
+          8.97361,
+          10.191946,
+          9.516412,
+          8.864749,
+          8.869119,
+          9.0663,
+          8.869559,
+          8.950379,
+          9.600293,
+          8.857599,
+          8.882949,
+          8.947519,
+          8.889919,
+          8.99469,
+          9.404972,
+          9.02184,
+          8.850959,
+          9.00575,
+          8.94489,
+          9.04149,
+          9.04465,
+          9.249111,
+          8.96343,
+          9.02595,
+          8.97535,
+          9.04072,
+          9.09844,
+          12.948931,
+          8.98246,
+          9.043779,
+          8.99847
+        ],
+        "fused": [
+          6.853418,
+          7.25083,
+          8.153425,
+          7.218391,
+          6.866937,
+          6.870008,
+          6.858567,
+          7.365351,
+          6.863848,
+          6.997339,
+          6.884628,
+          6.917448,
+          6.865158,
+          6.922698,
+          7.093949,
+          7.576072,
+          6.805508,
+          6.878568,
+          6.829098,
+          6.863198,
+          7.25676,
+          8.224236,
+          6.888278,
+          7.395891,
+          6.845737,
+          6.901668,
+          7.355131,
+          7.14333,
+          6.853478,
+          6.931378,
+          6.925928,
+          6.980489,
+          8.363436,
+          7.021929,
+          6.919329,
+          6.921178,
+          6.901628,
+          6.920478,
+          7.906864,
+          7.065329,
+          6.937209,
+          6.977718,
+          6.944339,
+          7.15445,
+          7.532462,
+          7.050139,
+          6.980729,
+          7.007279,
+          6.960548,
+          7.34639,
+          7.930604,
+          8.653478,
+          6.968169,
+          7.1675
+        ],
+        "flash": [
+          1.434538,
+          1.444328,
+          1.441188,
+          1.436068,
+          1.426648,
+          1.425148,
+          1.434128,
+          1.425948,
+          1.436568,
+          1.441769,
+          1.436238,
+          1.440298,
+          1.433078,
+          1.437678,
+          1.435288,
+          1.433637,
+          1.424908,
+          1.424719,
+          1.425057,
+          1.434237,
+          1.435368,
+          1.435578,
+          1.441818,
+          1.431168,
+          1.427748,
+          1.435188,
+          1.446698,
+          1.486878,
+          1.425968,
+          1.427818,
+          1.429548,
+          1.430168,
+          1.445128,
+          1.439148,
+          1.428498,
+          1.428788,
+          1.429958,
+          1.459978,
+          1.446098,
+          1.444398,
+          1.446288,
+          1.444598,
+          1.444668,
+          1.550999,
+          1.445498,
+          1.450298,
+          1.434808,
+          1.438088,
+          1.441848,
+          1.463249,
+          1.588549,
+          1.447998,
+          1.437678,
+          1.464558
+        ]
+      },
+      "measurement_order": [
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ]
+      ],
+      "correctness_checks": 55,
+      "correctness": {
+        "status": "passed",
+        "comparisons": {
+          "fused_vs_unfused": {
+            "status": "passed",
+            "max_abs_error": 4.76837158203125e-07,
+            "max_tolerance_ratio": 0.0010190637062784474
+          },
+          "flash_vs_unfused": {
+            "status": "passed",
+            "max_abs_error": 4.76837158203125e-07,
+            "max_tolerance_ratio": 0.0014371051127062258
+          }
+        },
+        "max_abs_error": 4.76837158203125e-07,
+        "max_tolerance_ratio": 0.0014371051127062258,
+        "atol": 0.0002,
+        "rtol": 0.0002,
+        "reference": "Existing MiniTorch unfused FP32 self_attention"
+      },
+      "timing": {
+        "unfused": {
+          "median_ms": 8.9507345,
+          "min_ms": 8.762139,
+          "max_ms": 12.948931,
+          "mean_ms": 9.092484296296297,
+          "stddev_ms": 0.5940322989631923,
+          "sample_count": 54
+        },
+        "fused": {
+          "median_ms": 6.9729434999999995,
+          "min_ms": 6.805508,
+          "max_ms": 8.653478,
+          "mean_ms": 7.153109777777778,
+          "stddev_ms": 0.4259960034103724,
+          "sample_count": 54
+        },
+        "flash": {
+          "median_ms": 1.4364029999999999,
+          "min_ms": 1.424719,
+          "max_ms": 1.588549,
+          "mean_ms": 1.4434543333333334,
+          "stddev_ms": 0.027711065068083306,
+          "sample_count": 54
+        }
+      },
+      "speedup_unfused_over_fused": 1.2836378926632634,
+      "speedup_unfused_over_flash": 6.231353248357181,
+      "speedup_fused_over_flash": 4.854447881270089,
+      "memory": {
+        "unfused": {
+          "status": "passed",
+          "peak_live_bytes": 1572960,
+          "peak_live_mib": 1.500091552734375,
+          "total_allocated_bytes": 10519700,
+          "allocation_count": 120,
+          "retained_bytes": 0,
+          "captured_event_count": 240,
+          "context_id": 2,
+          "other_context_events_excluded": 240
+        },
+        "fused": {
+          "status": "passed",
+          "peak_live_bytes": 1572960,
+          "peak_live_mib": 1.500091552734375,
+          "total_allocated_bytes": 7866644,
+          "allocation_count": 86,
+          "retained_bytes": 0,
+          "captured_event_count": 172,
+          "context_id": 2,
+          "other_context_events_excluded": 172
+        },
+        "flash": {
+          "status": "passed",
+          "peak_live_bytes": 532480,
+          "peak_live_mib": 0.5078125,
+          "total_allocated_bytes": 532480,
+          "allocation_count": 6,
+          "retained_bytes": 0,
+          "captured_event_count": 12,
+          "context_id": 2,
+          "other_context_events_excluded": 12
+        }
+      }
+    },
+    {
+      "name": "length_256",
+      "group": "sweep",
+      "shape": [
+        1,
+        8,
+        256,
+        32
+      ],
+      "causal": true,
+      "status": "passed",
+      "seed": 8345538075622681477,
+      "samples_ms": {
+        "unfused": [
+          25.891343,
+          27.596253,
+          26.703547,
+          24.442755,
+          23.949262,
+          36.19896,
+          29.444622,
+          23.605101,
+          22.368084,
+          22.867686,
+          23.168738,
+          25.065818,
+          25.3653,
+          24.137293,
+          23.116227,
+          25.313479,
+          24.183764,
+          22.286823,
+          23.202558,
+          23.823581,
+          26.231515,
+          23.449029,
+          29.645344,
+          23.60202,
+          25.225059,
+          22.975798,
+          22.780175,
+          22.572815,
+          25.164269,
+          24.081273,
+          22.585175,
+          22.825786,
+          22.407864,
+          23.425989,
+          23.412609,
+          26.766317,
+          22.948057,
+          24.064433,
+          22.339204,
+          24.448686,
+          23.782691,
+          25.789493,
+          24.696326,
+          25.000918,
+          23.987443,
+          27.1969,
+          24.160853,
+          23.54127,
+          25.644362,
+          23.160548,
+          22.247492,
+          22.622515,
+          22.994977,
+          24.426255
+        ],
+        "fused": [
+          23.915172,
+          22.492824,
+          22.074842,
+          19.510287,
+          19.840089,
+          19.843019,
+          20.680964,
+          19.051495,
+          18.894275,
+          22.709615,
+          18.424362,
+          19.90994,
+          19.80682,
+          19.533758,
+          19.747929,
+          21.044296,
+          18.800854,
+          19.685939,
+          19.122985,
+          18.377851,
+          19.240266,
+          18.954215,
+          19.711019,
+          20.594384,
+          19.256676,
+          18.153671,
+          22.975077,
+          28.859409,
+          18.686844,
+          19.713699,
+          19.437897,
+          19.650719,
+          18.963125,
+          21.092217,
+          18.863505,
+          19.359937,
+          18.854355,
+          18.563933,
+          18.518772,
+          18.579363,
+          20.251092,
+          22.759786,
+          20.059981,
+          18.847674,
+          18.827674,
+          20.245161,
+          20.287952,
+          19.156366,
+          20.475833,
+          18.999015,
+          20.318122,
+          18.975345,
+          18.656903,
+          19.189756
+        ],
+        "flash": [
+          4.081182,
+          3.957552,
+          3.913321,
+          3.817631,
+          4.310544,
+          3.816431,
+          4.582095,
+          3.764071,
+          3.750331,
+          3.76129,
+          3.787641,
+          3.791491,
+          3.820481,
+          3.77068,
+          3.753781,
+          3.78981,
+          3.783941,
+          3.877681,
+          3.780581,
+          3.774172,
+          3.746151,
+          3.766901,
+          3.867891,
+          3.772621,
+          3.766061,
+          3.923281,
+          3.74914,
+          3.751091,
+          4.294624,
+          3.749371,
+          3.867532,
+          3.757341,
+          3.747531,
+          3.773031,
+          3.790921,
+          3.784631,
+          3.771331,
+          3.757761,
+          3.748931,
+          3.762671,
+          3.838751,
+          3.850181,
+          3.800021,
+          3.75569,
+          3.763011,
+          3.758851,
+          3.79609,
+          3.75572,
+          3.783311,
+          3.818761,
+          3.75469,
+          3.844391,
+          3.969822,
+          3.808311
+        ]
+      },
+      "measurement_order": [
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ]
+      ],
+      "correctness_checks": 55,
+      "correctness": {
+        "status": "passed",
+        "comparisons": {
+          "fused_vs_unfused": {
+            "status": "passed",
+            "max_abs_error": 4.76837158203125e-07,
+            "max_tolerance_ratio": 0.0011689644859875059
+          },
+          "flash_vs_unfused": {
+            "status": "passed",
+            "max_abs_error": 4.76837158203125e-07,
+            "max_tolerance_ratio": 0.0016830554292986935
+          }
+        },
+        "max_abs_error": 4.76837158203125e-07,
+        "max_tolerance_ratio": 0.0016830554292986935,
+        "atol": 0.0002,
+        "rtol": 0.0002,
+        "reference": "Existing MiniTorch unfused FP32 self_attention"
+      },
+      "timing": {
+        "unfused": {
+          "median_ms": 23.9683525,
+          "min_ms": 22.247492,
+          "max_ms": 36.19896,
+          "mean_ms": 24.49878988888889,
+          "stddev_ms": 2.3424623420228867,
+          "sample_count": 54
+        },
+        "fused": {
+          "median_ms": 19.5220225,
+          "min_ms": 18.153671,
+          "max_ms": 28.859409,
+          "mean_ms": 19.973093685185184,
+          "stddev_ms": 1.7812083057875618,
+          "sample_count": 54
+        },
+        "flash": {
+          "median_ms": 3.783626,
+          "min_ms": 3.746151,
+          "max_ms": 4.582095,
+          "mean_ms": 3.8357615,
+          "stddev_ms": 0.15517383607714355,
+          "sample_count": 54
+        }
+      },
+      "speedup_unfused_over_fused": 1.2277597006150363,
+      "speedup_unfused_over_flash": 6.334757320094535,
+      "speedup_fused_over_flash": 5.159606816318526,
+      "memory": {
+        "unfused": {
+          "status": "passed",
+          "peak_live_bytes": 6291552,
+          "peak_live_mib": 6.000091552734375,
+          "total_allocated_bytes": 38864020,
+          "allocation_count": 120,
+          "retained_bytes": 0,
+          "captured_event_count": 240,
+          "context_id": 2,
+          "other_context_events_excluded": 240
+        },
+        "fused": {
+          "status": "passed",
+          "peak_live_bytes": 6291552,
+          "peak_live_mib": 6.000091552734375,
+          "total_allocated_bytes": 28315412,
+          "allocation_count": 86,
+          "retained_bytes": 0,
+          "captured_event_count": 172,
+          "context_id": 2,
+          "other_context_events_excluded": 172
+        },
+        "flash": {
+          "status": "passed",
+          "peak_live_bytes": 1064960,
+          "peak_live_mib": 1.015625,
+          "total_allocated_bytes": 1064960,
+          "allocation_count": 6,
+          "retained_bytes": 0,
+          "captured_event_count": 12,
+          "context_id": 2,
+          "other_context_events_excluded": 12
+        }
+      }
+    },
+    {
+      "name": "length_512",
+      "group": "sweep",
+      "shape": [
+        1,
+        8,
+        512,
+        32
+      ],
+      "causal": true,
+      "status": "passed",
+      "seed": 8345538076558161162,
+      "samples_ms": {
+        "unfused": [
+          90.581211,
+          83.27249,
+          99.876292,
+          84.288275,
+          86.795,
+          80.466575,
+          85.213251,
+          87.252842,
+          83.364711,
+          79.355118,
+          86.701719,
+          81.171899,
+          77.148166,
+          88.978252,
+          81.45501,
+          87.388893,
+          80.207583,
+          78.652345,
+          80.057532,
+          93.495276,
+          111.656157,
+          83.024948,
+          92.510361,
+          78.731135,
+          82.314664,
+          81.36185,
+          77.644339,
+          83.625762,
+          81.034597,
+          97.292898,
+          77.595398,
+          79.465769,
+          78.372583,
+          82.887188,
+          85.546142,
+          81.961533,
+          79.787051,
+          82.632317,
+          79.237018,
+          97.380898,
+          88.188517,
+          81.567471,
+          81.45086,
+          98.318964,
+          80.999447,
+          82.226544,
+          83.092899,
+          81.296999,
+          84.235905,
+          87.314883,
+          87.372493,
+          88.216617,
+          84.014704,
+          77.033216
+        ],
+        "fused": [
+          71.365944,
+          70.803842,
+          82.351615,
+          74.20923,
+          69.218222,
+          75.715939,
+          71.628195,
+          71.487215,
+          78.448904,
+          71.448165,
+          72.3288,
+          71.492515,
+          73.842818,
+          71.098633,
+          67.989056,
+          72.037318,
+          69.372223,
+          73.740227,
+          68.951851,
+          66.400726,
+          72.54148,
+          70.976352,
+          71.554705,
+          71.105682,
+          70.249168,
+          69.337203,
+          68.984412,
+          67.872505,
+          68.445318,
+          68.719429,
+          71.857177,
+          65.927514,
+          70.322538,
+          74.561862,
+          67.809105,
+          74.12591,
+          74.11776,
+          67.550074,
+          79.079847,
+          112.557452,
+          71.285734,
+          73.941828,
+          74.497661,
+          69.265052,
+          118.777007,
+          68.427038,
+          66.508428,
+          70.71374,
+          72.166159,
+          66.717099,
+          78.611304,
+          67.406213,
+          67.208401,
+          71.969958
+        ],
+        "flash": [
+          13.101362,
+          12.990662,
+          12.293238,
+          12.170377,
+          12.69436,
+          12.840501,
+          13.175802,
+          12.796551,
+          12.200117,
+          12.309078,
+          13.186743,
+          12.813721,
+          12.66695,
+          12.74455,
+          12.158258,
+          12.181687,
+          12.800351,
+          12.76044,
+          12.897541,
+          12.809111,
+          12.139258,
+          12.170547,
+          12.82067,
+          12.78676,
+          12.779421,
+          12.72309,
+          12.174557,
+          12.213537,
+          12.775981,
+          13.229133,
+          59.063156,
+          12.80039,
+          12.192148,
+          12.522969,
+          12.990172,
+          12.933852,
+          12.733341,
+          12.770661,
+          12.280858,
+          12.366318,
+          12.855571,
+          12.956962,
+          12.69045,
+          12.795371,
+          12.226687,
+          12.200508,
+          12.63292,
+          12.67294,
+          12.689291,
+          12.72186,
+          12.591789,
+          12.162377,
+          12.74214,
+          12.70454
+        ]
+      },
+      "measurement_order": [
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ]
+      ],
+      "correctness_checks": 55,
+      "correctness": {
+        "status": "passed",
+        "comparisons": {
+          "fused_vs_unfused": {
+            "status": "passed",
+            "max_abs_error": 3.8743019104003906e-07,
+            "max_tolerance_ratio": 0.0016159006613881406
+          },
+          "flash_vs_unfused": {
+            "status": "passed",
+            "max_abs_error": 5.066394805908203e-07,
+            "max_tolerance_ratio": 0.001979108069545392
+          }
+        },
+        "max_abs_error": 5.066394805908203e-07,
+        "max_tolerance_ratio": 0.001979108069545392,
+        "atol": 0.0002,
+        "rtol": 0.0002,
+        "reference": "Existing MiniTorch unfused FP32 self_attention"
+      },
+      "timing": {
+        "unfused": {
+          "median_ms": 82.95606799999999,
+          "min_ms": 77.033216,
+          "max_ms": 111.656157,
+          "mean_ms": 84.72434383333334,
+          "stddev_ms": 6.650107219253268,
+          "sample_count": 54
+        },
+        "fused": {
+          "median_ms": 71.325839,
+          "min_ms": 65.927514,
+          "max_ms": 118.777007,
+          "mean_ms": 72.94671394444444,
+          "stddev_ms": 9.128663587777801,
+          "sample_count": 54
+        },
+        "flash": {
+          "median_ms": 12.7282155,
+          "min_ms": 12.139258,
+          "max_ms": 59.063156,
+          "mean_ms": 13.494474537037037,
+          "stddev_ms": 6.325632549325851,
+          "sample_count": 54
+        }
+      },
+      "speedup_unfused_over_fused": 1.163057724424384,
+      "speedup_unfused_over_flash": 6.517493988061405,
+      "speedup_fused_over_flash": 5.603757965914389,
+      "memory": {
+        "unfused": {
+          "status": "passed",
+          "peak_live_bytes": 25165920,
+          "peak_live_mib": 24.000091552734375,
+          "total_allocated_bytes": 149030036,
+          "allocation_count": 120,
+          "retained_bytes": 0,
+          "captured_event_count": 240,
+          "context_id": 2,
+          "other_context_events_excluded": 240
+        },
+        "fused": {
+          "status": "passed",
+          "peak_live_bytes": 25165920,
+          "peak_live_mib": 24.000091552734375,
+          "total_allocated_bytes": 106961684,
+          "allocation_count": 86,
+          "retained_bytes": 0,
+          "captured_event_count": 172,
+          "context_id": 2,
+          "other_context_events_excluded": 172
+        },
+        "flash": {
+          "status": "passed",
+          "peak_live_bytes": 2129920,
+          "peak_live_mib": 2.03125,
+          "total_allocated_bytes": 2129920,
+          "allocation_count": 6,
+          "retained_bytes": 0,
+          "captured_event_count": 12,
+          "context_id": 2,
+          "other_context_events_excluded": 12
+        }
+      }
+    },
+    {
+      "name": "length_1024",
+      "group": "sweep",
+      "shape": [
+        1,
+        8,
+        1024,
+        32
+      ],
+      "causal": true,
+      "status": "passed",
+      "seed": 8345538078525532892,
+      "samples_ms": {
+        "unfused": [
+          964.157637,
+          945.414733,
+          975.302749,
+          984.085517,
+          960.284606,
+          891.708217,
+          1019.256461,
+          819.349867,
+          893.098305,
+          948.39144,
+          931.631758,
+          925.525823,
+          947.775877,
+          992.838085,
+          915.157976,
+          819.85397,
+          913.955569,
+          889.180643,
+          926.397889,
+          886.987131,
+          884.99134,
+          685.854709,
+          739.269244,
+          675.26257,
+          566.907282,
+          842.752946,
+          886.378377,
+          770.419066,
+          721.136094,
+          811.473523,
+          758.041579,
+          858.632594,
+          953.015565,
+          868.117077,
+          804.380894,
+          882.782818,
+          1240.692205,
+          702.821713,
+          966.284358,
+          1045.560217,
+          879.344209,
+          1066.529223,
+          740.19496,
+          746.194493,
+          854.824803,
+          934.420813,
+          870.225898,
+          934.462843,
+          1003.014062,
+          1052.307874,
+          1016.967049,
+          1015.672451,
+          974.333193,
+          1015.339869
+        ],
+        "fused": [
+          737.529575,
+          806.685477,
+          740.583532,
+          746.148002,
+          755.954316,
+          703.828119,
+          704.354732,
+          739.575486,
+          742.407232,
+          729.036848,
+          751.813943,
+          727.830172,
+          791.229451,
+          748.944968,
+          599.990195,
+          433.548725,
+          659.175812,
+          680.255118,
+          688.599195,
+          658.771469,
+          683.780568,
+          676.666899,
+          490.130019,
+          508.295699,
+          592.507473,
+          635.890944,
+          633.243909,
+          520.685427,
+          546.933052,
+          591.954261,
+          564.486919,
+          672.044093,
+          676.458077,
+          634.920628,
+          702.778492,
+          773.298792,
+          749.42845,
+          665.925889,
+          818.474372,
+          814.224148,
+          891.905147,
+          807.518691,
+          628.013,
+          618.645448,
+          660.722851,
+          728.315994,
+          719.484826,
+          709.670471,
+          781.619679,
+          778.657792,
+          838.156941,
+          831.077672,
+          841.445569,
+          860.862346
+        ],
+        "flash": [
+          44.042943,
+          43.103058,
+          43.148818,
+          43.172209,
+          43.195168,
+          43.189238,
+          43.395529,
+          43.128438,
+          43.240219,
+          43.595411,
+          43.601291,
+          43.148229,
+          43.301919,
+          43.149448,
+          43.159869,
+          43.542991,
+          43.252109,
+          43.137438,
+          43.204928,
+          44.162254,
+          43.166238,
+          47.347412,
+          43.128248,
+          43.126349,
+          43.139948,
+          43.119958,
+          43.248569,
+          43.201319,
+          43.127189,
+          43.094778,
+          43.251059,
+          43.126949,
+          43.190789,
+          43.298079,
+          43.670191,
+          44.164955,
+          44.266815,
+          43.41788,
+          44.312375,
+          43.832493,
+          43.575441,
+          43.134608,
+          43.081958,
+          43.112959,
+          43.129488,
+          43.223998,
+          43.247199,
+          43.141038,
+          43.079268,
+          43.065868,
+          43.161508,
+          43.264489,
+          43.153439,
+          43.079618
+        ]
+      },
+      "measurement_order": [
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ],
+        [
+          "unfused",
+          "fused",
+          "flash"
+        ],
+        [
+          "fused",
+          "flash",
+          "unfused"
+        ],
+        [
+          "flash",
+          "unfused",
+          "fused"
+        ],
+        [
+          "flash",
+          "fused",
+          "unfused"
+        ],
+        [
+          "fused",
+          "unfused",
+          "flash"
+        ],
+        [
+          "unfused",
+          "flash",
+          "fused"
+        ]
+      ],
+      "correctness_checks": 55,
+      "correctness": {
+        "status": "passed",
+        "comparisons": {
+          "fused_vs_unfused": {
+            "status": "passed",
+            "max_abs_error": 4.172325134277344e-07,
+            "max_tolerance_ratio": 0.0016844337935824085
+          },
+          "flash_vs_unfused": {
+            "status": "passed",
+            "max_abs_error": 7.748603820800781e-07,
+            "max_tolerance_ratio": 0.0023025025339973833
+          }
+        },
+        "max_abs_error": 7.748603820800781e-07,
+        "max_tolerance_ratio": 0.0023025025339973833,
+        "atol": 0.0002,
+        "rtol": 0.0002,
+        "reference": "Existing MiniTorch unfused FP32 self_attention"
+      },
+      "timing": {
+        "unfused": {
+          "median_ms": 903.526937,
+          "min_ms": 566.907282,
+          "max_ms": 1240.692205,
+          "mean_ms": 894.7955585925926,
+          "stddev_ms": 117.85289172207833,
+          "sample_count": 54
+        },
+        "fused": {
+          "median_ms": 707.0126015000001,
+          "min_ms": 433.548725,
+          "max_ms": 891.905147,
+          "mean_ms": 699.8979056481481,
+          "stddev_ms": 98.09432943630355,
+          "sample_count": 54
+        },
+        "flash": {
+          "median_ms": 43.190013500000006,
+          "min_ms": 43.065868,
+          "max_ms": 47.347412,
+          "mean_ms": 43.39914775925926,
+          "stddev_ms": 0.6366017280329995,
+          "sample_count": 54
+        }
+      },
+      "speedup_unfused_over_fused": 1.2779502587126093,
+      "speedup_unfused_over_flash": 20.919811405013796,
+      "speedup_fused_over_flash": 16.369816635968405,
+      "memory": {
+        "unfused": {
+          "status": "passed",
+          "peak_live_bytes": 100663392,
+          "peak_live_mib": 96.00009155273438,
+          "total_allocated_bytes": 583271572,
+          "allocation_count": 120,
+          "retained_bytes": 0,
+          "captured_event_count": 240,
+          "context_id": 2,
+          "other_context_events_excluded": 240
+        },
+        "fused": {
+          "status": "passed",
+          "peak_live_bytes": 100663392,
+          "peak_live_mib": 96.00009155273438,
+          "total_allocated_bytes": 415249172,
+          "allocation_count": 86,
+          "retained_bytes": 0,
+          "captured_event_count": 172,
+          "context_id": 2,
+          "other_context_events_excluded": 172
+        },
+        "flash": {
+          "status": "passed",
+          "peak_live_bytes": 4259840,
+          "peak_live_mib": 4.0625,
+          "total_allocated_bytes": 4259840,
+          "allocation_count": 6,
+          "retained_bytes": 0,
+          "captured_event_count": 12,
+          "context_id": 2,
+          "other_context_events_excluded": 12
+        }
+      }
+    }
+  ],
+  "source_commit": "1df403736ed2f930431ce95b32f83615b1ecfa5f",
+  "git_status": "## main...origin/main\n M benchmark_forward/.gitignore\n M benchmark_forward/README.md\n M benchmark_forward/benchmark_attention_forward.py\n M benchmark_forward/check_workflow.py\n M benchmark_forward/result/summary.csv\n M benchmark_forward/result/summary.md\n M benchmark_forward/run_benchmark.py\n M benchmark_forward/summarize.py\n M experiments/ATTENTION_FORWARD_BENCHMARK.md\n M experiments/benchmark_attention_forward.py\n M experiments/check_attention_benchmark.py\n?? benchmark_forward/check_memory.py\n?? benchmark_forward/memory_profile.py\n?? benchmark_forward/memory_trace.cpp\n?? benchmark_forward/result/20261104T031014477996Z-796e70/\n?? benchmark_forward/result/20261104T031058891248Z-e1bc87/\n?? benchmark_forward/result/20261104T031329596798Z-1539e9/\n?? minitorch/cuda_kernels/",
+  "workflow_sha256": {
+    "generate_data.py": "20e5df508ee21f92b74ad0fe7378ec02b713f005f8fc31b4e65876bf7b535035",
+    "benchmark_attention_forward.py": "b98f609c2a13a273039d58f9396faf7a29e485a854c4361209708aa3dde627f0",
+    "project_flash_attention.py": "2e208ba2abc129699abe11ae4d827ae61b09da46e2512959cb456e67b9407724",
+    "check_attention_benchmark.py": "5b833832e69079067d74c2b7b28d7fea93ff795992365d9d1dac095ec2db84c2",
+    "summarize.py": "f06d880dfe57e3a969574573ee8fef781918e8b03ef33378e32e8f1ab654982d",
+    "run_benchmark.py": "a26b97967245d51116a0f0fc7547d3640d09b08c2155d533612041dc3e53a707",
+    "check_workflow.py": "936bb4242321b394385fce7bad6228e37cde58ffc7b064c34665ce3878747e56",
+    "memory_profile.py": "b0b187daabadb5072db04fb350177d36190c091dc4a411c479e797772790b18e",
+    "check_memory.py": "bb051b2adb7c35a8777f807fa763d9598f857878e68c83af9a9cccc369d2a69c"
+  },
+  "sha256": {
+    "experiments/benchmark_attention_forward.py": "512458e36b29dbbbb6bca7891ea4e14f5a6bb381212458ee80d666b7b6a017ab",
+    "experiments/test_flash_attention_forward.py": "4df764d0b7ee83d7543cbcb303e4c6cb65fc240a8424f7a59a1184a4d37ab29f",
+    "experiments/project_flash_attention.py": "2e208ba2abc129699abe11ae4d827ae61b09da46e2512959cb456e67b9407724",
+    "src/flash_attention.cu": "4833df288669985d688aa840b855e55c6d6ee43551a55aebba5d5376ad0d3440",
+    "compile_cuda.sh": "557ea70aed9d72341527388740b79e71483fe8f96eabff0aa67bc797691e9aac",
+    "minitorch/modules_transfomer.py": "98be82ef78ea7781f3a4d5f3db4ddf7d136286e2d733169f40897c91dcd5ae2b",
+    "minitorch/cuda_kernel_ops.py": "6fb1fc22beb15b22addad59bb1778fe09111e28f27e06260245203338f3f1a0d",
+    "minitorch/tensor.py": "87bf496f40d5d1c046b906557c09bbff4c9f3c77b956465b9ffdd59a67fb0c22",
+    "minitorch/tensor_data.py": "bc0904d1bdf076d84a286a1890f1846c5e06cd77614dbf61798121c83fb3b8a9",
+    "minitorch/tensor_functions.py": "13c68707d0715737e28f5852402fd15a48520b8970e212bdd8d1ba659eab7f3e",
+    "minitorch/tensor_ops.py": "23a4754c532e70898439c6cafb086afec713a50f8611b1a50ce0edf3070bbdec",
+    "minitorch/nn.py": "da01e5b5d6a8f370f86adcc98a5a3cd7f506e22cd903ef2163c7a7295f844f35",
+    "src/combine.cu": "2ac66727eacdbf90f383bca997762db4b61deb287b424aae896b577891c8f01e",
+    "src/softmax_kernel.cu": "0a0afafbdf9253f4dc7f139444ffbaf54e1210b89c04109bbd1a3f0c40520fdd",
+    "src/includes/block_reduce.h": "910e99f672accaf0f54d75d2600dc1c84d991e6dec9561087fdef833f61969b6",
+    "src/includes/kernels.h": "0c08526ab6b5a5eca6a9162b86e58c483d5163da6df6aef9b2cd6882a59df2c5",
+    "minitorch/cuda_kernels/combine.so": "3de5f8f2494f4d631b5d9d36ecd707df28e87c3e36348b24432f0599ff261d95",
+    "minitorch/cuda_kernels/softmax_kernel.so": "b962f9be427d6474af48821038d540d4de73877f549004fe5ddd06d5d8e9f12e",
+    "minitorch/cuda_kernels/layernorm_kernel.so": "f09962b54ada7c5637db9a439bf7fa1f3c2b614b46688788984ae57d1d16b158"
+  },
+  "flash_library": "/11868-final-project/minitorch/cuda_kernels/flash_attention.so",
+  "flash_library_sha256": "56c1914dfa737d319fba4899f6c4223e38aada8434147cd95e88fb81a2ba6a25",
+  "environment": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+    "hostname": "447d3fa125eb",
+    "slurm_job_id": null,
+    "cuda_visible_devices": null,
+    "slurm_cpus_per_task": null,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127
+    ],
+    "numpy": "2.3.5",
+    "torch": "2.8.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "compute_capability": [
+      8,
+      9
+    ],
+    "gpu_total_memory_bytes": 25252724736,
+    "cuda_driver_version": 13020,
+    "driver_query": "NVIDIA GeForce RTX 4090, 595.91.07",
+    "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Fri_Feb_21_20:23:50_PST_2025\nCuda compilation tools, release 12.8, V12.8.93\nBuild cuda_12.8.r12.8/compiler.35583870_0",
+    "cuda_context": "Shared active primary context for all three methods; original autoinit context retained until process exit",
+    "cuda_context_handle": "0x96f0f70",
+    "cuda_device_ordinal": 0,
+    "fused_torch_stream": 0,
+    "context_stream_match_checked": true,
+    "baseline_max_reduce_module": "minitorch.cuda_kernel_ops"
+  },
+  "timing_scope": {
+    "clock": "perf_counter_ns wall time; synchronize before start and before stop",
+    "inputs": "Prepared CPU tensors for MiniTorch and contiguous CPU NumPy arrays for Flash; identical FP32 values",
+    "outputs": "Contiguous CPU NumPy [B,N,H*D]; all three paths merge attention heads inside the timer",
+    "included": [
+      "Python call overhead",
+      "output/intermediate allocation",
+      "H2D/D2H copies",
+      "attention math",
+      "causal masking",
+      "head merge",
+      "ending synchronization"
+    ],
+    "excluded": [
+      "imports and initialization",
+      "input generation and native input wrappers",
+      "K transpose view setup",
+      "warmup",
+      "correctness and context checks",
+      "QKV/output projections",
+      "dropout",
+      "autograd and backward",
+      "training"
+    ],
+    "ordering": "Cycle all six permutations; positions and pair precedence balance every six repetitions",
+    "summary": "Median per method; ratios = unfused/fused, unfused/Flash, fused/Flash",
+    "memory": "Separate untimed CUPTI pass attached by run_benchmark.py; allocations remain included in latency"
+  },
+  "finished_at_utc": "2026-11-04T03:15:36.920219+00:00",
+  "passed_cases": 6,
+  "memory_measurement": {
+    "status": "passed",
+    "scope": "peak live bytes of device allocations created during one forward call; excludes pre-existing allocations, context, modules, host RAM and other processes",
+    "measurement": "CUPTI MEMORY2 allocation/release events; separate process from latency; one untimed warmed call per method/shape; torch cache emptied before each capture",
+    "cases": [
+      {
+        "name": "length_39",
+        "shape": [
+          1,
+          8,
+          39,
+          32
+        ],
+        "methods": {
+          "unfused": {
+            "status": "passed",
+            "peak_live_bytes": 146112,
+            "peak_live_mib": 0.13934326171875,
+            "total_allocated_bytes": 1317812,
+            "allocation_count": 120,
+            "retained_bytes": 0,
+            "captured_event_count": 240,
+            "context_id": 2,
+            "other_context_events_excluded": 240
+          },
+          "fused": {
+            "status": "passed",
+            "peak_live_bytes": 146112,
+            "peak_live_mib": 0.13934326171875,
+            "total_allocated_bytes": 1064552,
+            "allocation_count": 86,
+            "retained_bytes": 0,
+            "captured_event_count": 172,
+            "context_id": 2,
+            "other_context_events_excluded": 172
+          },
+          "flash": {
+            "status": "passed",
+            "peak_live_bytes": 162240,
+            "peak_live_mib": 0.15472412109375,
+            "total_allocated_bytes": 162240,
+            "allocation_count": 6,
+            "retained_bytes": 0,
+            "captured_event_count": 12,
+            "context_id": 2,
+            "other_context_events_excluded": 12
+          }
+        }
+      },
+      {
+        "name": "length_64",
+        "shape": [
+          1,
+          8,
+          64,
+          32
+        ],
+        "methods": {
+          "unfused": {
+            "status": "passed",
+            "peak_live_bytes": 393312,
+            "peak_live_mib": 0.375091552734375,
+            "total_allocated_bytes": 3032212,
+            "allocation_count": 120,
+            "retained_bytes": 0,
+            "captured_event_count": 240,
+            "context_id": 2,
+            "other_context_events_excluded": 240
+          },
+          "fused": {
+            "status": "passed",
+            "peak_live_bytes": 393312,
+            "peak_live_mib": 0.375091552734375,
+            "total_allocated_bytes": 2360852,
+            "allocation_count": 86,
+            "retained_bytes": 0,
+            "captured_event_count": 172,
+            "context_id": 2,
+            "other_context_events_excluded": 172
+          },
+          "flash": {
+            "status": "passed",
+            "peak_live_bytes": 266240,
+            "peak_live_mib": 0.25390625,
+            "total_allocated_bytes": 266240,
+            "allocation_count": 6,
+            "retained_bytes": 0,
+            "captured_event_count": 12,
+            "context_id": 2,
+            "other_context_events_excluded": 12
+          }
+        }
+      },
+      {
+        "name": "length_128",
+        "shape": [
+          1,
+          8,
+          128,
+          32
+        ],
+        "methods": {
+          "unfused": {
+            "status": "passed",
+            "peak_live_bytes": 1572960,
+            "peak_live_mib": 1.500091552734375,
+            "total_allocated_bytes": 10519700,
+            "allocation_count": 120,
+            "retained_bytes": 0,
+            "captured_event_count": 240,
+            "context_id": 2,
+            "other_context_events_excluded": 240
+          },
+          "fused": {
+            "status": "passed",
+            "peak_live_bytes": 1572960,
+            "peak_live_mib": 1.500091552734375,
+            "total_allocated_bytes": 7866644,
+            "allocation_count": 86,
+            "retained_bytes": 0,
+            "captured_event_count": 172,
+            "context_id": 2,
+            "other_context_events_excluded": 172
+          },
+          "flash": {
+            "status": "passed",
+            "peak_live_bytes": 532480,
+            "peak_live_mib": 0.5078125,
+            "total_allocated_bytes": 532480,
+            "allocation_count": 6,
+            "retained_bytes": 0,
+            "captured_event_count": 12,
+            "context_id": 2,
+            "other_context_events_excluded": 12
+          }
+        }
+      },
+      {
+        "name": "length_256",
+        "shape": [
+          1,
+          8,
+          256,
+          32
+        ],
+        "methods": {
+          "unfused": {
+            "status": "passed",
+            "peak_live_bytes": 6291552,
+            "peak_live_mib": 6.000091552734375,
+            "total_allocated_bytes": 38864020,
+            "allocation_count": 120,
+            "retained_bytes": 0,
+            "captured_event_count": 240,
+            "context_id": 2,
+            "other_context_events_excluded": 240
+          },
+          "fused": {
+            "status": "passed",
+            "peak_live_bytes": 6291552,
+            "peak_live_mib": 6.000091552734375,
+            "total_allocated_bytes": 28315412,
+            "allocation_count": 86,
+            "retained_bytes": 0,
+            "captured_event_count": 172,
+            "context_id": 2,
+            "other_context_events_excluded": 172
+          },
+          "flash": {
+            "status": "passed",
+            "peak_live_bytes": 1064960,
+            "peak_live_mib": 1.015625,
+            "total_allocated_bytes": 1064960,
+            "allocation_count": 6,
+            "retained_bytes": 0,
+            "captured_event_count": 12,
+            "context_id": 2,
+            "other_context_events_excluded": 12
+          }
+        }
+      },
+      {
+        "name": "length_512",
+        "shape": [
+          1,
+          8,
+          512,
+          32
+        ],
+        "methods": {
+          "unfused": {
+            "status": "passed",
+            "peak_live_bytes": 25165920,
+            "peak_live_mib": 24.000091552734375,
+            "total_allocated_bytes": 149030036,
+            "allocation_count": 120,
+            "retained_bytes": 0,
+            "captured_event_count": 240,
+            "context_id": 2,
+            "other_context_events_excluded": 240
+          },
+          "fused": {
+            "status": "passed",
+            "peak_live_bytes": 25165920,
+            "peak_live_mib": 24.000091552734375,
+            "total_allocated_bytes": 106961684,
+            "allocation_count": 86,
+            "retained_bytes": 0,
+            "captured_event_count": 172,
+            "context_id": 2,
+            "other_context_events_excluded": 172
+          },
+          "flash": {
+            "status": "passed",
+            "peak_live_bytes": 2129920,
+            "peak_live_mib": 2.03125,
+            "total_allocated_bytes": 2129920,
+            "allocation_count": 6,
+            "retained_bytes": 0,
+            "captured_event_count": 12,
+            "context_id": 2,
+            "other_context_events_excluded": 12
+          }
+        }
+      },
+      {
+        "name": "length_1024",
+        "shape": [
+          1,
+          8,
+          1024,
+          32
+        ],
+        "methods": {
+          "unfused": {
+            "status": "passed",
+            "peak_live_bytes": 100663392,
+            "peak_live_mib": 96.00009155273438,
+            "total_allocated_bytes": 583271572,
+            "allocation_count": 120,
+            "retained_bytes": 0,
+            "captured_event_count": 240,
+            "context_id": 2,
+            "other_context_events_excluded": 240
+          },
+          "fused": {
+            "status": "passed",
+            "peak_live_bytes": 100663392,
+            "peak_live_mib": 96.00009155273438,
+            "total_allocated_bytes": 415249172,
+            "allocation_count": 86,
+            "retained_bytes": 0,
+            "captured_event_count": 172,
+            "context_id": 2,
+            "other_context_events_excluded": 172
+          },
+          "flash": {
+            "status": "passed",
+            "peak_live_bytes": 4259840,
+            "peak_live_mib": 4.0625,
+            "total_allocated_bytes": 4259840,
+            "allocation_count": 6,
+            "retained_bytes": 0,
+            "captured_event_count": 12,
+            "context_id": 2,
+            "other_context_events_excluded": 12
+          }
+        }
+      }
+    ],
+    "environment": {
+      "numpy": "2.3.5",
+      "torch": "2.8.0+cu128",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "compute_capability": [
+        8,
+        9
+      ],
+      "gpu_total_memory_bytes": 25252724736,
+      "cuda_driver_version": 13020,
+      "driver_query": "NVIDIA GeForce RTX 4090, 595.91.07",
+      "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Fri_Feb_21_20:23:50_PST_2025\nCuda compilation tools, release 12.8, V12.8.93\nBuild cuda_12.8.r12.8/compiler.35583870_0",
+      "cuda_context": "Shared active primary context for all three methods; original autoinit context retained until process exit",
+      "cuda_context_handle": "0x39775c50",
+      "cuda_device_ordinal": 0,
+      "fused_torch_stream": 0,
+      "context_stream_match_checked": true,
+      "baseline_max_reduce_module": "minitorch.cuda_kernel_ops"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+$ ['/benchmark_forward/.venv/bin/python', '-B', '/benchmark_forward/generate_data.py', '--output', '/benchmark_forward/data/20261104T024712324811Z-aeec92-xgf325sg/inputs', '--seed', '3399682469437286303', '--lengths', '39', '64', '128', '256', '512', '1024']
+PASS: 6 cases, 18 arrays; shapes, dtype, finite values, hashes and regeneration verified
+$ ['/benchmark_forward/.venv/bin/python', '-B', '/benchmark_forward/benchmark_attention_forward.py', '--suite', 'sweep', '--lengths', '39', '64', '128', '256', '512', '1024', '--warmup', '10', '--repeats', '54', '--seed', '3399682469437286303', '--input-dir', '/benchmark_forward/data/20261104T024712324811Z-aeec92-xgf325sg/inputs', '--output-dir', '/benchmark_forward/result/20261104T024712324811Z-aeec92/measurement']
+Reports: /benchmark_forward/result/20261104T024712324811Z-aeec92/measurement
+Input seed: 3399682469437286303 (replay with --seed 3399682469437286303)
+Running length_39 [1, 8, 39, 32] ...
+PASS length_39: unfused=7.3034 ms, fused=5.6123 ms, flash=0.6726 ms
+Running length_64 [1, 8, 64, 32] ...
+PASS length_64: unfused=7.4424 ms, fused=5.7610 ms, flash=0.7314 ms
+Running length_128 [1, 8, 128, 32] ...
+PASS length_128: unfused=9.0506 ms, fused=7.0209 ms, flash=1.4387 ms
+Running length_256 [1, 8, 256, 32] ...
+PASS length_256: unfused=22.8967 ms, fused=18.6127 ms, flash=3.7507 ms
+Running length_512 [1, 8, 512, 32] ...
+PASS length_512: unfused=105.2507 ms, fused=93.0424 ms, flash=12.6788 ms
+Running length_1024 [1, 8, 1024, 32] ...
+PASS length_1024: unfused=228.0856 ms, fused=177.5488 ms, flash=43.4769 ms
+| Case | B | H | N | D | Unfused ms | Fused ms | Flash ms | Unfused / Fused | Unfused / Flash | Fused / Flash | Status |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| length_39 | 1 | 8 | 39 | 32 | 7.3034 | 5.6123 | 0.6726 | 1.301x | 10.858x | 8.344x | passed |
+| length_64 | 1 | 8 | 64 | 32 | 7.4424 | 5.7610 | 0.7314 | 1.292x | 10.175x | 7.876x | passed |
+| length_128 | 1 | 8 | 128 | 32 | 9.0506 | 7.0209 | 1.4387 | 1.289x | 6.291x | 4.880x | passed |
+| length_256 | 1 | 8 | 256 | 32 | 22.8967 | 18.6127 | 3.7507 | 1.230x | 6.105x | 4.962x | passed |
+| length_512 | 1 | 8 | 512 | 32 | 105.2507 | 93.0424 | 12.6788 | 1.131x | 8.301x | 7.338x | passed |
+| length_1024 | 1 | 8 | 1024 | 32 | 228.0856 | 177.5488 | 43.4769 | 1.285x | 5.246x | 4.084x | passed |
+PASSED: 6/6 cases. Reports: /benchmark_forward/result/20261104T024712324811Z-aeec92/measurement

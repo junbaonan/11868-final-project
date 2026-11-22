@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "seed": 3399682469437286303,
+  "lengths": [
+    39,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "warmup": 10,
+  "repeats": 54,
+  "project_root": "/11868-final-project",
+  "inputs_cleaned": true,
+  "started_at_utc": "2026-11-04T02:47:12.325104+00:00",
+  "workflow_sha256": {
+    "generate_data.py": "20e5df508ee21f92b74ad0fe7378ec02b713f005f8fc31b4e65876bf7b535035",
+    "benchmark_attention_forward.py": "d76e555ce3593671042ac60149a9457f2147421b943354f28dd13fb9f88796c0",
+    "project_flash_attention.py": "2e208ba2abc129699abe11ae4d827ae61b09da46e2512959cb456e67b9407724",
+    "check_attention_benchmark.py": "5b833832e69079067d74c2b7b28d7fea93ff795992365d9d1dac095ec2db84c2",
+    "summarize.py": "f433b5d256c9790b524d5e4b6dfc4d665d58b98ae562b7d9c5ebad6b103a1bb9",
+    "run_benchmark.py": "5b47eeb717144c39cbfe20cb8b3531b616435df97e0e6d1eba08075e1d862601",
+    "check_workflow.py": "edde4777db32fe4a4a2f886c47f56938798ceca2ac31256d96e7a515ace2e2c9"
+  },
+  "finished_at_utc": "2026-11-04T02:50:23.072781+00:00"
+}

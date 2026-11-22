@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "base_seed": 5627307969641118455,
+  "numpy_version": "2.3.5",
+  "distribution": "independent standard normal",
+  "layout": "B,H,N,D",
+  "dtype": "float32",
+  "causal": true,
+  "recommended_warmup": 10,
+  "recommended_timed_repeats": 50,
+  "timing": "Load inputs before timing; reuse identical inputs across methods and repeats.",
+  "cases": [
+    {
+      "name": "length_39",
+      "shape": [
+        1,
+        8,
+        39,
+        32
+      ],
+      "seed": 5627307971226125408,
+      "file": "length_39.npz",
+      "causal": true,
+      "current_three_way_supported": true,
+      "sha256": {
+        "q": "525a0f3472393d3b32b13942bbc883fb338f5e3c5e2fdc366da39a9467810ef1",
+        "k": "2c3c4074f8cce35f6d29b3377ca72ddedc38549eaec55c9630122c4a5b748a2f",
+        "v": "782698c704dcb89e634174da4bc728a4469176190e7514c50468e9a35d9bd9e4"
+      }
+    }
+  ]
+}
