@@ -215,3 +215,218 @@ cleanup:
 #undef FA_CUDA
     return static_cast<int>(status);
 }
+
+__global__ void flash_attention_backward_dq(
+    int T,
+    int d,
+    const float* Q, 
+    const float* K, 
+    const float* V, 
+    const float* O, 
+    const float* m, 
+    const float* l, 
+    const float* dO,
+    float * dQ,
+    bool causal
+)
+{
+    int head_idx = blockIdx.x;
+    int query_row = blockIdx.y * blockDim.x + threadIdx.x;
+    if (query_row >= T) return;
+    int offset = head_idx * T * d;
+    int stat_pos = head_idx * T + query_row;
+    float scale = 1/sqrt(d);
+
+    const float* Qi = Q + offset + query_row * d;
+    const float* Oi = O + offset + query_row * d;
+    const float* dOi = dO + offset + query_row * d;
+    float OidOi = 0;
+    for (int c=0; c<d; c++)
+        OidOi += dOi[c] * Oi[c];
+    float dQi[64];
+    for (int c=0; c<d; c++)
+        dQi[c] = 0;
+
+    int key_end;
+    if(causal)
+        key_end = query_row +1;
+    else
+        key_end = T;
+    for (int key_row = 0; key_row < key_end; key_row++)
+    {
+        const float* Kj = K + offset + key_row * d;
+        const float* Vj = V + offset + key_row * d;
+        float score = 0;
+        float dP = 0;
+        for (int c = 0; c < d; c++)
+        {
+            score += Qi[c] * Kj[c];
+            dP += dOi[c] * Vj[c];
+        }
+        score *= scale;
+        float P = expf(score - m[stat_pos]) / l[stat_pos];
+        float dS = P * (dP - OidOi);
+        for (int c = 0; c < d; c++)
+            dQi[c] += dS * Kj[c];
+    }
+    for (int c = 0; c < d; c++)
+        dQ[offset + query_row * d + c] = dQi[c] * scale;
+}
+
+__global__ void flash_attention_backward_dkv(
+    int T,
+    int d,
+    const float* Q, 
+    const float* K, 
+    const float* V, 
+    const float* O, 
+    const float* m, 
+    const float* l, 
+    const float* dO,
+    float* dK,
+    float* dV,
+    bool causal
+)
+{
+    int head_idx = blockIdx.x;
+    int key_row = blockIdx.y * blockDim.x + threadIdx.x;
+    if (key_row >= T) return;
+    int offset = head_idx * T * d;
+    int stat_offset = head_idx * T;
+    float scale = 1 / sqrtf(d);
+
+    const float* Kj = K + offset + key_row * d;
+    const float* Vj = V + offset + key_row * d;
+    float dKj[64];
+    float dVj[64];
+    for (int c = 0; c < d; c++)
+    {
+        dKj[c] = 0;
+        dVj[c] = 0;
+    }
+
+    int query_begin = causal ? key_row : 0;
+    for (int query_row = query_begin; query_row < T; query_row++)
+    {
+        const float* Qi = Q + offset + query_row * d;
+        const float* Oi = O + offset + query_row * d;
+        const float* dOi = dO + offset + query_row * d;
+        int stat_pos = stat_offset + query_row;
+        float score = 0;
+        float dP = 0;
+        float OidOi = 0;
+        for (int c = 0; c < d; c++)
+        {
+            score += Qi[c] * Kj[c];
+            dP += dOi[c] * Vj[c];
+            OidOi += dOi[c] * Oi[c];
+        }
+        score *= scale;
+        float P = expf(score - m[stat_pos]) / l[stat_pos];
+        float dS = P * (dP - OidOi);
+        for (int c = 0; c < d; c++)
+        {
+            dKj[c] += dS * Qi[c];
+            dVj[c] += P * dOi[c];
+        }
+    }
+    for (int c = 0; c < d; c++)
+    {
+        dK[offset + key_row * d + c] = dKj[c] * scale;
+        dV[offset + key_row * d + c] = dVj[c];
+    }
+}
+
+extern "C" int launch_flash_attention_backward(
+    const float* Q,
+    const float* K,
+    const float* V,
+    const float* O,
+    const float* m,
+    const float* l,
+    const float* dO,
+    float* dQ,
+    float* dK,
+    float* dV,
+    int batch_heads,
+    int T,
+    int d,
+    bool causal,
+    cudaStream_t stream
+)
+{
+    if (batch_heads <= 0 || T <= 0 || d <= 0 || d > 64)
+        return static_cast<int>(cudaErrorInvalidValue);
+    
+    size_t tensor_bytes = static_cast<size_t>(batch_heads) * T * d * sizeof(float); // [BH, T, d]
+    size_t stat_bytes = static_cast<size_t>(batch_heads) * T * sizeof(float); // [BH, T]
+
+    float* gpu_Q = nullptr;
+    float* gpu_K = nullptr;
+    float* gpu_V = nullptr;
+    float* gpu_O = nullptr;
+    float* gpu_m = nullptr;
+    float* gpu_l = nullptr;
+    float* gpu_dO = nullptr;
+    float* gpu_dQ = nullptr;
+    float* gpu_dK = nullptr;
+    float* gpu_dV = nullptr;
+    cudaError_t status = cudaSuccess;
+
+    const int threads = 128;
+    dim3 grid(batch_heads, (T + threads - 1) / threads);
+
+    #define FA_CUDA(call) do { status = (call); if (status != cudaSuccess) goto cleanup; } while (0)
+        FA_CUDA(cudaMalloc(reinterpret_cast<void**>(&gpu_Q), tensor_bytes));
+        FA_CUDA(cudaMalloc(reinterpret_cast<void**>(&gpu_K), tensor_bytes));
+        FA_CUDA(cudaMalloc(reinterpret_cast<void**>(&gpu_V), tensor_bytes));
+        FA_CUDA(cudaMalloc(reinterpret_cast<void**>(&gpu_O), tensor_bytes));
+        FA_CUDA(cudaMalloc(reinterpret_cast<void**>(&gpu_m), stat_bytes));
+        FA_CUDA(cudaMalloc(reinterpret_cast<void**>(&gpu_l), stat_bytes));
+        FA_CUDA(cudaMalloc(reinterpret_cast<void**>(&gpu_dO), tensor_bytes));
+        FA_CUDA(cudaMalloc(reinterpret_cast<void**>(&gpu_dQ), tensor_bytes));
+        FA_CUDA(cudaMalloc(reinterpret_cast<void**>(&gpu_dK), tensor_bytes));
+        FA_CUDA(cudaMalloc(reinterpret_cast<void**>(&gpu_dV), tensor_bytes));
+    
+        FA_CUDA(cudaMemcpyAsync(gpu_Q, Q, tensor_bytes, cudaMemcpyHostToDevice, stream));
+        FA_CUDA(cudaMemcpyAsync(gpu_K, K, tensor_bytes, cudaMemcpyHostToDevice, stream));
+        FA_CUDA(cudaMemcpyAsync(gpu_V, V, tensor_bytes, cudaMemcpyHostToDevice, stream));
+        FA_CUDA(cudaMemcpyAsync(gpu_O, O, tensor_bytes, cudaMemcpyHostToDevice, stream));
+        FA_CUDA(cudaMemcpyAsync(gpu_m, m, stat_bytes, cudaMemcpyHostToDevice, stream));
+        FA_CUDA(cudaMemcpyAsync(gpu_l, l, stat_bytes, cudaMemcpyHostToDevice, stream));
+        FA_CUDA(cudaMemcpyAsync(gpu_dO, dO, tensor_bytes, cudaMemcpyHostToDevice, stream));
+    
+        flash_attention_backward_dq<<<grid, threads, 0, stream>>>(
+            T, d,
+            gpu_Q, gpu_K, gpu_V, gpu_O, gpu_m, gpu_l, gpu_dO,
+            gpu_dQ, causal
+        );
+        FA_CUDA(cudaGetLastError());
+    
+        flash_attention_backward_dkv<<<grid, threads, 0, stream>>>(
+            T, d,
+            gpu_Q, gpu_K, gpu_V, gpu_O, gpu_m, gpu_l, gpu_dO,
+            gpu_dK, gpu_dV, causal
+        );
+        FA_CUDA(cudaGetLastError());
+    
+        FA_CUDA(cudaMemcpyAsync(dQ, gpu_dQ, tensor_bytes, cudaMemcpyDeviceToHost, stream));
+        FA_CUDA(cudaMemcpyAsync(dK, gpu_dK, tensor_bytes, cudaMemcpyDeviceToHost, stream));
+        FA_CUDA(cudaMemcpyAsync(dV, gpu_dV, tensor_bytes, cudaMemcpyDeviceToHost, stream));
+        FA_CUDA(cudaStreamSynchronize(stream));
+    
+    cleanup:
+        if (status != cudaSuccess) cudaStreamSynchronize(stream);
+        cudaFree(gpu_Q);
+        cudaFree(gpu_K);
+        cudaFree(gpu_V);
+        cudaFree(gpu_O);
+        cudaFree(gpu_m);
+        cudaFree(gpu_l);
+        cudaFree(gpu_dO);
+        cudaFree(gpu_dQ);
+        cudaFree(gpu_dK);
+        cudaFree(gpu_dV);
+    #undef FA_CUDA
+        return static_cast<int>(status);
+}
