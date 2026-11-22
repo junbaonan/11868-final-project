@@ -235,7 +235,7 @@ __global__ void flash_attention_backward_dq(
     if (query_row >= T) return;
     int offset = head_idx * T * d;
     int stat_pos = head_idx * T + query_row;
-    float scale = 1/sqrt(d);
+    float scale = 1/sqrtf(d);
 
     const float* Qi = Q + offset + query_row * d;
     const float* Oi = O + offset + query_row * d;
