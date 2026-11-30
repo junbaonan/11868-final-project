@@ -1,0 +1,75 @@
+PASS T=1, causal=False
+PASS T=1, causal=True
+PASS T=33, causal=False
+PASS T=33, causal=True
+{
+  "status": "passed",
+  "scope": "integration smoke only",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "results": [
+    {
+      "shape_BHTd": [
+        2,
+        2,
+        1,
+        32
+      ],
+      "causal": false,
+      "loss": 1.6438876390457153,
+      "gradient_max_abs": {
+        "dQ": 0.0,
+        "dK": 0.0,
+        "dV": 0.6695417165756226
+      },
+      "check": "single-key identity"
+    },
+    {
+      "shape_BHTd": [
+        2,
+        2,
+        1,
+        32
+      ],
+      "causal": true,
+      "loss": -0.1076439693570137,
+      "gradient_max_abs": {
+        "dQ": 0.0,
+        "dK": 0.0,
+        "dV": 0.686677098274231
+      },
+      "check": "single-key identity"
+    },
+    {
+      "shape_BHTd": [
+        2,
+        2,
+        33,
+        32
+      ],
+      "causal": false,
+      "loss": -0.042403291910886765,
+      "gradient_max_abs": {
+        "dQ": 0.010127606801688671,
+        "dK": 0.01090945303440094,
+        "dV": 0.13015581667423248
+      },
+      "check": "finite gradients"
+    },
+    {
+      "shape_BHTd": [
+        2,
+        2,
+        33,
+        32
+      ],
+      "causal": true,
+      "loss": -1.4359182119369507,
+      "gradient_max_abs": {
+        "dQ": 0.03563768044114113,
+        "dK": 0.03016427718102932,
+        "dV": 0.8076531291007996
+      },
+      "check": "finite gradients"
+    }
+  ]
+}

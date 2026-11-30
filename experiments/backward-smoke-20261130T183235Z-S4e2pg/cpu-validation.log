@@ -1,0 +1,18 @@
+test_case_inputs_are_reproducible_and_fp32 (__main__.ValidationTests.test_case_inputs_are_reproducible_and_fp32) ... ok
+test_comparison_rejects_bad_outputs (__main__.ValidationTests.test_comparison_rejects_bad_outputs) ... ok
+test_mask_blocks_future_gradients (__main__.ValidationTests.test_mask_blocks_future_gradients) ... ok
+test_missing_gpu_is_not_reported_as_passed (__main__.ValidationTests.test_missing_gpu_is_not_reported_as_passed) ... ok
+test_module_harness_with_cpu_reference_backend (__main__.ValidationTests.test_module_harness_with_cpu_reference_backend) ... ok
+test_reference_gradients_match_finite_differences (__main__.ValidationTests.test_reference_gradients_match_finite_differences) ... ok
+test_reference_only_never_claims_gpu_validation (__main__.ValidationTests.test_reference_only_never_claims_gpu_validation) ... ok
+test_single_key_identity (__main__.ValidationTests.test_single_key_identity) ... ok
+test_tensor_harness_with_cpu_reference_backend (__main__.ValidationTests.test_tensor_harness_with_cpu_reference_backend) ... ok
+test_tolerance_boundary_is_elementwise (__main__.ValidationTests.test_tolerance_boundary_is_elementwise) ... ok
+test_uniform_attention_has_known_value_gradient (__main__.ValidationTests.test_uniform_attention_has_known_value_gradient) ... ok
+test_view_backward_preserves_permuted_gradient_order (__main__.ValidationTests.test_view_backward_preserves_permuted_gradient_order) ... ok
+test_zero_upstream_gives_zero_gradients (__main__.ValidationTests.test_zero_upstream_gives_zero_gradients) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.003s
+
+OK
