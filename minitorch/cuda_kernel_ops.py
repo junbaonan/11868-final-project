@@ -407,6 +407,40 @@ class CudaKernelOps(TensorOps):
         return out, m, l
 
     @staticmethod
+    def flash_attention_bw(
+        q: Tensor, k: Tensor, v: Tensor, out: Tensor,
+        m: Tensor, l: Tensor, out_grad: Tensor, causal: bool,
+    ):
+        B, H, T, d = q.shape
+        dq, dk, dv = q.zeros(), k.zeros(), v.zeros()
+        ptr = np.ctypeslib.ndpointer(dtype=datatype, ndim=1, flags="C_CONTIGUOUS")
+        lib_flash.launch_flash_attention_backward.argtypes = (
+            [ptr] * 10 + [ctypes.c_int] * 3 + [ctypes.c_bool, ctypes.c_void_p]
+        )
+        lib_flash.launch_flash_attention_backward.restype = ctypes.c_int
+        lib_flash.flash_attention_error_string.argtypes = [ctypes.c_int]
+        lib_flash.flash_attention_error_string.restype = ctypes.c_char_p
+
+        status = lib_flash.launch_flash_attention_backward(
+            q._tensor._storage,
+            k._tensor._storage,
+            v._tensor._storage,
+            out._tensor._storage,
+            m._tensor._storage,
+            l._tensor._storage,
+            out_grad._tensor._storage,
+            dq._tensor._storage,
+            dk._tensor._storage,
+            dv._tensor._storage,
+            B * H, T, d, causal,
+            torch.cuda.current_stream().cuda_stream,
+        )
+        if status:
+            message = lib_flash.flash_attention_error_string(status).decode()
+            raise RuntimeError(f"FlashAttention backward failed: {message}")
+        return dq, dk, dv
+
+    @staticmethod
     def attn_softmax_fw(inp: Tensor, mask: Tensor):
       batch_size, nhead, from_len, to_len = inp.shape
       is_dec_self_attn = False

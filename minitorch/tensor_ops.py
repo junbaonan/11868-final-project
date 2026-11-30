@@ -51,6 +51,13 @@ class TensorOps:
     def flash_attention_fw(q: Tensor, k: Tensor, v: Tensor, causal:bool):
         raise NotImplementedError("flashattention forward waiting for implement")
 
+    @staticmethod
+    def flash_attention_bw(
+        q: Tensor, k: Tensor, v: Tensor, out: Tensor,
+        m: Tensor, l: Tensor, out_grad: Tensor, causal: bool,
+    ):
+        raise NotImplementedError("FlashAttention backward is not supported by this backend")
+
     cuda = False
 
 
@@ -103,6 +110,7 @@ class TensorBackend:
         self.layernorm_fw = ops.layernorm_fw
         self.layernorm_bw = ops.layernorm_bw
         self.flash_attention_fw = ops.flash_attention_fw
+        self.flash_attention_bw = ops.flash_attention_bw
 
 
 class SimpleOps(TensorOps):

@@ -341,6 +341,8 @@ class View(Function):
     @staticmethod
     def backward(ctx: Context, grad_output: Tensor) -> Tuple[Tensor, float]:
         (original,) = ctx.saved_values
+        # A permute can send back a strided gradient.
+        grad_output = grad_output.contiguous()
         return (
             minitorch.Tensor.make(
                 grad_output._tensor._storage, original, backend=grad_output.backend
@@ -418,14 +420,29 @@ class LayerNorm(Function):
 class FlashAttention(Function):
     @staticmethod
     def forward(ctx: Context, q: Tensor, k: Tensor, v: Tensor, causal: Tensor) -> Tensor:
-          is_causal = bool(causal.item())      
-          out, m, l = q.f.flash_attention_fw(q, k, v, is_causal)
-          ctx.save_for_backward(q, k, v, out, m, l, is_causal) # m: [B, H, T], l: the denominator in [B, H, T]
-          return out
+        if len(q.shape) != 4 or q.shape != k.shape or q.shape != v.shape:
+            raise ValueError("Q, K and V must have the same [B, H, T, d] shape")
+        if q.backend is not k.backend or q.backend is not v.backend:
+            raise ValueError("Q, K and V must use the same backend")
+        if min(q.shape) <= 0 or q.shape[-1] > 64:
+            raise ValueError("FlashAttention requires positive dimensions and d <= 64")
+        is_causal = bool(causal.item())
+        # The CUDA launcher expects packed arrays, not tensor views.
+        q, k, v = q.contiguous(), k.contiguous(), v.contiguous()
+        out, m, l = q.f.flash_attention_fw(q, k, v, is_causal)
+        ctx.save_for_backward(q, k, v, out, m, l, is_causal)
+        return out
 
     @staticmethod
-    def backward(ctx: Context, out_grad: Tensor) -> Tensor:
-      raise NotImplementedError("backward waiting for implemented")
+    def backward(ctx: Context, out_grad: Tensor) -> Tuple[Tensor, Tensor, Tensor, float]:
+        q, k, v, out, m, l, is_causal = ctx.saved_values
+        if out_grad.shape != out.shape or out_grad.backend is not q.backend:
+            raise ValueError("Output gradient must match the output shape and backend")
+        dq, dk, dv = q.f.flash_attention_bw(
+            q, k, v, out, m, l, out_grad.contiguous(), is_causal
+        )
+        # Causal is a flag, so it has no gradient.
+        return dq, dk, dv, 0.0
 
 # Helpers for Constructing tensors
 def zeros(shape: UserShape, backend: TensorBackend = SimpleBackend) -> Tensor:
