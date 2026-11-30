@@ -1,0 +1,2 @@
+Runpod source snapshot: 9c90452 plus check_flash_batch_consistency.py and BATCH_CONSISTENCY.md
+46c18d5db0be0f33e8161d6f346329e7d03b0ac96da9323ab6ef6403a2e196c2  /workspace/flash-batch-source.tar.gz

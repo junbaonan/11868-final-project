@@ -1,0 +1,16 @@
+Reports: /workspace/sdpa-results/math-benchmark
+Running train_shape [128, 8, 39, 32] ...
+PASS train_shape: unfused=42.9048 ms, fused=37.4524 ms, flash=3.6718 ms, sdpa=2.3212 ms
+Running length_39 [1, 8, 39, 32] ...
+PASS length_39: unfused=2.2260 ms, fused=1.7570 ms, flash=0.4131 ms, sdpa=0.1779 ms
+Running length_128 [1, 8, 128, 32] ...
+PASS length_128: unfused=3.6148 ms, fused=2.8382 ms, flash=1.1781 ms, sdpa=0.2056 ms
+Running length_512 [1, 8, 512, 32] ...
+PASS length_512: unfused=42.7238 ms, fused=25.7609 ms, flash=11.8384 ms, sdpa=0.7047 ms
+| Case | B | H | N | D | Unfused ms | Fused ms | Flash ms | PyTorch SDPA ms | Unfused / Fused | Unfused / Flash | Unfused / PyTorch SDPA | Fused / Flash | Fused / PyTorch SDPA | Flash / PyTorch SDPA | Status |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| train_shape | 128 | 8 | 39 | 32 | 42.9048 | 37.4524 | 3.6718 | 2.3212 | 1.146x | 11.685x | 18.484x | 10.200x | 16.135x | 1.582x | passed |
+| length_39 | 1 | 8 | 39 | 32 | 2.2260 | 1.7570 | 0.4131 | 0.1779 | 1.267x | 5.388x | 12.513x | 4.253x | 9.876x | 2.322x | passed |
+| length_128 | 1 | 8 | 128 | 32 | 3.6148 | 2.8382 | 1.1781 | 0.2056 | 1.274x | 3.068x | 17.584x | 2.409x | 13.807x | 5.731x | passed |
+| length_512 | 1 | 8 | 512 | 32 | 42.7238 | 25.7609 | 11.8384 | 0.7047 | 1.658x | 3.609x | 60.628x | 2.176x | 36.556x | 16.799x | passed |
+PASSED: 4/4 cases. Reports: /workspace/sdpa-results/math-benchmark

@@ -1,0 +1,7 @@
+Reports: /workspace/sdpa-results/math-smoke
+Running length_39 [1, 8, 39, 32] ...
+PASS length_39: unfused=2.3186 ms, fused=1.7025 ms, flash=0.4123 ms, sdpa=0.1861 ms
+| Case | B | H | N | D | Unfused ms | Fused ms | Flash ms | PyTorch SDPA ms | Unfused / Fused | Unfused / Flash | Unfused / PyTorch SDPA | Fused / Flash | Fused / PyTorch SDPA | Flash / PyTorch SDPA | Status |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| length_39 | 1 | 8 | 39 | 32 | 2.3186 | 1.7025 | 0.4123 | 0.1861 | 1.362x | 5.623x | 12.460x | 4.129x | 9.149x | 2.216x | passed |
+PASSED: 1/1 cases. Reports: /workspace/sdpa-results/math-smoke

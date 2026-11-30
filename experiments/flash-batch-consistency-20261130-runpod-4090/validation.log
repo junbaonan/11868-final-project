@@ -1,0 +1,5 @@
+PASSED T=39 causal=False placements=8/8 cross_batch_max_abs=0 bitwise_equal=16/16
+PASSED T=39 causal=True placements=8/8 cross_batch_max_abs=0 bitwise_equal=16/16
+PASSED T=65 causal=False placements=8/8 cross_batch_max_abs=0 bitwise_equal=16/16
+PASSED T=65 causal=True placements=8/8 cross_batch_max_abs=0 bitwise_equal=16/16
+Result: passed; report: /workspace/flash-batch-run/report/results.json
