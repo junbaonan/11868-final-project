@@ -1,0 +1,49 @@
+Collecting numpy==2.3.5
+  Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 1.2 MB/s eta 0:00:00
+Collecting numba==0.63.1
+  Downloading numba-0.63.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.9 kB)
+Collecting pycuda==2025.1.2
+  Downloading pycuda-2025.1.2.tar.gz (1.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 14.8 MB/s eta 0:00:00
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: typing_extensions in /usr/local/lib/python3.12/dist-packages (4.15.0)
+Collecting llvmlite<0.47,>=0.46.0dev0 (from numba==0.63.1)
+  Downloading llvmlite-0.46.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.0 kB)
+Collecting pytools>=2011.2 (from pycuda==2025.1.2)
+  Downloading pytools-2026.1.1-py3-none-any.whl.metadata (2.9 kB)
+Requirement already satisfied: platformdirs>=2.2.0 in /usr/local/lib/python3.12/dist-packages (from pycuda==2025.1.2) (4.5.0)
+Collecting mako (from pycuda==2025.1.2)
+  Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+Collecting siphash24>=1.6 (from pytools>=2011.2->pycuda==2025.1.2)
+  Downloading siphash24-1.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.12/dist-packages (from mako->pycuda==2025.1.2) (3.0.3)
+Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 170.1 MB/s eta 0:00:00
+Downloading numba-0.63.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.8/3.8 MB 195.2 MB/s eta 0:00:00
+Downloading llvmlite-0.46.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (56.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 MB 125.3 MB/s eta 0:00:00
+Downloading pytools-2026.1.1-py3-none-any.whl (99 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 99.2/99.2 kB 11.8 MB/s eta 0:00:00
+Downloading mako-1.4.3-py3-none-any.whl (80 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 9.6 MB/s eta 0:00:00
+Downloading siphash24-1.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (102 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 102.4/102.4 kB 12.6 MB/s eta 0:00:00
+Building wheels for collected packages: pycuda
+  Building wheel for pycuda (pyproject.toml): started
+  Building wheel for pycuda (pyproject.toml): finished with status 'done'
+  Created wheel for pycuda: filename=pycuda-2025.1.2-cp312-cp312-linux_x86_64.whl size=5275880 sha256=05c0f67b5c52e21d56342d5ae5650a1d571e15eab239447a9025766e4457037d
+  Stored in directory: /root/.cache/pip/wheels/d5/36/f3/ac5f09d768cad3fa15d5a3449bdfe65c3de58e69d036c73228
+Successfully built pycuda
+Installing collected packages: siphash24, numpy, mako, llvmlite, pytools, numba, pycuda
+  Attempting uninstall: numpy
+    Found existing installation: numpy 2.1.2
+    Not uninstalling numpy at /usr/local/lib/python3.12/dist-packages, outside environment /tmp/sdpa-project.RaBvfu/.venv
+    Can't uninstall 'numpy'. No files were found to uninstall.
+Successfully installed llvmlite-0.46.0 mako-1.4.3 numba-0.63.1 numpy-2.3.5 pycuda-2025.1.2 pytools-2026.1.1 siphash24-1.9

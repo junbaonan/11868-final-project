@@ -1,0 +1,7 @@
+Reports: /workspace/sdpa-results/efficient-smoke
+Running length_39 [1, 8, 39, 32] ...
+PASS length_39: unfused=4.2209 ms, fused=3.2667 ms, flash=0.5242 ms, sdpa=0.0941 ms
+| Case | B | H | N | D | Unfused ms | Fused ms | Flash ms | PyTorch SDPA ms | Unfused / Fused | Unfused / Flash | Unfused / PyTorch SDPA | Fused / Flash | Fused / PyTorch SDPA | Flash / PyTorch SDPA | Status |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| length_39 | 1 | 8 | 39 | 32 | 4.2209 | 3.2667 | 0.5242 | 0.0941 | 1.292x | 8.052x | 44.873x | 6.232x | 34.729x | 5.573x | passed |
+PASSED: 1/1 cases. Reports: /workspace/sdpa-results/efficient-smoke

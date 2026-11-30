@@ -2,10 +2,12 @@
 """Compare complete CPU-to-CPU attention forward calls on one CUDA GPU."""
 
 import argparse
+from contextlib import nullcontext
 import csv
 import ctypes
 from datetime import datetime, timezone
 import hashlib
+from itertools import combinations, permutations
 import json
 import math
 import os
@@ -25,8 +27,7 @@ ORDERS = (
     ("flash", "unfused", "fused"), ("flash", "fused", "unfused"),
     ("fused", "unfused", "flash"), ("unfused", "flash", "fused"),
 )
-RATIOS = (("unfused", "fused"), ("unfused", "flash"), ("fused", "flash"))
-COMPARISONS = ("fused_vs_unfused", "flash_vs_unfused")
+LABELS = {"unfused": "Unfused", "fused": "Fused", "flash": "Flash", "sdpa": "PyTorch SDPA"}
 SOURCE_FILES = (
     "experiments/benchmark_attention_forward.py",
     "experiments/test_flash_attention_forward.py",
@@ -93,16 +94,16 @@ def timing_summary(samples, expected_count):
             "max_ms": max(samples), "sample_count": len(samples)}
 
 
-def finalize_case(case, repeats):
+def finalize_case(case, repeats, methods=METHODS):
     correctness = case.get("correctness", {})
     if correctness.get("status") != "passed" or any(
         correctness.get("comparisons", {}).get(name, {}).get("status") != "passed"
-        for name in COMPARISONS
+        for name in (f"{method}_vs_unfused" for method in methods if method != "unfused")
     ):
         raise ValueError("Correctness must pass before reporting speedup")
-    timing = {name: timing_summary(case["samples_ms"][name], repeats) for name in METHODS}
+    timing = {name: timing_summary(case["samples_ms"][name], repeats) for name in methods}
     ratios = {}
-    for numerator, denominator in RATIOS:
+    for numerator, denominator in combinations(methods, 2):
         ratio = timing[numerator]["median_ms"] / timing[denominator]["median_ms"]
         if not math.isfinite(ratio) or ratio <= 0:
             raise ValueError("Invalid speedup")
@@ -133,16 +134,21 @@ def fingerprint(path):
 
 
 def result_table(report):
-    lines = ["| Case | B | H | N | D | Unfused ms | Fused ms | Flash ms | Unfused / Fused | Unfused / Flash | Fused / Flash | Status |",
-             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
+    methods = report.get("methods", METHODS)
+    ratios = list(combinations(methods, 2))
+    columns = ["Case", "B", "H", "N", "D"]
+    columns += [f"{LABELS[method]} ms" for method in methods]
+    columns += [f"{LABELS[a]} / {LABELS[b]}" for a, b in ratios]
+    lines = ["| " + " | ".join(columns + ["Status"]) + " |",
+             "|---|" + "---:|" * (len(columns) - 1) + "---|"]
     for case in report["cases"]:
         b, h, n, d = case["shape"]
         if case["status"] == "passed":
-            times = [f"{case['timing'][method]['median_ms']:.4f}" for method in METHODS]
-            ratios = [f"{case[f'speedup_{a}_over_{b}']:.3f}x" for a, b in RATIOS]
+            times = [f"{case['timing'][method]['median_ms']:.4f}" for method in methods]
+            speedups = [f"{case[f'speedup_{a}_over_{b}']:.3f}x" for a, b in ratios]
         else:
-            times = ratios = ["—"] * 3
-        values = " | ".join(times + ratios)
+            times, speedups = ["—"] * len(methods), ["—"] * len(ratios)
+        values = " | ".join(times + speedups)
         lines.append(f"| {case['name']} | {b} | {h} | {n} | {d} | {values} | {case['status']} |")
     return "\n".join(lines)
 
@@ -153,10 +159,14 @@ def write_reports(report, output_dir):
     temporary = output_dir / ".results.json.tmp"
     temporary.write_text(text, encoding="utf-8")
     temporary.replace(output_dir / "results.json")
+    methods = report.get("methods", METHODS)
+    ratios = list(combinations(methods, 2))
     fields = ["case", "group", "B", "H", "N", "D", "causal", "dtype", "status"]
-    fields += [f"{method}_{metric}" for method in METHODS
+    if "sdpa" in methods:
+        fields.append("sdpa_backend")
+    fields += [f"{method}_{metric}" for method in methods
                for metric in ("median_ms", "min_ms", "max_ms")]
-    fields += [f"speedup_{a}_over_{b}" for a, b in RATIOS] + ["error"]
+    fields += [f"speedup_{a}_over_{b}" for a, b in ratios] + ["error"]
     with (output_dir / "results.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
@@ -164,21 +174,25 @@ def write_reports(report, output_dir):
             row = dict(zip(("B", "H", "N", "D"), case["shape"]))
             row.update(case=case["name"], group=case["group"], causal=case["causal"],
                        dtype="float32", status=case["status"], error=case.get("error", ""))
+            if "sdpa" in methods:
+                row["sdpa_backend"] = report["sdpa_backend"]
             if case["status"] == "passed":
-                for method in METHODS:
+                for method in methods:
                     for metric in ("median_ms", "min_ms", "max_ms"):
                         row[f"{method}_{metric}"] = case["timing"][method][metric]
-                for a, b in RATIOS:
+                for a, b in ratios:
                     key = f"speedup_{a}_over_{b}"
                     row[key] = case[key]
             writer.writerow(row)
     notes = ("Times are median wall-clock milliseconds per complete forward call. "
-             "All three paths start with prepared CPU inputs and end with contiguous CPU [B,N,H*D] outputs.\n\n"
+             "All paths start with prepared CPU inputs and end with contiguous CPU [B,N,H*D] outputs.\n\n"
              "Allocation, CPU/GPU transfers, causal masking and output merging are included. "
              "Input preparation, initialization, validation, Q/K/V projections, backward and training are excluded.\n\n"
              "Each ratio divides the first method's median by the second method's median; above 1 means the second is faster. "
              "Compare methods within each row. Compare length trends only across rows with the same batch size. "
              "These are not isolated kernel timings or a full-training speedup. Peak memory is not measured.\n")
+    if "sdpa" in methods:
+        notes += f"\nPyTorch SDPA backend: `{report['sdpa_backend']}` (forced), FP32, dropout off.\n"
     (output_dir / "results.md").write_text(
         f"# Attention forward benchmark\n\nStatus: {report['status']}\n\n"
         + result_table(report) + "\n\n" + notes, encoding="utf-8")
@@ -257,6 +271,8 @@ class SharedPrimaryContext:
 
 
 class CudaRuntime:
+    sdpa_backend = None
+
     def __init__(self, library):
         # MiniTorch loads its libraries relative to the repository root.
         os.chdir(ROOT)
@@ -277,7 +293,7 @@ class CudaRuntime:
         try:
             device = cuda.Context.get_device()
             self.api = flash.FlashAttention(library)
-            self.np, self.mt, self.cuda = np, minitorch, cuda
+            self.np, self.mt, self.cuda, self.torch = np, minitorch, cuda, torch
             self.backend = minitorch.TensorBackend(CudaKernelOps)
             self.environment = {
                 "numpy": np.__version__, "torch": torch.__version__, "gpu": device.name(),
@@ -286,7 +302,7 @@ class CudaRuntime:
                 "cuda_driver_version": cuda.get_driver_version(),
                 "driver_query": command_output(["nvidia-smi", "--query-gpu=name,driver_version", "--format=csv,noheader"]),
                 "nvcc": command_output(["nvcc", "--version"]),
-                "cuda_context": "Shared active primary context for all three methods; original autoinit context retained until process exit",
+                "cuda_context": "Shared active primary context; original autoinit context retained until process exit",
                 "cuda_context_handle": hex(self.context.handle),
                 "cuda_device_ordinal": self.context.device_ordinal,
                 "fused_torch_stream": int(torch.cuda.current_stream().cuda_stream),
@@ -302,6 +318,12 @@ class CudaRuntime:
 
     def close(self):
         self.context.close()
+
+    def benchmark_context(self):
+        if self.sdpa_backend is None:
+            return nullcontext()
+        from experiments.pytorch_sdpa import sdpa_policy
+        return sdpa_policy(self.sdpa_backend)
 
     def prepare(self, case, seed):
         np, mt = self.np, self.mt
@@ -342,7 +364,7 @@ class CudaRuntime:
             return np.ascontiguousarray(output.transpose(0, 2, 1, 3)).reshape(b, n, h*d)
 
         def validate(outputs):
-            for name in METHODS:
+            for name in calls:
                 value = outputs[name]
                 if value.shape != (b, n, h*d) or value.dtype != np.float32:
                     raise AssertionError(f"Unexpected {name} output shape or dtype")
@@ -351,7 +373,9 @@ class CudaRuntime:
             reference = outputs["unfused"].astype(np.float64)
             limit = 2e-4 + 2e-4 * np.abs(reference)
             comparisons = {}
-            for method in ("fused", "flash"):
+            for method in calls:
+                if method == "unfused":
+                    continue
                 error = np.abs(outputs[method].astype(np.float64) - reference)
                 comparisons[f"{method}_vs_unfused"] = {
                     "status": "passed" if np.all(error <= limit) else "failed",
@@ -374,16 +398,22 @@ class CudaRuntime:
 
         calls = {"unfused": lambda: minitorch_call("unfused"),
                  "fused": lambda: minitorch_call("fused"), "flash": flash}
+        if self.sdpa_backend:
+            from experiments.pytorch_sdpa import prepare_sdpa_host_call
+            device = self.torch.device("cuda", self.context.device_ordinal)
+            calls["sdpa"] = prepare_sdpa_host_call(arrays, device=device, causal=case["causal"])
+            case["input_sha256"] = dict(zip(("q", "k", "v"), initial_hashes))
         return calls, validate, self.cuda.Context.synchronize
 
 
-def run_case(runtime, case, warmup, repeats, seed):
-    case.update(status="running", seed=seed, samples_ms={name: [] for name in METHODS},
+def run_case(runtime, case, warmup, repeats, seed, methods=METHODS):
+    orders = ORDERS if methods == METHODS else tuple(permutations(methods))
+    case.update(status="running", seed=seed, samples_ms={name: [] for name in methods},
                 measurement_order=[], correctness_checks=0)
     calls, validate, synchronize = runtime.prepare(case, seed)
     check_context = getattr(runtime, "check_context", lambda: None)
     outputs = {}
-    for name in METHODS:
+    for name in methods:
         check_context()
         outputs[name] = calls[name]()
         check_context()
@@ -394,7 +424,7 @@ def run_case(runtime, case, warmup, repeats, seed):
     case["correctness_checks"] += 1
     del outputs
     for index in range(warmup):
-        for name in method_order(index):
+        for name in orders[index % len(orders)]:
             check_context()
             output = calls[name]()
             synchronize()
@@ -402,7 +432,7 @@ def run_case(runtime, case, warmup, repeats, seed):
             del output
     for index in range(repeats):
         outputs = {}
-        order = method_order(index)
+        order = orders[index % len(orders)]
         case["measurement_order"].append(list(order))
         for name in order:
             check_context()
@@ -419,11 +449,10 @@ def run_case(runtime, case, warmup, repeats, seed):
         case["correctness_checks"] += 1
         for key in ("max_abs_error", "max_tolerance_ratio"):
             case["correctness"][key] = max(case["correctness"][key], checked[key])
-            for comparison in COMPARISONS:
-                current = case["correctness"]["comparisons"][comparison]
+            for comparison, current in case["correctness"]["comparisons"].items():
                 current[key] = max(current[key], checked["comparisons"][comparison][key])
         del output, outputs
-    finalize_case(case, repeats)
+    finalize_case(case, repeats, methods)
 
 
 def main(argv=None, runtime_factory=None):
@@ -435,10 +464,16 @@ def main(argv=None, runtime_factory=None):
     parser.add_argument("--output-dir", type=Path, help="Create a new directory; never reuse one")
     parser.add_argument("--library", type=Path, default=ROOT / "minitorch/cuda_kernels/flash_attention.so")
     parser.add_argument("--warmup", type=int, default=3)
-    parser.add_argument("--repeats", type=int, default=12,
-                        help="Use a multiple of 6 for balanced three-method ordering")
+    parser.add_argument("--repeats", type=int,
+                        help="Default: 12 for three methods or 24 with SDPA")
+    parser.add_argument("--sdpa-backend", choices=("math", "efficient"),
+                        help="Add a fourth path with one forced PyTorch SDPA backend")
     parser.add_argument("--seed", type=int, default=11111)
     args = parser.parse_args(argv)
+    methods = (*METHODS, "sdpa") if args.sdpa_backend else METHODS
+    order_count = math.factorial(len(methods))
+    if args.repeats is None:
+        args.repeats = 24 if args.sdpa_backend else 12
     if args.warmup < 1 or args.repeats < 2 or args.seed < 0:
         parser.error("Use warmup >= 1, repeats >= 2 and seed >= 0")
     try:
@@ -459,9 +494,9 @@ def main(argv=None, runtime_factory=None):
         return 2
     report = {
         "status": "running", "started_at_utc": datetime.now(timezone.utc).isoformat(),
-        "schema_version": 2, "methods": list(METHODS),
+        "schema_version": 2, "methods": list(methods),
         "flash_implementation": "project src/flash_attention.cu via launch_flash_attention; host arrays",
-        "ordering_balanced": args.repeats % len(ORDERS) == 0,
+        "ordering_balanced": args.repeats % order_count == 0,
         "command": sys.argv if argv is None else [str(Path(__file__)), *argv],
         "suite": args.suite, "seed": args.seed, "warmup_per_method": args.warmup,
         "sweep_batch_size": args.sweep_batch_size,
@@ -478,15 +513,21 @@ def main(argv=None, runtime_factory=None):
                         "cpu_affinity": sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None},
         "timing_scope": {
             "clock": "perf_counter_ns wall time; synchronize before start and before stop",
-            "inputs": "Prepared CPU tensors for MiniTorch and contiguous CPU NumPy arrays for Flash; identical FP32 values",
-            "outputs": "Contiguous CPU NumPy [B,N,H*D]; all three paths merge attention heads inside the timer",
+            "inputs": "Prepared CPU Q/K/V; identical FP32 values",
+            "outputs": "Contiguous CPU NumPy [B,N,H*D]; all paths merge attention heads inside the timer",
             "included": ["Python call overhead", "output/intermediate allocation", "H2D/D2H copies", "attention math", "causal masking", "head merge", "ending synchronization"],
             "excluded": ["imports and initialization", "input generation and native input wrappers", "K transpose view setup", "warmup", "correctness and context checks", "QKV/output projections", "dropout", "autograd and backward", "training"],
-            "ordering": "Cycle all six permutations; positions and pair precedence balance every six repetitions",
-            "summary": "Median per method; ratios = unfused/fused, unfused/Flash, fused/Flash",
+            "ordering": f"Cycle all {order_count} permutations; balance every {order_count} repetitions",
+            "summary": "Median per method; ratios divide the first method's median by the second's",
             "memory": "Peak memory not measured; allocations are included in wall time",
         },
     }
+    if args.sdpa_backend:
+        report["sdpa_backend"] = args.sdpa_backend
+        report["sdpa_policy"] = {"backend_selection": "forced", "float32_matmul_precision": "highest",
+                                 "dropout_p": 0.0, "autocast": False}
+        path = "experiments/pytorch_sdpa.py"
+        report["sha256"][path] = fingerprint(ROOT / path)
     write_reports(report, output_dir)
     print(f"Reports: {output_dir}", flush=True)
     active = None
@@ -494,7 +535,11 @@ def main(argv=None, runtime_factory=None):
     code = 1
     try:
         runtime = (runtime_factory or CudaRuntime)(library)
+        if args.sdpa_backend:
+            runtime.sdpa_backend = args.sdpa_backend
         report["environment"].update(runtime.environment)
+        if args.sdpa_backend and hasattr(runtime, "torch"):
+            report["environment"]["torch_cuda_build"] = runtime.torch.version.cuda
         for case in cases:
             active = case
             case["status"] = "running"
@@ -502,9 +547,10 @@ def main(argv=None, runtime_factory=None):
             print(f"Running {case['name']} {case['shape']} ...", flush=True)
             # Derive seeds from the case, so --suite does not change its inputs.
             offset = int.from_bytes(hashlib.sha256(case["name"].encode()).digest()[:4], "little")
-            run_case(runtime, case, args.warmup, args.repeats, args.seed + offset)
+            with getattr(runtime, "benchmark_context", nullcontext)():
+                run_case(runtime, case, args.warmup, args.repeats, args.seed + offset, methods)
             write_reports(report, output_dir)
-            times = ", ".join(f"{name}={case['timing'][name]['median_ms']:.4f} ms" for name in METHODS)
+            times = ", ".join(f"{name}={case['timing'][name]['median_ms']:.4f} ms" for name in methods)
             print(f"PASS {case['name']}: {times}", flush=True)
             active = None
         if not cases or any(case["status"] != "passed" for case in cases):
@@ -518,7 +564,7 @@ def main(argv=None, runtime_factory=None):
         if active is not None:
             active.update(status="failed", error=report["error"])
             active.pop("timing", None)
-            for a, b in RATIOS:
+            for a, b in combinations(methods, 2):
                 active.pop(f"speedup_{a}_over_{b}", None)
         print(report["error"], file=sys.stderr, flush=True)
     finally:
