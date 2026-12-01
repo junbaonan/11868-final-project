@@ -1,0 +1,20 @@
+{
+  "native_expected_bytes": 162240,
+  "native_observed": {
+    "peak_live_bytes": 162240,
+    "peak_live_mib": 0.15472412109375,
+    "total_allocated_bytes": 162240,
+    "allocation_count": 6,
+    "retained_bytes": 0,
+    "captured_event_count": 12,
+    "context_id": 1,
+    "other_context_events_excluded": 0,
+    "capture_status": "device_allocations_observed",
+    "torch_base_active_bytes": 0,
+    "torch_base_reserved_bytes": 0,
+    "torch_peak_active_delta_bytes": 0,
+    "torch_peak_reserved_delta_bytes": 0,
+    "torch_peak_active_total_bytes": 0,
+    "torch_peak_reserved_total_bytes": 0
+  }
+}

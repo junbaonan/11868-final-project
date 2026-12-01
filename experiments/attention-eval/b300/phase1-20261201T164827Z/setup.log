@@ -1,0 +1,77 @@
++ set -euo pipefail
+++ dirname benchmark_attention/setup.sh
++ cd benchmark_attention/..
++ here=/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention
++ venv=/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv
++ cuda=/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-12.9
++ [[ ! -x /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv/bin/python ]]
++ python=/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv/bin/python
++ /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv/bin/python -c 'import torch; assert torch.cuda.is_available(); x = torch.ones(1, device="cuda"); x.add_(1); torch.cuda.synchronize()'
++ /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv/bin/python -m pip install -r /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/requirements.txt
+Requirement already satisfied: numpy==2.3.5 in /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv/lib/python3.12/site-packages (from -r /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/requirements.txt (line 1)) (2.3.5)
+Requirement already satisfied: numba==0.63.1 in /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv/lib/python3.12/site-packages (from -r /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/requirements.txt (line 2)) (0.63.1)
+Requirement already satisfied: pycuda==2025.1.2 in /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv/lib/python3.12/site-packages (from -r /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/requirements.txt (line 3)) (2025.1.2)
+Requirement already satisfied: pytest==9.0.2 in /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv/lib/python3.12/site-packages (from -r /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/requirements.txt (line 4)) (9.0.2)
+Requirement already satisfied: hypothesis==6.148.7 in /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv/lib/python3.12/site-packages (from -r /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/requirements.txt (line 5)) (6.148.7)
+Requirement already satisfied: llvmlite<0.47,>=0.46.0dev0 in /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv/lib/python3.12/site-packages (from numba==0.63.1->-r /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/requirements.txt (line 2)) (0.46.0)
+Requirement already satisfied: pytools>=2011.2 in /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv/lib/python3.12/site-packages (from pycuda==2025.1.2->-r /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/requirements.txt (line 3)) (2026.1.1)
+Requirement already satisfied: platformdirs>=2.2.0 in /usr/local/lib/python3.12/dist-packages (from pycuda==2025.1.2->-r /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/requirements.txt (line 3)) (4.13.3)
+Requirement already satisfied: mako in /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv/lib/python3.12/site-packages (from pycuda==2025.1.2->-r /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/requirements.txt (line 3)) (1.4.3)
+Requirement already satisfied: iniconfig>=1.0.1 in /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv/lib/python3.12/site-packages (from pytest==9.0.2->-r /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/requirements.txt (line 4)) (2.3.1)
+Requirement already satisfied: packaging>=22 in /usr/local/lib/python3.12/dist-packages (from pytest==9.0.2->-r /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/requirements.txt (line 4)) (26.3)
+Requirement already satisfied: pluggy<2,>=1.5 in /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv/lib/python3.12/site-packages (from pytest==9.0.2->-r /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/requirements.txt (line 4)) (1.7.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.12/dist-packages (from pytest==9.0.2->-r /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/requirements.txt (line 4)) (2.21.0)
+Requirement already satisfied: sortedcontainers<3.0.0,>=2.1.0 in /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv/lib/python3.12/site-packages (from hypothesis==6.148.7->-r /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/requirements.txt (line 5)) (2.4.0)
+Requirement already satisfied: siphash24>=1.6 in /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv/lib/python3.12/site-packages (from pytools>=2011.2->pycuda==2025.1.2->-r /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/requirements.txt (line 3)) (1.9)
+Requirement already satisfied: typing-extensions>=4.5 in /usr/local/lib/python3.12/dist-packages (from pytools>=2011.2->pycuda==2025.1.2->-r /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/requirements.txt (line 3)) (4.16.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.12/dist-packages (from mako->pycuda==2025.1.2->-r /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/requirements.txt (line 3)) (3.0.4)
++ /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv/bin/python -m pip check
+No broken requirements found.
+++ /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv/bin/python -c 'import torch; a,b=torch.cuda.get_device_capability(); print(f"sm_{a}{b}")'
++ arch=sm_103
++ /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-12.9/bin/nvcc --list-gpu-code
++ grep -Fx sm_103
+sm_103
++ build=/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103
++ mkdir -p /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103 minitorch/cuda_kernels
++ set -x
++ for name in combine flash_attention softmax_kernel layernorm_kernel
++ /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-12.9/bin/nvcc -O3 -arch=sm_103 --shared -Xcompiler=-fPIC src/combine.cu -o /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103/combine.so.tmp
++ mv /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103/combine.so.tmp /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103/combine.so
++ install -m 755 /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103/combine.so minitorch/cuda_kernels/combine.so
++ for name in combine flash_attention softmax_kernel layernorm_kernel
++ /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-12.9/bin/nvcc -O3 -arch=sm_103 --shared -Xcompiler=-fPIC src/flash_attention.cu -o /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103/flash_attention.so.tmp
++ mv /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103/flash_attention.so.tmp /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103/flash_attention.so
++ install -m 755 /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103/flash_attention.so minitorch/cuda_kernels/flash_attention.so
++ for name in combine flash_attention softmax_kernel layernorm_kernel
++ /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-12.9/bin/nvcc -O3 -arch=sm_103 --shared -Xcompiler=-fPIC src/softmax_kernel.cu -o /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103/softmax_kernel.so.tmp
++ mv /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103/softmax_kernel.so.tmp /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103/softmax_kernel.so
++ install -m 755 /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103/softmax_kernel.so minitorch/cuda_kernels/softmax_kernel.so
++ for name in combine flash_attention softmax_kernel layernorm_kernel
++ /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-12.9/bin/nvcc -O3 -arch=sm_103 --shared -Xcompiler=-fPIC src/layernorm_kernel.cu -o /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103/layernorm_kernel.so.tmp
++ mv /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103/layernorm_kernel.so.tmp /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103/layernorm_kernel.so
++ install -m 755 /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103/layernorm_kernel.so minitorch/cuda_kernels/layernorm_kernel.so
++ /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-12.9/bin/nvcc -O3 -lineinfo -Xptxas=-v -arch=sm_103 --shared -Xcompiler=-fPIC /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/resident.cu -o /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103/resident.so.tmp
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z38flash_attention_forward_query_parallelILi32ELi32EEvPKfS1_S1_PfS2_S2_iib' for 'sm_103'
+ptxas info    : Function properties for _Z38flash_attention_forward_query_parallelILi32ELi32EEvPKfS1_S1_PfS2_S2_iib
+    256 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 1 barriers, 256 bytes cumulative stack size
+ptxas info    : Compile time = 47.398 ms
+ptxas info    : Compiling entry function '_Z28flash_attention_backward_dkviiPKfS0_S0_S0_S0_S0_S0_PfS1_b' for 'sm_103'
+ptxas info    : Function properties for _Z28flash_attention_backward_dkviiPKfS0_S0_S0_S0_S0_S0_PfS1_b
+    512 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 0 barriers, 512 bytes cumulative stack size
+ptxas info    : Compile time = 23.962 ms
+ptxas info    : Compiling entry function '_Z27flash_attention_backward_dqiiPKfS0_S0_S0_S0_S0_S0_Pfb' for 'sm_103'
+ptxas info    : Function properties for _Z27flash_attention_backward_dqiiPKfS0_S0_S0_S0_S0_S0_Pfb
+    256 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 256 bytes cumulative stack size
+ptxas info    : Compile time = 25.420 ms
+ptxas info    : Compiling entry function '_Z23flash_attention_forwardILi32ELi32EEvPKfS1_S1_PfS2_S2_iib' for 'sm_103'
+ptxas info    : Function properties for _Z23flash_attention_forwardILi32ELi32EEvPKfS1_S1_PfS2_S2_iib
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 45.139 ms
++ mv /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103/resident.so.tmp /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103/resident.so
++ g++ -std=c++17 -O2 -shared -fPIC -pthread -I/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-12.9/include -L/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-12.9/lib64 -Wl,-rpath,/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-12.9/lib64 /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/kernel_trace.cpp -lcupti -o /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_attention/build/sm_103/kernel_trace.so

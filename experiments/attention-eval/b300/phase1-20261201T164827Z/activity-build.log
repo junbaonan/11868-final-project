@@ -1,0 +1,100 @@
+++ dirname scripts/build_activity.sh
++ source scripts/env.sh
+++++ dirname scripts/env.sh
++++ cd scripts/..
++++ pwd
+++ run=/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z
++++ realpath /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/../../../..
+++ root=/root/11868-final-project
+++ h100=/root/11868-final-project/experiments/attention-eval/h100-nvl/phase1-20261201T015719Z
+++ progress=/root/11868-final-project/log/2026-12-01-b300-benchmark-progress.md
+++ export CUDA_HOME=/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-12.9
+++ CUDA_HOME=/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-12.9
+++ export PATH=/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-12.9/bin:/root/.codex/packages/app-server-daemon/releases/0.172.0-x86_64-unknown-linux-musl/codex-path:/root/.codex/tmp/arg0-linux/codex-arg0Y4RCJW:/root/.codex/tmp/arg0-linux/codex-arg0q6Ofd3:/usr/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/codex-path:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-12.9/bin:/root/.codex/packages/app-server-daemon/releases/0.172.0-x86_64-unknown-linux-musl/codex-path:/root/.codex/tmp/arg0-linux/codex-arg0Y4RCJW:/root/.codex/tmp/arg0-linux/codex-arg0q6Ofd3:/usr/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/codex-path:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export BENCH_VENV=/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv
+++ BENCH_VENV=/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv
+++ cupti_root=/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-13.2/targets/x86_64-linux
+++ export BENCH_CUPTI_INCLUDE=/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-13.2/targets/x86_64-linux/include
+++ BENCH_CUPTI_INCLUDE=/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-13.2/targets/x86_64-linux/include
+++ export BENCH_CUPTI_LIBRARY=/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-13.2/targets/x86_64-linux/lib
+++ BENCH_CUPTI_LIBRARY=/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-13.2/targets/x86_64-linux/lib
+++ export BENCH_CUPTI_OVERRIDE=/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-13.2/targets/x86_64-linux/lib/libcupti.so.13
+++ BENCH_CUPTI_OVERRIDE=/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-13.2/targets/x86_64-linux/lib/libcupti.so.13
+++ py=/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv/bin/python
+++ cd /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree
++ g++ -std=c++17 -O2 -shared -fPIC -pthread -I/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-13.2/targets/x86_64-linux/include -I/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-12.9/include -L/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-13.2/targets/x86_64-linux/lib -Wl,-rpath,/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-13.2/targets/x86_64-linux/lib benchmark_attention/kernel_trace.cpp -lcupti -o benchmark_attention/build/sm_103/kernel_trace.so
++ taskset -c 64 /root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/.venv/bin/python -B -c 'from benchmark_forward.memory_profile import build_tracker; print(build_tracker())'
+/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/worktree/benchmark_forward/.build/memory_trace.so
++ readelf -d benchmark_attention/build/sm_103/kernel_trace.so
+
+Dynamic section at offset 0x2dc0 contains 28 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libcupti.so.13]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-13.2/targets/x86_64-linux/lib]
+ 0x000000000000000c (INIT)               0x1000
+ 0x000000000000000d (FINI)               0x1854
+ 0x0000000000000019 (INIT_ARRAY)         0x3da8
+ 0x000000000000001b (INIT_ARRAYSZ)       16 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x3db8
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x2f0
+ 0x0000000000000005 (STRTAB)             0x650
+ 0x0000000000000006 (SYMTAB)             0x338
+ 0x000000000000000a (STRSZ)              964 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x3fe8
+ 0x0000000000000002 (PLTRELSZ)           480 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0xc18
+ 0x0000000000000007 (RELA)               0xb28
+ 0x0000000000000008 (RELASZ)             240 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffe (VERNEED)            0xa58
+ 0x000000006fffffff (VERNEEDNUM)         4
+ 0x000000006ffffff0 (VERSYM)             0xa14
+ 0x000000006ffffff9 (RELACOUNT)          4
+ 0x0000000000000000 (NULL)               0x0
++ readelf -d benchmark_forward/.build/memory_trace.so
+
+Dynamic section at offset 0x3db8 contains 28 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libcupti.so.13]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [/root/11868-final-project/experiments/attention-eval/b300/phase1-20261201T164827Z/toolkit/root/usr/local/cuda-13.2/targets/x86_64-linux/lib]
+ 0x000000000000000c (INIT)               0x1000
+ 0x000000000000000d (FINI)               0x2f90
+ 0x0000000000000019 (INIT_ARRAY)         0x4da0
+ 0x000000000000001b (INIT_ARRAYSZ)       16 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x4db0
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x2f0
+ 0x0000000000000005 (STRTAB)             0x6c8
+ 0x0000000000000006 (SYMTAB)             0x338
+ 0x000000000000000a (STRSZ)              1050 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x4fe8
+ 0x0000000000000002 (PLTRELSZ)           552 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0xd08
+ 0x0000000000000007 (RELA)               0xc00
+ 0x0000000000000008 (RELASZ)             264 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffe (VERNEED)            0xb30
+ 0x000000006fffffff (VERNEEDNUM)         4
+ 0x000000006ffffff0 (VERSYM)             0xae2
+ 0x000000006ffffff9 (RELACOUNT)          4
+ 0x0000000000000000 (NULL)               0x0
++ sha256sum benchmark_attention/build/sm_103/combine.so benchmark_attention/build/sm_103/flash_attention.so benchmark_attention/build/sm_103/kernel_trace.so benchmark_attention/build/sm_103/layernorm_kernel.so benchmark_attention/build/sm_103/resident.so benchmark_attention/build/sm_103/softmax_kernel.so benchmark_forward/.build/memory_trace.so
+d6ef90ce29852eb7a263bbf7b2f3ed218544b7b39b390959097fc1624e62e9f4  benchmark_attention/build/sm_103/combine.so
+0a91002231bd69007e488092984b1b77aa3e7e37af8960f8acb36974a9a45bb7  benchmark_attention/build/sm_103/flash_attention.so
+9ca8a6d472b455974d9846d9030abd98b506393600d07955fa6a25b017834c14  benchmark_attention/build/sm_103/kernel_trace.so
+ec1be97aab79b21a94196d4ffaa65cbe5d3bb265aa49b262c8b60e818243801f  benchmark_attention/build/sm_103/layernorm_kernel.so
+bd203dc1449d25652dbb1a0f3e136d35bc39427fa8f89fc8a4099e94394956bf  benchmark_attention/build/sm_103/resident.so
+9e267396bf36be1e4a6b3531f14b8354928b5e215ad67824efde0a26c050112f  benchmark_attention/build/sm_103/softmax_kernel.so
+e18be42594385d4491ba97829cf0e62b9f108da620d96807edf466774fee60f2  benchmark_forward/.build/memory_trace.so

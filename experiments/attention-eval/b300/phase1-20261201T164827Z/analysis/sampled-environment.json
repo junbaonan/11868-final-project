@@ -1,0 +1,102 @@
+{
+  "all_snapshots": {
+    "temp_c": {
+      "min": 34.0,
+      "median": 37.0,
+      "max": 48.0,
+      "samples": 117
+    },
+    "sm_mhz": {
+      "min": 120.0,
+      "median": 2032.0,
+      "max": 2032.0,
+      "samples": 117
+    },
+    "power_w": {
+      "min": 193.57,
+      "median": 283.45,
+      "max": 611.78,
+      "samples": 117
+    },
+    "used_mib": {
+      "min": 0.0,
+      "median": 17080.0,
+      "max": 33856.0,
+      "samples": 117
+    },
+    "util_pct": {
+      "min": 0.0,
+      "median": 100.0,
+      "max": 100.0,
+      "samples": 117
+    },
+    "cpu_pressure_avg10": {
+      "min": 0.0,
+      "median": 8.22,
+      "max": 65.59,
+      "samples": 117
+    },
+    "memory_pressure_avg10": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0,
+      "samples": 117
+    },
+    "io_pressure_avg10": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.19,
+      "samples": 117
+    }
+  },
+  "gpu_active_snapshots": {
+    "temp_c": {
+      "min": 36.0,
+      "median": 37.0,
+      "max": 48.0,
+      "samples": 108
+    },
+    "sm_mhz": {
+      "min": 2032.0,
+      "median": 2032.0,
+      "max": 2032.0,
+      "samples": 108
+    },
+    "power_w": {
+      "min": 251.67,
+      "median": 289.625,
+      "max": 611.78,
+      "samples": 108
+    },
+    "used_mib": {
+      "min": 958.0,
+      "median": 17178.0,
+      "max": 33856.0,
+      "samples": 108
+    },
+    "util_pct": {
+      "min": 2.0,
+      "median": 100.0,
+      "max": 100.0,
+      "samples": 108
+    },
+    "cpu_pressure_avg10": {
+      "min": 0.0,
+      "median": 8.115,
+      "max": 65.59,
+      "samples": 108
+    },
+    "memory_pressure_avg10": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0,
+      "samples": 108
+    },
+    "io_pressure_avg10": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.19,
+      "samples": 108
+    }
+  }
+}

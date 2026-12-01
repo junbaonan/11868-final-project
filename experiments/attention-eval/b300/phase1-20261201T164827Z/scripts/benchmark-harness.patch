@@ -1,0 +1,224 @@
+diff --git a/benchmark_attention/bench.py b/benchmark_attention/bench.py
+index cd67d44..3aa6d5c 100644
+--- a/benchmark_attention/bench.py
++++ b/benchmark_attention/bench.py
+@@ -1,6 +1,7 @@
+ """Single-process worker for validation, timings, CUPTI captures, and provenance."""
+ 
+ import argparse
++import ctypes as ct
+ import hashlib
+ import importlib.metadata
+ import json
+@@ -56,6 +57,26 @@ def config_torch():
+     torch.cuda.synchronize()
+ 
+ 
++def runtime_libraries(action, tracker=None):
++    prefixes = ("libcuda.so", "libcudart.so", "libcupti.so", "libcublas", "libnvrtc")
++    libraries = sorted({row.split()[-1] for row in Path("/proc/self/maps").read_text().splitlines()
++                        if len(row.split()) >= 6 and Path(row.split()[-1]).name.startswith(prefixes)})
++    print("Runtime CUDA libraries", json.dumps(libraries), flush=True)
++    if action in ("memory", "kernel") and os.environ.get("BENCH_CUPTI_OVERRIDE"):
++        expected = Path(os.environ["BENCH_CUPTI_OVERRIDE"]).resolve()
++        loaded = {Path(library).resolve() for library in libraries
++                  if Path(library).name.startswith("libcupti.so")}
++        if expected not in loaded:
++            raise RuntimeError(f"Expected capture CUPTI {expected}, found {loaded}")
++        revision = ct.c_uint32()
++        status = tracker.lib.cuptiGetVersion(ct.byref(revision))
++        if status:
++            raise RuntimeError(f"CUPTI version query failed ({status})")
++        if revision.value != 130202:
++            raise RuntimeError(f"Unexpected activity helper CUPTI revision {revision.value}")
++        print("Capture CUPTI API revision", revision.value, flush=True)
++
++
+ def command(*args):
+     return subprocess.run(args, check=True, text=True, capture_output=True).stdout.strip()
+ 
+@@ -259,14 +280,9 @@ def do_timing(data, factory, selected, warm, count, repetition, protocol, target
+     if not operations:
+         return warm, count
+     if protocol is not None:
+-        if protocol.exists():
+-            plan = read(protocol)
+-        else:
+-            try:
+-                plan = choose_protocol(operations, warm, count, target_seconds)
+-            except RuntimeError as error:
+-                plan = {"warmup": warm, "iterations": count, "scout_error": str(error)}
+-            save(protocol, plan)
++        if not protocol.is_file():
++            raise RuntimeError(f"Missing archived H100 sampling plan: {protocol}")
++        plan = read(protocol)
+         warm, count = plan["warmup"], plan["iterations"]
+     try:
+         data["methods"].update(timing(operations, warm, count, repetition))
+@@ -298,6 +314,8 @@ def main():
+     major, minor = torch.cuda.get_device_capability()
+     build = ROOT / "benchmark_attention" / "build" / f"sm_{major}{minor}"
+     native = Native(build)
++    if args.action not in ("memory", "kernel"):
++        runtime_libraries(args.action)
+     selected = PILOT if args.stage == "pilot" else GRID
+     if args.action == "environment":
+         source = ROOT / "benchmark_attention"
+@@ -317,12 +335,14 @@ def main():
+     tracker = None
+     if args.action == "memory":
+         tracker = Tracker()
++        runtime_libraries(args.action, tracker)
+         shape = [1, 8, 39, 32]
+         arrays = inputs(case_config(1, 39, args.seed))
+         calibration = verify_memory(tracker, lambda: Operation(native, "v1", arrays, True, "host", "forward"), shape)
+         save(args.output / f"memory-calibration-{args.stage}.json", calibration)
+     elif args.action == "kernel":
+         tracker = KernelTrace(build / "kernel_trace.so")
++        runtime_libraries(args.action, tracker)
+     for scope, phase in GROUPS:
+         if args.groups and f"{scope}-{phase}" not in args.groups:
+             continue
+diff --git a/benchmark_attention/kernel_trace.cpp b/benchmark_attention/kernel_trace.cpp
+index 792ec6e..a086aa0 100644
+--- a/benchmark_attention/kernel_trace.cpp
++++ b/benchmark_attention/kernel_trace.cpp
+@@ -26,7 +26,7 @@ static void CUPTIAPI complete(CUcontext context, uint32_t stream, uint8_t *buffe
+     CUptiResult status;
+     while ((status = cuptiActivityGetNextRecord(buffer, valid, &record)) == CUPTI_SUCCESS) {
+         if (record->kind == CUPTI_ACTIVITY_KIND_CONCURRENT_KERNEL) {
+-            auto *kernel = reinterpret_cast<CUpti_ActivityKernel9*>(record);
++            auto *kernel = reinterpret_cast<CUpti_ActivityKernel11*>(record);
+             spans.push_back({kernel->start, kernel->end});
+         }
+     }
+diff --git a/benchmark_attention/measurement.py b/benchmark_attention/measurement.py
+index 43d59c0..0476acd 100644
+--- a/benchmark_attention/measurement.py
++++ b/benchmark_attention/measurement.py
+@@ -1,6 +1,7 @@
+ """Uninstrumented timings and independent CUPTI measurements."""
+ 
+ import ctypes as ct
++import os
+ import statistics
+ import time
+ 
+@@ -16,7 +17,7 @@ class Span(ct.Structure):
+ 
+ class KernelTrace:
+     def __init__(self, path):
+-        self.lib = ct.CDLL(str(path))
++        self.lib = ct.CDLL(str(path), mode=os.RTLD_LOCAL | os.RTLD_DEEPBIND)
+         self.lib.kernels_count.restype = ct.c_size_t
+         self.lib.kernels_dropped.restype = ct.c_size_t
+         self.lib.kernels_spans.restype = ct.POINTER(Span)
+diff --git a/benchmark_attention/run.py b/benchmark_attention/run.py
+index 4e7c61a..7261af8 100644
+--- a/benchmark_attention/run.py
++++ b/benchmark_attention/run.py
+@@ -29,12 +29,15 @@ class Execution:
+         self.deadline = args.deadline_epoch or time.time() + args.budget_seconds
+         self.target_seconds = args.target_seconds
+         self.commands = self.output / "execution.log"
++        self.progress_log = args.progress_log
++        self.pilot_only = args.pilot_only
++        self.pilot_verified = args.pilot_verified
+ 
+     def record(self, message):
+         print(now(), message, flush=True)
+         with self.commands.open("a") as file:
+             print(now(), message, file=file)
+-        with (ROOT / "log" / "progress.md").open("a") as file:
++        with self.progress_log.open("a") as file:
+             print(f"- {now()} · {message} Artifacts in `{self.output.relative_to(ROOT) if self.output.is_relative_to(ROOT) else self.output}`.",
+                   file=file)
+ 
+@@ -90,25 +93,26 @@ class Execution:
+                 return False
+         summarize(self.output, self.seed)
+         coverage = read(self.output / "summary-pilot.json")["coverage"]
+-        for scope, phase in GROUPS:
+-            for b, n in PILOT:
+-                case = case_config(b, n, self.seed)["name"]
+-                group = f"{scope}-{phase}"
+-                rows = [read(self.output / "raw" / "pilot" / group / f"rep{rep}" / f"{case}.json")
+-                        for rep in range(3)]
+-                if not any(m["status"] == "passed" for r in rows for m in r["methods"].values()):
+-                    raise RuntimeError(f"No valid pilot timing for {case} {group}")
+-        memory_failures = coverage["memory_status"].get("failed", 0)
+-        kernel_failures = coverage["kernel_status"].get("failed", 0)
+-        if memory_failures or kernel_failures:
+-            raise RuntimeError(f"Pilot instrumentation needs review: {coverage}")
++        expected = len(GROUPS) * len(PILOT) * 4
++        if any(coverage[field] != {"passed": expected}
++               for field in ("status", "kernel_status", "memory_status")):
++            raise RuntimeError(f"Pilot requires {expected} passing rows in each category: {coverage}")
+         self.record(f"Pilot qualified. Coverage {coverage}.")
+         return True
+ 
+     def run(self):
+         self.record(f"Execution started or resumed with deadline {datetime.fromtimestamp(self.deadline, timezone.utc).isoformat()}.")
+-        if not self.archive() or not self.pilot():
++        if not self.archive():
+             return False
++        if self.pilot_only or not self.pilot_verified:
++            if not self.pilot():
++                return False
++        else:
++            verification = read(self.output / "pilot-verification.json")
++            if verification["status"] != "passed":
++                raise RuntimeError("Pilot verification did not pass")
++        if self.pilot_only:
++            return True
+         if not self.worker("validation-full", "validate", "--stage", "full"):
+             return False
+         for label, groups in (("forward", FORWARD), ("training", TRAINING)):
+@@ -131,6 +135,10 @@ def main():
+     parser.add_argument("--deadline-epoch", type=float)
+     parser.add_argument("--target-seconds", type=float, default=18.0)
+     parser.add_argument("--seed", type=int, default=11111)
++    parser.add_argument("--progress-log", type=Path, required=True)
++    stage = parser.add_mutually_exclusive_group(required=True)
++    stage.add_argument("--pilot-only", action="store_true")
++    stage.add_argument("--pilot-verified", action="store_true")
+     args = parser.parse_args()
+     if args.budget_seconds <= 0 or args.target_seconds <= 0:
+         parser.error("Time budgets must be positive")
+diff --git a/benchmark_forward/memory_profile.py b/benchmark_forward/memory_profile.py
+index ea8393f..5f22300 100644
+--- a/benchmark_forward/memory_profile.py
++++ b/benchmark_forward/memory_profile.py
+@@ -11,8 +11,10 @@ HERE = Path(__file__).resolve().parent
+ 
+ def build_tracker():
+     cuda = Path(os.environ.get('CUDA_HOME', '/usr/local/cuda'))
+-    header = cuda / 'include' / 'cupti.h'
+-    library = cuda / 'lib64' / 'libcupti.so'
++    include = Path(os.environ.get('BENCH_CUPTI_INCLUDE', cuda / 'include'))
++    libdir = Path(os.environ.get('BENCH_CUPTI_LIBRARY', cuda / 'lib64'))
++    header = include / 'cupti.h'
++    library = libdir / 'libcupti.so'
+     if not header.exists() or not library.exists():
+         raise RuntimeError('CUPTI headers/library missing; install CUDA toolkit with CUPTI or set CUDA_HOME')
+     target = HERE / '.build' / 'memory_trace.so'
+@@ -20,8 +22,8 @@ def build_tracker():
+     target.parent.mkdir(exist_ok=True)
+     if not target.exists() or target.stat().st_mtime < source.stat().st_mtime:
+         subprocess.run(['g++', '-std=c++17', '-O2', '-shared', '-fPIC', '-pthread',
+-            str(source), '-I' + str(cuda / 'include'), '-L' + str(cuda / 'lib64'),
+-            '-Wl,-rpath,' + str(cuda / 'lib64'), '-lcupti', '-o', str(target)], check=True)
++            str(source), '-I' + str(include), '-I' + str(cuda / 'include'), '-L' + str(libdir),
++            '-Wl,-rpath,' + str(libdir), '-lcupti', '-o', str(target)], check=True)
+     return target
+ 
+ 
+@@ -56,7 +58,7 @@ def peak_from_events(events):
+ 
+ class Tracker:
+     def __init__(self):
+-        self.lib = ctypes.CDLL(str(build_tracker()))
++        self.lib = ctypes.CDLL(str(build_tracker()), mode=os.RTLD_LOCAL | os.RTLD_DEEPBIND)
+         for name in ('trace_start', 'trace_stop'):
+             getattr(self.lib, name).restype = ctypes.c_int
+         for name in ('trace_count', 'trace_dropped'):

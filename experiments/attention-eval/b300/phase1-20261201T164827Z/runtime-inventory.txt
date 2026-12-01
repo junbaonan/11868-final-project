@@ -1,0 +1,22 @@
+name, compute_cap, memory.total [MiB], driver_version, pcie.link.gen.current, pcie.link.width.current
+NVIDIA B300 SXM6 PC, 10.3, 275040 MiB, 595.112.07, 6, 16
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Tue_May_27_02:21:03_PDT_2025
+Cuda compilation tools, release 12.9, V12.9.86
+Build cuda_12.9.r12.9/compiler.36037853_0
+ELF file    1: flash_attention.1.sm_103.cubin
+ELF file    2: flash_attention.2.sm_103.cubin
+ELF file    1: resident.sm_103.cubin
+ELF file    2: resident.sm_103.cubin
+GPU _CudaDeviceProperties(name='NVIDIA B300 SXM6 PC', major=10, minor=3, total_memory=274106MB, multi_processor_count=148, uuid=00a474f0-09cb-7434-83bd-36c069d62b5f, pci_bus_id=246, pci_device_id=0, pci_domain_id=0, L2_cache_size=126MB)
+cudart 12.8 torch wheel 2.8.0+cu128 wheel archs ['sm_70', 'sm_75', 'sm_80', 'sm_86', 'sm_90', 'sm_100', 'sm_120']
+numpy 2.3.5
+numba 0.63.1
+pycuda 2025.1.2
+pytest 9.0.2
+hypothesis 6.148.7
+nvidia-cuda-cupti-cu12 12.8.90
+nvidia-cuda-runtime-cu12 12.8.90
+nvidia-cublas-cu12 12.8.4.1
+llvmlite 0.46.0

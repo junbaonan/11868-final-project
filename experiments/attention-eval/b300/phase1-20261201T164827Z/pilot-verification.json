@@ -1,0 +1,190 @@
+{
+  "status": "passed",
+  "stage": "pilot",
+  "coverage": {
+    "status": {
+      "passed": 100
+    },
+    "memory_status": {
+      "passed": 100
+    },
+    "kernel_status": {
+      "passed": 100
+    }
+  },
+  "row_count": 100,
+  "measured_samples": 3600,
+  "timing_case_repetitions": 75,
+  "archived_protocol_files": 160,
+  "dispatch_passes": 50,
+  "fp64_edge_statuses": {
+    "passed": 212,
+    "unsupported": 4
+  },
+  "max_errors_by_path_and_output": {
+    "resident/v1/O": {
+      "max_abs_error": 2.384185791015625e-07,
+      "max_tolerance_ratio": 0.0005193954355174993
+    },
+    "resident/v1/dQ": {
+      "max_abs_error": 1.457519829273224e-07,
+      "max_tolerance_ratio": 0.0006999420535192913
+    },
+    "resident/v1/dK": {
+      "max_abs_error": 6.556510925292969e-07,
+      "max_tolerance_ratio": 0.0009386468913466657
+    },
+    "resident/v1/dV": {
+      "max_abs_error": 7.152557373046875e-07,
+      "max_tolerance_ratio": 0.0006663628587017428
+    },
+    "resident/v1/inference_O": {
+      "max_abs_error": 2.384185791015625e-07,
+      "max_tolerance_ratio": 0.0005193954355174993
+    },
+    "resident/v2/O": {
+      "max_abs_error": 2.384185791015625e-07,
+      "max_tolerance_ratio": 0.0005193954355174993
+    },
+    "resident/v2/dQ": {
+      "max_abs_error": 1.457519829273224e-07,
+      "max_tolerance_ratio": 0.0006999420535192913
+    },
+    "resident/v2/dK": {
+      "max_abs_error": 6.556510925292969e-07,
+      "max_tolerance_ratio": 0.0009386468913466657
+    },
+    "resident/v2/dV": {
+      "max_abs_error": 7.152557373046875e-07,
+      "max_tolerance_ratio": 0.0006663628587017428
+    },
+    "resident/v2/inference_O": {
+      "max_abs_error": 2.384185791015625e-07,
+      "max_tolerance_ratio": 0.0005193954355174993
+    },
+    "resident/math/O": {
+      "max_abs_error": 0.0,
+      "max_tolerance_ratio": 0.0
+    },
+    "resident/math/dQ": {
+      "max_abs_error": 0.0,
+      "max_tolerance_ratio": 0.0
+    },
+    "resident/math/dK": {
+      "max_abs_error": 0.0,
+      "max_tolerance_ratio": 0.0
+    },
+    "resident/math/dV": {
+      "max_abs_error": 0.0,
+      "max_tolerance_ratio": 0.0
+    },
+    "resident/math/inference_O": {
+      "max_abs_error": 0.0,
+      "max_tolerance_ratio": 0.0
+    },
+    "resident/efficient/O": {
+      "max_abs_error": 4.76837158203125e-07,
+      "max_tolerance_ratio": 0.0010908294238802768
+    },
+    "resident/efficient/dQ": {
+      "max_abs_error": 4.5799401959811803e-07,
+      "max_tolerance_ratio": 0.0022899701558401022
+    },
+    "resident/efficient/dK": {
+      "max_abs_error": 6.556510925292969e-07,
+      "max_tolerance_ratio": 0.0020507244790985975
+    },
+    "resident/efficient/dV": {
+      "max_abs_error": 3.5762786865234375e-06,
+      "max_tolerance_ratio": 0.0020555989002179562
+    },
+    "resident/efficient/inference_O": {
+      "max_abs_error": 4.76837158203125e-07,
+      "max_tolerance_ratio": 0.0010908294238802768
+    },
+    "host/v1/O": {
+      "max_abs_error": 2.384185791015625e-07,
+      "max_tolerance_ratio": 0.0005193954355174993
+    },
+    "host/v1/dQ": {
+      "max_abs_error": 1.457519829273224e-07,
+      "max_tolerance_ratio": 0.0006999420535192913
+    },
+    "host/v1/dK": {
+      "max_abs_error": 6.556510925292969e-07,
+      "max_tolerance_ratio": 0.0009386468913466657
+    },
+    "host/v1/dV": {
+      "max_abs_error": 7.152557373046875e-07,
+      "max_tolerance_ratio": 0.0006663628587017428
+    },
+    "host/v1/inference_O": {
+      "max_abs_error": 2.384185791015625e-07,
+      "max_tolerance_ratio": 0.0005193954355174993
+    },
+    "host/v2/O": {
+      "max_abs_error": 2.384185791015625e-07,
+      "max_tolerance_ratio": 0.0005193954355174993
+    },
+    "host/v2/dQ": {
+      "max_abs_error": 1.457519829273224e-07,
+      "max_tolerance_ratio": 0.0006999420535192913
+    },
+    "host/v2/dK": {
+      "max_abs_error": 6.556510925292969e-07,
+      "max_tolerance_ratio": 0.0009386468913466657
+    },
+    "host/v2/dV": {
+      "max_abs_error": 7.152557373046875e-07,
+      "max_tolerance_ratio": 0.0006663628587017428
+    },
+    "host/v2/inference_O": {
+      "max_abs_error": 2.384185791015625e-07,
+      "max_tolerance_ratio": 0.0005193954355174993
+    },
+    "host/math/O": {
+      "max_abs_error": 0.0,
+      "max_tolerance_ratio": 0.0
+    },
+    "host/math/dQ": {
+      "max_abs_error": 0.0,
+      "max_tolerance_ratio": 0.0
+    },
+    "host/math/dK": {
+      "max_abs_error": 0.0,
+      "max_tolerance_ratio": 0.0
+    },
+    "host/math/dV": {
+      "max_abs_error": 0.0,
+      "max_tolerance_ratio": 0.0
+    },
+    "host/math/inference_O": {
+      "max_abs_error": 0.0,
+      "max_tolerance_ratio": 0.0
+    },
+    "host/efficient/O": {
+      "max_abs_error": 4.76837158203125e-07,
+      "max_tolerance_ratio": 0.0010908294238802768
+    },
+    "host/efficient/dQ": {
+      "max_abs_error": 4.5799401959811803e-07,
+      "max_tolerance_ratio": 0.0022899701558401022
+    },
+    "host/efficient/dK": {
+      "max_abs_error": 6.556510925292969e-07,
+      "max_tolerance_ratio": 0.0020507244790985975
+    },
+    "host/efficient/dV": {
+      "max_abs_error": 3.5762786865234375e-06,
+      "max_tolerance_ratio": 0.0020555989002179562
+    },
+    "host/efficient/inference_O": {
+      "max_abs_error": 4.76837158203125e-07,
+      "max_tolerance_ratio": 0.0010908294238802768
+    }
+  },
+  "native_host_memory_exact": 20,
+  "torch_reservation_reuse_rows": 4,
+  "errors": [],
+  "failures": []
+}
