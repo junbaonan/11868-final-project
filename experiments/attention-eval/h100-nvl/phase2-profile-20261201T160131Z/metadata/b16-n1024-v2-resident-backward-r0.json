@@ -1,0 +1,31 @@
+{
+  "case": {
+    "name": "b16-n1024",
+    "shape": [
+      16,
+      8,
+      1024,
+      32
+    ],
+    "causal": true,
+    "kind": "random",
+    "seed": 172135,
+    "atol": 0.0002,
+    "rtol": 0.002
+  },
+  "label": "attention/b16-n1024/v2/resident/backward",
+  "method": "v2",
+  "scope": "resident",
+  "phase": "backward",
+  "warmups": 3,
+  "inputs_sha256": {
+    "Q": "556bdb25e7807fde46cad08c303464a6def8fa8f5aef150527f2446be01bdfc8",
+    "K": "6ab1b8d8b24b44cb8b2ce20de20a7770ad0262f2d72e07a8c90903c9af701697",
+    "V": "b2bd643981a126fb633c5555228336458bc8d4fb0dab98b20f5c68960ad31bff",
+    "dO": "1c7700080196904f341138b2a17a2efde101874dc9e63bee712ed040aade584f"
+  },
+  "build_sha256": {
+    "flash_attention.so": "36aca79b7603bb3c48dee8ce33479543f7f9146f3d58f31db1431efad7a9ef9f",
+    "resident.so": "9ce7fbbe5d771951bb36fd71eecfec61a82a11de898ad49e46bc4e356cf7005a"
+  }
+}

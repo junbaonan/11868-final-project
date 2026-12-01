@@ -1,0 +1,8 @@
+2026-12-01T16:10:16Z
+b16-n1024-math-resident-training-r0 before
+utilization.gpu [%], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+0 %, 95327 MiB, 1785 MHz, 2619 MHz, 49, 99.39 W
+2026-12-01T16:10:23Z
+b16-n1024-math-resident-training-r0 after
+utilization.gpu [%], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+9 %, 95330 MiB, 1785 MHz, 2619 MHz, 49, 98.70 W

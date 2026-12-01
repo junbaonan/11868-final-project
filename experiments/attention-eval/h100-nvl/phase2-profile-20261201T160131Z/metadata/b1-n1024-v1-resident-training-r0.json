@@ -1,0 +1,31 @@
+{
+  "case": {
+    "name": "b1-n1024",
+    "shape": [
+      1,
+      8,
+      1024,
+      32
+    ],
+    "causal": true,
+    "kind": "random",
+    "seed": 22135,
+    "atol": 0.0002,
+    "rtol": 0.002
+  },
+  "label": "attention/b1-n1024/v1/resident/training",
+  "method": "v1",
+  "scope": "resident",
+  "phase": "training",
+  "warmups": 3,
+  "inputs_sha256": {
+    "Q": "bc90ed02ad6663bd82a0a840937d7ed721819d6eb8d21e4692e7668734d67e25",
+    "K": "e7923c199c879e25bd8b386e4f847ce422964e7e753e093d14766388a4e42441",
+    "V": "02016ff45d8edfb04bcaabc0ab18eb7272b872c3c0520b8b0f241d254a9c1bb5",
+    "dO": "6583f527b9db2c23e6ccae2d371bf4e914a9abe0073b03c76c25d1d6a38ddcf8"
+  },
+  "build_sha256": {
+    "flash_attention.so": "36aca79b7603bb3c48dee8ce33479543f7f9146f3d58f31db1431efad7a9ef9f",
+    "resident.so": "9ce7fbbe5d771951bb36fd71eecfec61a82a11de898ad49e46bc4e356cf7005a"
+  }
+}

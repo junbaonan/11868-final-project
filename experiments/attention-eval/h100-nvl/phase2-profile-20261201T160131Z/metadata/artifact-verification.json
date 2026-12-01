@@ -1,0 +1,9 @@
+{
+  "validated_captures": 68,
+  "raw_reports": 68,
+  "raw_sqlite_exports": 68,
+  "full_raw_sqlite_with_sensitive_metadata": 68,
+  "nsys_stats_csvs": 272,
+  "artifact_files_checked": 1196,
+  "known_sensitive_value_matches_in_run": 0
+}

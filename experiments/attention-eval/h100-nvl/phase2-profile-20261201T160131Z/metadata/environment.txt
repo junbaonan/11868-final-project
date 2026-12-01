@@ -1,0 +1,35 @@
+2026-12-01T16:04:54Z
+8d9b4469c9669317ecbfba81caee65014be0cdcf
+Linux 6.8.0-88-generic x86_64 GNU/Linux
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Fri_Feb_21_20:23:50_PST_2025
+Cuda compilation tools, release 12.8, V12.8.93
+Build cuda_12.8.r12.8/compiler.35583870_0
+NVIDIA Nsight Systems version 2025.1.1.0
+3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0] 2.3.5 2.8.0+cu128 3.11.2 [0]
+name, driver_version, memory.total [MiB], memory.free [MiB], compute_cap, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W], power.limit [W]
+NVIDIA H100 NVL, 570.195.03, 95830 MiB, 95330 MiB, 9.0, 345 MHz, 2619 MHz, 42, 63.96 W, 310.00 W
+	[4mGPU0	NIC0	NIC1	NIC2	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	SYS	SYS	SYS	0-47,96-143	0		N/A
+NIC0	SYS	 X 	PIX	NODE				
+NIC1	SYS	PIX	 X 	NODE				
+NIC2	SYS	NODE	NODE	 X 				
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+
+NIC Legend:
+
+  NIC0: mlx5_0
+  NIC1: mlx5_1
+  NIC2: mlx5_bond_0
+
+pid, used_gpu_memory [MiB]

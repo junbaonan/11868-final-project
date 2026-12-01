@@ -1,0 +1,3 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),GridXYZ,BlockXYZ,Name
+78.4,20858985,1,20858985.0,20858985.0,20858985,20858985,0.0,   8    8    1, 128    1    1,"flash_attention_backward_dkv(int, int, const float *, const float *, const float *, const float *, const float *, const float *, const float *, float *, float *, bool)"
+21.6,5757487,1,5757487.0,5757487.0,5757487,5757487,0.0,   8    8    1, 128    1    1,"flash_attention_backward_dq(int, int, const float *, const float *, const float *, const float *, const float *, const float *, const float *, float *, bool)"

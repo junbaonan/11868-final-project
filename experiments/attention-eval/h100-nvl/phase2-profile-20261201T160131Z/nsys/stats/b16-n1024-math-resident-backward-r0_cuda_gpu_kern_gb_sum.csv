@@ -1,0 +1,8 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),GridXYZ,BlockXYZ,Name
+18.9,446053,1,446053.0,446053.0,446053,446053,0.0,32768    1    1,  32    4    1,"void <unnamed>::softmax_warp_backward<float, float, float, (int)10, (bool)0, (bool)0>(T2 *, const T1 *, const T1 *, int, int, int, const bool *)"
+18.9,445124,1,445124.0,445124.0,445124,445124,0.0,131072    1    1, 128    1    1,"void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>, std::array<char *, (unsigned long)3>>(int, T2, T3)"
+18.2,429797,1,429797.0,429797.0,429797,429797,0.0,   8    8  128, 128    1    1,sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stage3_warpsize2x2x1_ffma_aligna4_alignc4_execute_kernel__5x_cublas
+15.5,364932,1,364932.0,364932.0,364932,364932,0.0,   1   32  128,  64    1    1,sm80_xmma_gemm_f32f32_f32f32_f32_nt_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4_execute_kernel__5x_cublas
+15.1,356260,1,356260.0,356260.0,356260,356260,0.0,   8    1  128, 128    1    1,sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize128x32x8_stage3_warpsize2x2x1_ffma_aligna4_alignc4_execute_kernel__5x_cublas
+12.4,293092,1,293092.0,293092.0,293092,293092,0.0,   8    1  128, 128    1    1,sm80_xmma_gemm_f32f32_f32f32_f32_nt_n_tilesize128x32x8_stage3_warpsize2x2x1_ffma_aligna4_alignc4_execute_kernel__5x_cublas
+0.9,20832,2,10416.0,10416.0,10304,10528,158.4,4096    1    1, 128    1    1,"void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>, std::array<char *, (unsigned long)2>>(int, T2, T3)"

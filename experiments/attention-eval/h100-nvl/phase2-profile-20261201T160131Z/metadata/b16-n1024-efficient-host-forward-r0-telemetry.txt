@@ -1,0 +1,8 @@
+2026-12-01T16:10:52Z
+b16-n1024-efficient-host-forward-r0 before
+utilization.gpu [%], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+0 %, 95330 MiB, 1785 MHz, 2619 MHz, 48, 98.83 W
+2026-12-01T16:10:58Z
+b16-n1024-efficient-host-forward-r0 after
+utilization.gpu [%], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+2 %, 95330 MiB, 1785 MHz, 2619 MHz, 48, 97.95 W

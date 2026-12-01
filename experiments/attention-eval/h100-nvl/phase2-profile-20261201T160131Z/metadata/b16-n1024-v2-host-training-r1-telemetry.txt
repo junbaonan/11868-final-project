@@ -1,0 +1,24 @@
+2026-12-01T16:11:28Z
+b16-n1024-v2-host-training-r1 before
+utilization.gpu [%], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+0 %, 95330 MiB, 1785 MHz, 2619 MHz, 49, 99.11 W
+some avg10=24.46 avg60=25.53 avg300=24.83 total=70786641860
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=4402465153
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4387257691
+some avg10=1.87 avg60=2.00 avg300=1.57 total=11219576
+full avg10=0.00 avg60=0.06 avg300=0.03 total=1366767
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+2026-12-01T16:11:36Z
+b16-n1024-v2-host-training-r1 after
+utilization.gpu [%], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+2 %, 95330 MiB, 1785 MHz, 2619 MHz, 49, 98.50 W
+some avg10=27.58 avg60=26.05 avg300=24.96 total=70788462791
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=4402465153
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4387257691
+some avg10=1.68 avg60=1.97 avg300=1.58 total=11393111
+full avg10=0.00 avg60=0.05 avg300=0.02 total=1373900
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0

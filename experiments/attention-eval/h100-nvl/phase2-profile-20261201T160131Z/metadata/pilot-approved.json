@@ -1,0 +1,17 @@
+{
+  "b1-n39-efficient-host-training-r0": {
+    "active_ms": 0.03888,
+    "phase1_single_call_active_ms": 0.039712,
+    "ratio": 0.9790491539081386
+  },
+  "b1-n39-v1-resident-forward-r0": {
+    "active_ms": 0.490691,
+    "phase1_single_call_active_ms": 0.610214,
+    "ratio": 0.8041293710075481
+  },
+  "b1-n39-v2-resident-backward-r0": {
+    "active_ms": 0.3489,
+    "phase1_single_call_active_ms": 0.423012,
+    "ratio": 0.8247992964738589
+  }
+}

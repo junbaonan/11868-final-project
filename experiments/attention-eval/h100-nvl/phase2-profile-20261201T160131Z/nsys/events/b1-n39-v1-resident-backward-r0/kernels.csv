@@ -1,0 +1,3 @@
+start,end,streamId,correlationId,shortName,demangledName,gridX,gridY,gridZ,blockX,blockY,blockZ,registersPerThread,staticSharedMemory,dynamicSharedMemory,localMemoryPerThread
+17328575,17446113,7,18,flash_attention_backward_dq,"flash_attention_backward_dq(int, int, const float *, const float *, const float *, const float *, const float *, const float *, const float *, float *, bool)",8,1,1,128,1,1,32,0,0,0
+17447137,17678339,7,20,flash_attention_backward_dkv,"flash_attention_backward_dkv(int, int, const float *, const float *, const float *, const float *, const float *, const float *, const float *, float *, float *, bool)",8,1,1,128,1,1,40,0,0,0

@@ -1,0 +1,8 @@
+2026-12-01T16:05:02Z
+b1-n39-math-resident-forward-r0 before
+utilization.gpu [%], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+0 %, 95330 MiB, 1785 MHz, 2619 MHz, 46, 96.76 W
+2026-12-01T16:05:09Z
+b1-n39-math-resident-forward-r0 after
+utilization.gpu [%], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+0 %, 95330 MiB, 1785 MHz, 2619 MHz, 47, 97.12 W

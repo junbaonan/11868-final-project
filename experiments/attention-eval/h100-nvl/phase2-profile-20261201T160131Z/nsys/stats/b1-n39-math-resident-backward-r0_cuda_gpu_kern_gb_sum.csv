@@ -1,0 +1,8 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),GridXYZ,BlockXYZ,Name
+18.0,4608,1,4608.0,4608.0,4608,4608,0.0,   2    1    8,  64    1    1,sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4_execute_kernel__5x_cublas
+17.8,4544,1,4544.0,4544.0,4544,4544,0.0,   1    2    8,  64    1    1,sm80_xmma_gemm_f32f32_f32f32_f32_nt_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4_execute_kernel__5x_cublas
+17.7,4512,1,4512.0,4512.0,4512,4512,0.0,   2    1    8,  64    1    1,sm80_xmma_gemm_f32f32_f32f32_f32_nt_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4_execute_kernel__5x_cublas
+16.8,4288,1,4288.0,4288.0,4288,4288,0.0,   2    2    8,  64    1    1,sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4_execute_kernel__5x_cublas
+14.8,3776,2,1888.0,1888.0,1856,1920,45.3,  10    1    1, 128    1    1,"void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>, std::array<char *, (unsigned long)2>>(int, T2, T3)"
+7.8,1984,1,1984.0,1984.0,1984,1984,0.0,  12    1    1, 128    1    1,"void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>, std::array<char *, (unsigned long)3>>(int, T2, T3)"
+7.1,1824,1,1824.0,1824.0,1824,1824,0.0,  39    1    1,  32    4    1,"void <unnamed>::softmax_warp_backward<float, float, float, (int)6, (bool)0, (bool)0>(T2 *, const T1 *, const T1 *, int, int, int, const bool *)"

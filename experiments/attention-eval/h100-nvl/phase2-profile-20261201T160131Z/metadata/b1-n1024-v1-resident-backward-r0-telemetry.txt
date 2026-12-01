@@ -1,0 +1,8 @@
+2026-12-01T16:07:16Z
+b1-n1024-v1-resident-backward-r0 before
+utilization.gpu [%], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+0 %, 95330 MiB, 1785 MHz, 2619 MHz, 49, 99.10 W
+2026-12-01T16:07:23Z
+b1-n1024-v1-resident-backward-r0 after
+utilization.gpu [%], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+0 %, 95330 MiB, 1785 MHz, 2619 MHz, 49, 98.63 W

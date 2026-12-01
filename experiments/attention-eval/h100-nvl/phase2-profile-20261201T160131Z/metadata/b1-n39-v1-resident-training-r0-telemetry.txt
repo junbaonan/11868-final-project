@@ -1,0 +1,8 @@
+2026-12-01T16:05:36Z
+b1-n39-v1-resident-training-r0 before
+utilization.gpu [%], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+0 %, 95330 MiB, 1785 MHz, 2619 MHz, 48, 98.32 W
+2026-12-01T16:05:42Z
+b1-n39-v1-resident-training-r0 after
+utilization.gpu [%], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+0 %, 95330 MiB, 1785 MHz, 2619 MHz, 49, 98.25 W

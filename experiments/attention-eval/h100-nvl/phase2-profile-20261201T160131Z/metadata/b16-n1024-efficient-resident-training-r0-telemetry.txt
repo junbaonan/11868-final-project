@@ -1,0 +1,8 @@
+2026-12-01T16:10:24Z
+b16-n1024-efficient-resident-training-r0 before
+utilization.gpu [%], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+0 %, 95330 MiB, 1785 MHz, 2619 MHz, 49, 99.13 W
+2026-12-01T16:10:31Z
+b16-n1024-efficient-resident-training-r0 after
+utilization.gpu [%], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+3 %, 95330 MiB, 1785 MHz, 2619 MHz, 49, 98.32 W

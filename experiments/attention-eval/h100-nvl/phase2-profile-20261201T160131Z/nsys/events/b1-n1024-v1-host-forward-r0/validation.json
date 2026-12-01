@@ -1,0 +1,9 @@
+{
+  "kernels": 1,
+  "copies": 6,
+  "memsets": 0,
+  "runtime": 22,
+  "driver": 0,
+  "synchronization": 3,
+  "nvtx": 1
+}
