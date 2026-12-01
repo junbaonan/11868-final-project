@@ -1,0 +1,30 @@
+pilot memory 0 resident forward b1-n39 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+pilot memory 0 resident forward b1-n128 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+pilot memory 0 resident forward b1-n512 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+pilot memory 0 resident forward b16-n512 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+pilot memory 0 resident forward b128-n39 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+pilot memory 0 host forward b1-n39 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+pilot memory 0 host forward b1-n128 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+pilot memory 0 host forward b1-n512 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+pilot memory 0 host forward b16-n512 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+pilot memory 0 host forward b128-n39 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+/usr/local/lib/python3.12/dist-packages/torch/autograd/graph.py:829: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:179.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+pilot memory 0 resident backward b1-n39 {'v1': 'passed', 'v2': 'passed', 'math': 'failed', 'efficient': 'failed'}
+pilot memory 0 resident backward b1-n128 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+pilot memory 0 resident backward b1-n512 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+pilot memory 0 resident backward b16-n512 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+pilot memory 0 resident backward b128-n39 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+pilot memory 0 resident training b1-n39 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+pilot memory 0 resident training b1-n128 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+pilot memory 0 resident training b1-n512 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+pilot memory 0 resident training b16-n512 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+pilot memory 0 resident training b128-n39 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+pilot memory 0 host training b1-n39 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'failed'}
+pilot memory 0 host training b1-n128 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'failed'}
+pilot memory 0 host training b1-n512 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+pilot memory 0 host training b16-n512 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+pilot memory 0 host training b128-n39 {'v1': 'passed', 'v2': 'passed', 'math': 'passed', 'efficient': 'passed'}
+
+2026-12-01T02:04:15+00:00 $ /root/11868-final-project/benchmark_attention/.venv/bin/python -B /root/11868-final-project/benchmark_attention/bench.py memory --stage pilot --output /root/11868-final-project/experiments/attention-eval/h100-nvl/phase1-20261201T015719Z --seed 11111 --deadline 1796097421.0 --target-seconds 18.0
+2026-12-01T02:04:17+00:00 exit_code=0

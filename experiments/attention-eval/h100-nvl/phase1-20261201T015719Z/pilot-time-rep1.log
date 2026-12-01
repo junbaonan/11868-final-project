@@ -1,0 +1,28 @@
+pilot time 1 resident forward b1-n39 {'v1': 0.50237, 'efficient': 0.0187, 'math': 0.13546, 'v2': 0.28554}
+pilot time 1 resident forward b1-n128 {'v1': 1.60974, 'efficient': 0.02434, 'math': 0.13563, 'v2': 0.60856}
+pilot time 1 resident forward b1-n512 {'v1': 17.24165, 'efficient': 0.06653, 'math': 0.13805, 'v2': 2.04186}
+pilot time 1 resident forward b16-n512 {'v1': 17.27531, 'efficient': 0.20371, 'math': 0.70128, 'v2': 5.10749}
+pilot time 1 resident forward b128-n39 {'v1': 0.68834, 'efficient': 0.05237, 'math': 0.15178, 'v2': 0.68102}
+pilot time 1 host forward b1-n39 {'v1': 0.57324, 'efficient': 0.09871, 'math': 0.21878, 'v2': 0.36113}
+pilot time 1 host forward b1-n128 {'v1': 1.72335, 'efficient': 0.13045, 'math': 0.23984, 'v2': 0.72079}
+pilot time 1 host forward b1-n512 {'v1': 17.78615, 'efficient': 0.30922, 'math': 0.33349, 'v2': 2.47933}
+pilot time 1 host forward b16-n512 {'v1': 19.71063, 'efficient': 2.63634, 'math': 2.19205, 'v2': 7.42725}
+pilot time 1 host forward b128-n39 {'v1': 2.42708, 'efficient': 1.58059, 'math': 1.09606, 'v2': 2.45961}
+pilot time 1 resident backward b1-n39 {'v1': 0.35331, 'efficient': 0.132, 'math': 0.22978, 'v2': 0.35363}
+pilot time 1 resident backward b1-n128 {'v1': 2.11358, 'efficient': 0.13352, 'math': 0.23131, 'v2': 2.11126}
+pilot time 1 resident backward b1-n512 {'v1': 12.70314, 'efficient': 0.1725, 'math': 0.23365, 'v2': 12.68709}
+pilot time 1 resident backward b16-n512 {'v1': 29.2573, 'efficient': 0.47885, 'math': 0.61944, 'v2': 29.28424}
+pilot time 1 resident backward b128-n39 {'v1': 1.22077, 'efficient': 0.13885, 'math': 0.22939, 'v2': 1.22549}
+pilot time 1 resident training b1-n39 {'v1': 0.85365, 'efficient': 0.15234, 'math': 0.43653, 'v2': 0.6395}
+pilot time 1 resident training b1-n128 {'v1': 3.72306, 'efficient': 0.16422, 'math': 0.38947, 'v2': 2.72157}
+pilot time 1 resident training b1-n512 {'v1': 29.9159, 'efficient': 0.24365, 'math': 0.38738, 'v2': 14.71088}
+pilot time 1 resident training b16-n512 {'v1': 46.65616, 'efficient': 0.70293, 'math': 1.34206, 'v2': 34.42179}
+pilot time 1 resident training b128-n39 {'v1': 1.91437, 'efficient': 0.20939, 'math': 0.39512, 'v2': 1.91611}
+pilot time 1 host training b1-n39 {'v1': 1.04168, 'efficient': 0.32367, 'math': 0.54765, 'v2': 0.82778}
+pilot time 1 host training b1-n128 {'v1': 4.00545, 'efficient': 0.4101, 'math': 0.60177, 'v2': 3.00597}
+pilot time 1 host training b1-n512 {'v1': 31.34873, 'efficient': 0.85856, 'math': 0.93383, 'v2': 15.99618}
+pilot time 1 host training b16-n512 {'v1': 53.76966, 'efficient': 19.9147, 'math': 21.86751, 'v2': 45.85133}
+pilot time 1 host training b128-n39 {'v1': 7.11059, 'efficient': 4.59915, 'math': 3.02204, 'v2': 7.10535}
+
+2026-12-01T02:04:12+00:00 $ /root/11868-final-project/benchmark_attention/.venv/bin/python -B /root/11868-final-project/benchmark_attention/bench.py time --stage pilot --warmup 6 --iterations 12 --rep 1 --output /root/11868-final-project/experiments/attention-eval/h100-nvl/phase1-20261201T015719Z --seed 11111 --deadline 1796097421.0 --target-seconds 18.0
+2026-12-01T02:04:14+00:00 exit_code=0

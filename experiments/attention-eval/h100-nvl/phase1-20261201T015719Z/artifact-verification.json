@@ -1,0 +1,38 @@
+{
+  "coverage": {
+    "status": {
+      "passed": 640
+    },
+    "memory_status": {
+      "passed": 640
+    },
+    "kernel_status": {
+      "passed": 640
+    }
+  },
+  "counts": {
+    "measured_samples": 158280,
+    "timing_case_repetitions": 480,
+    "memory_passed": 640,
+    "kernel_passed": 640,
+    "native_host_memory_exact": 128,
+    "memory_reused_reservation": 3
+  },
+  "iteration_counts_by_comparison": {
+    "10": 10,
+    "20": 6,
+    "30": 7,
+    "40": 6,
+    "50": 8,
+    "60": 1,
+    "70": 3,
+    "80": 2,
+    "90": 1,
+    "100": 116
+  },
+  "memory_errors": [],
+  "kernel_errors": [],
+  "source_files_verified": 23,
+  "library_files_verified": 6,
+  "artifact_files_checked_for_credential_values": 1198
+}

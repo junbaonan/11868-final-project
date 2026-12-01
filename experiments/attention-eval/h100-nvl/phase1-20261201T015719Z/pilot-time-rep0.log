@@ -1,0 +1,30 @@
+pilot time 0 resident forward b1-n39 {'v1': 0.50285, 'v2': 0.28624, 'math': 0.13464, 'efficient': 0.0179}
+pilot time 0 resident forward b1-n128 {'v1': 1.60981, 'v2': 0.6089, 'math': 0.13586, 'efficient': 0.02453}
+pilot time 0 resident forward b1-n512 {'v1': 17.24146, 'v2': 2.03942, 'math': 0.14078, 'efficient': 0.06382}
+pilot time 0 resident forward b16-n512 {'v1': 17.30578, 'v2': 5.08954, 'math': 0.70387, 'efficient': 0.20365}
+pilot time 0 resident forward b128-n39 {'v1': 0.68995, 'v2': 0.68117, 'math': 0.15451, 'efficient': 0.05226}
+pilot time 0 host forward b1-n39 {'v1': 0.5779, 'v2': 0.35657, 'math': 0.22004, 'efficient': 0.09449}
+pilot time 0 host forward b1-n128 {'v1': 1.72287, 'v2': 0.71702, 'math': 0.23862, 'efficient': 0.12948}
+pilot time 0 host forward b1-n512 {'v1': 17.78246, 'v2': 2.46784, 'math': 0.33701, 'efficient': 0.30815}
+pilot time 0 host forward b16-n512 {'v1': 19.73692, 'v2': 7.42674, 'math': 2.19778, 'efficient': 2.65645}
+pilot time 0 host forward b128-n39 {'v1': 2.44333, 'v2': 2.41155, 'math': 1.08924, 'efficient': 1.5419}
+/usr/local/lib/python3.12/dist-packages/torch/autograd/graph.py:829: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:179.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+pilot time 0 resident backward b1-n39 {'v1': 0.35374, 'v2': 0.3541, 'math': 0.2343, 'efficient': 0.12811}
+pilot time 0 resident backward b1-n128 {'v1': 2.11766, 'v2': 2.11501, 'math': 0.23418, 'efficient': 0.12856}
+pilot time 0 resident backward b1-n512 {'v1': 12.71899, 'v2': 12.67005, 'math': 0.23651, 'efficient': 0.16456}
+pilot time 0 resident backward b16-n512 {'v1': 29.29986, 'v2': 29.28214, 'math': 0.61974, 'efficient': 0.47806}
+pilot time 0 resident backward b128-n39 {'v1': 1.21621, 'v2': 1.22626, 'math': 0.2303, 'efficient': 0.13933}
+pilot time 0 resident training b1-n39 {'v1': 0.8543, 'v2': 0.63926, 'math': 0.38266, 'efficient': 0.1504}
+pilot time 0 resident training b1-n128 {'v1': 3.73339, 'v2': 2.72341, 'math': 0.38826, 'efficient': 0.15602}
+pilot time 0 resident training b1-n512 {'v1': 29.92434, 'v2': 14.72163, 'math': 0.39269, 'efficient': 0.24053}
+pilot time 0 resident training b16-n512 {'v1': 46.74448, 'v2': 34.41366, 'math': 1.34938, 'efficient': 0.70541}
+pilot time 0 resident training b128-n39 {'v1': 1.91301, 'v2': 1.91424, 'math': 0.39008, 'efficient': 0.20328}
+pilot time 0 host training b1-n39 {'v1': 1.04551, 'v2': 0.82284, 'math': 0.54262, 'efficient': 0.31224}
+pilot time 0 host training b1-n128 {'v1': 4.0091, 'v2': 2.99855, 'math': 0.59781, 'efficient': 0.40758}
+pilot time 0 host training b1-n512 {'v1': 31.33086, 'v2': 16.00565, 'math': 0.94795, 'efficient': 0.85355}
+pilot time 0 host training b16-n512 {'v1': 53.84786, 'v2': 41.53102, 'math': 21.61851, 'efficient': 19.84873}
+pilot time 0 host training b128-n39 {'v1': 7.17999, 'v2': 7.15171, 'math': 3.07304, 'efficient': 4.68323}
+
+2026-12-01T02:04:10+00:00 $ /root/11868-final-project/benchmark_attention/.venv/bin/python -B /root/11868-final-project/benchmark_attention/bench.py time --stage pilot --warmup 6 --iterations 12 --rep 0 --output /root/11868-final-project/experiments/attention-eval/h100-nvl/phase1-20261201T015719Z --seed 11111 --deadline 1796097421.0 --target-seconds 18.0
+2026-12-01T02:04:12+00:00 exit_code=0

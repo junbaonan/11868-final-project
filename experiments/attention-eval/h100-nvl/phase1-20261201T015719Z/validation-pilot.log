@@ -1,0 +1,15 @@
+/usr/local/lib/python3.12/dist-packages/torch/autograd/graph.py:829: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:179.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[W1201 02:00:11.004897728 sdp_utils.cpp:182] Warning: Mem efficient attention requires last dimension of inputs to be divisible by 4. Got Query.size(-1): 1, Key.size(-1): 1, Value.size(-1): 1 instead. (function check_head_dim_size_mem_efficient)
+[W1201 02:00:11.007664436 sdp_utils.cpp:182] Warning: Mem efficient attention requires last dimension of inputs to be divisible by 4. Got Query.size(-1): 1, Key.size(-1): 1, Value.size(-1): 1 instead. (function check_head_dim_size_mem_efficient)
+[W1201 02:00:11.011816992 sdp_utils.cpp:182] Warning: Mem efficient attention requires last dimension of inputs to be divisible by 4. Got Query.size(-1): 1, Key.size(-1): 1, Value.size(-1): 1 instead. (function check_head_dim_size_mem_efficient)
+[W1201 02:00:11.014666691 sdp_utils.cpp:182] Warning: Mem efficient attention requires last dimension of inputs to be divisible by 4. Got Query.size(-1): 1, Key.size(-1): 1, Value.size(-1): 1 instead. (function check_head_dim_size_mem_efficient)
+FP64 gate {'resident/v1': 'passed', 'resident/v2': 'passed', 'resident/math': 'passed', 'resident/efficient': 'passed', 'host/v1': 'passed', 'host/v2': 'passed', 'host/math': 'passed', 'host/efficient': 'passed'}
+correctness b1-n39 {'resident/v1': 'passed', 'resident/v2': 'passed', 'resident/math': 'passed', 'resident/efficient': 'passed', 'host/v1': 'passed', 'host/v2': 'passed', 'host/math': 'passed', 'host/efficient': 'passed'}
+correctness b1-n128 {'resident/v1': 'passed', 'resident/v2': 'passed', 'resident/math': 'passed', 'resident/efficient': 'passed', 'host/v1': 'passed', 'host/v2': 'passed', 'host/math': 'passed', 'host/efficient': 'passed'}
+correctness b1-n512 {'resident/v1': 'passed', 'resident/v2': 'passed', 'resident/math': 'passed', 'resident/efficient': 'passed', 'host/v1': 'passed', 'host/v2': 'passed', 'host/math': 'passed', 'host/efficient': 'passed'}
+correctness b16-n512 {'resident/v1': 'passed', 'resident/v2': 'passed', 'resident/math': 'passed', 'resident/efficient': 'passed', 'host/v1': 'passed', 'host/v2': 'passed', 'host/math': 'passed', 'host/efficient': 'passed'}
+correctness b128-n39 {'resident/v1': 'passed', 'resident/v2': 'passed', 'resident/math': 'passed', 'resident/efficient': 'passed', 'host/v1': 'passed', 'host/v2': 'passed', 'host/math': 'passed', 'host/efficient': 'passed'}
+
+2026-12-01T02:04:09+00:00 $ /root/11868-final-project/benchmark_attention/.venv/bin/python -B /root/11868-final-project/benchmark_attention/bench.py validate --stage pilot --output /root/11868-final-project/experiments/attention-eval/h100-nvl/phase1-20261201T015719Z --seed 11111 --deadline 1796097421.0 --target-seconds 18.0
+2026-12-01T02:04:10+00:00 exit_code=0

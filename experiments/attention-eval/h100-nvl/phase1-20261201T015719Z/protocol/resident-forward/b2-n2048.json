@@ -1,0 +1,14 @@
+{
+  "warmup": 12,
+  "iterations": 50,
+  "scout_wall_s": {
+    "v1": 0.24224677006714046,
+    "v2": 0.01212538592517376,
+    "math": 0.0012727270368486643,
+    "efficient": 0.0004483968950808048
+  },
+  "default_protocol_estimate_s": 30.731193590909243,
+  "selected_protocol_estimate_s": 15.877783355303109,
+  "target_s_per_repetition": 18.0,
+  "reason": "Measured scout cost exceeds per-case runtime target"
+}

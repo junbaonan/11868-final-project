@@ -1,0 +1,14 @@
+{
+  "warmup": 20,
+  "iterations": 100,
+  "scout_wall_s": {
+    "v1": 0.005039318930357695,
+    "v2": 0.0011048150481656194,
+    "math": 0.00015282200183719397,
+    "efficient": 5.13510312885046e-05
+  },
+  "default_protocol_estimate_s": 0.7617968413978815,
+  "selected_protocol_estimate_s": 0.7617968413978815,
+  "target_s_per_repetition": 18.0,
+  "reason": "Default protocol"
+}

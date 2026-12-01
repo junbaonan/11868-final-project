@@ -1,0 +1,649 @@
+{
+  "case": {
+    "name": "b2-n1024",
+    "shape": [
+      2,
+      8,
+      1024,
+      32
+    ],
+    "causal": true,
+    "kind": "random",
+    "seed": 32135,
+    "atol": 0.0002,
+    "rtol": 0.002
+  },
+  "inputs_sha256": {
+    "Q": "8861253616f3d2a8ab76aba6f9bcbf987801b94c6f9aeca6526dddd8dec83e38",
+    "K": "e90db4467e9294a7012fcecf74eca890dc3457fe051a1706314fc647583f4b7c",
+    "V": "94e5716712fc93f0357d45754ea2211021a585036ee8ccc0b4da5856c133faff",
+    "dO": "19d0b2b3290f236964e934f375a3eb3757e42e25b62b3e06910f3ead0dc77b0f"
+  },
+  "reference": "resident FP32 SDPA Math",
+  "paths": {
+    "resident/v1": {
+      "status": "passed",
+      "forward": "passed",
+      "training": "passed",
+      "metrics": {
+        "O": {
+          "passed": true,
+          "max_abs_error": 1.2665987014770508e-07,
+          "rms_error": 1.3382195610732152e-08,
+          "max_tolerance_ratio": 0.0004662279284345154,
+          "worst_index": [
+            1,
+            6,
+            823,
+            15
+          ],
+          "actual_at_worst": -0.015858912840485573,
+          "expected_at_worst": -0.015859020873904228
+        },
+        "dQ": {
+          "passed": true,
+          "max_abs_error": 7.450580596923828e-08,
+          "rms_error": 3.5732771754493797e-09,
+          "max_tolerance_ratio": 0.0002623949350060046,
+          "worst_index": [
+            0,
+            5,
+            2,
+            4
+          ],
+          "actual_at_worst": -0.020676685497164726,
+          "expected_at_worst": -0.0206767488270998
+        },
+        "dK": {
+          "passed": true,
+          "max_abs_error": 6.258487701416016e-07,
+          "rms_error": 1.0287571531103988e-08,
+          "max_tolerance_ratio": 0.0009704283378375476,
+          "worst_index": [
+            1,
+            4,
+            0,
+            23
+          ],
+          "actual_at_worst": 0.11881175637245178,
+          "expected_at_worst": 0.1188121810555458
+        },
+        "dV": {
+          "passed": true,
+          "max_abs_error": 3.5762786865234375e-07,
+          "rms_error": 1.0438592387704714e-08,
+          "max_tolerance_ratio": 0.0004264748951221601,
+          "worst_index": [
+            0,
+            0,
+            4,
+            18
+          ],
+          "actual_at_worst": -0.07470165193080902,
+          "expected_at_worst": -0.07470150291919708
+        },
+        "inference_O": {
+          "passed": true,
+          "max_abs_error": 1.2665987014770508e-07,
+          "rms_error": 1.3382195610732152e-08,
+          "max_tolerance_ratio": 0.0004662279284345154,
+          "worst_index": [
+            1,
+            6,
+            823,
+            15
+          ],
+          "actual_at_worst": -0.015858912840485573,
+          "expected_at_worst": -0.015859020873904228
+        }
+      },
+      "normalization_positive_finite": true
+    },
+    "resident/v2": {
+      "status": "passed",
+      "forward": "passed",
+      "training": "passed",
+      "metrics": {
+        "O": {
+          "passed": true,
+          "max_abs_error": 1.2665987014770508e-07,
+          "rms_error": 1.3382195610732152e-08,
+          "max_tolerance_ratio": 0.0004662279284345154,
+          "worst_index": [
+            1,
+            6,
+            823,
+            15
+          ],
+          "actual_at_worst": -0.015858912840485573,
+          "expected_at_worst": -0.015859020873904228
+        },
+        "dQ": {
+          "passed": true,
+          "max_abs_error": 7.450580596923828e-08,
+          "rms_error": 3.5732771754493797e-09,
+          "max_tolerance_ratio": 0.0002623949350060046,
+          "worst_index": [
+            0,
+            5,
+            2,
+            4
+          ],
+          "actual_at_worst": -0.020676685497164726,
+          "expected_at_worst": -0.0206767488270998
+        },
+        "dK": {
+          "passed": true,
+          "max_abs_error": 6.258487701416016e-07,
+          "rms_error": 1.0287571531103988e-08,
+          "max_tolerance_ratio": 0.0009704283378375476,
+          "worst_index": [
+            1,
+            4,
+            0,
+            23
+          ],
+          "actual_at_worst": 0.11881175637245178,
+          "expected_at_worst": 0.1188121810555458
+        },
+        "dV": {
+          "passed": true,
+          "max_abs_error": 3.5762786865234375e-07,
+          "rms_error": 1.0438592387704714e-08,
+          "max_tolerance_ratio": 0.0004264748951221601,
+          "worst_index": [
+            0,
+            0,
+            4,
+            18
+          ],
+          "actual_at_worst": -0.07470165193080902,
+          "expected_at_worst": -0.07470150291919708
+        },
+        "inference_O": {
+          "passed": true,
+          "max_abs_error": 1.2665987014770508e-07,
+          "rms_error": 1.3382195610732152e-08,
+          "max_tolerance_ratio": 0.0004662279284345154,
+          "worst_index": [
+            1,
+            6,
+            823,
+            15
+          ],
+          "actual_at_worst": -0.015858912840485573,
+          "expected_at_worst": -0.015859020873904228
+        }
+      },
+      "normalization_positive_finite": true
+    },
+    "resident/math": {
+      "status": "passed",
+      "forward": "passed",
+      "training": "passed",
+      "metrics": {
+        "O": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "rms_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "worst_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_at_worst": -0.8032772541046143,
+          "expected_at_worst": -0.8032772541046143
+        },
+        "dQ": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "rms_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "worst_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_at_worst": 0.0,
+          "expected_at_worst": 0.0
+        },
+        "dK": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "rms_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "worst_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_at_worst": 0.027514463290572166,
+          "expected_at_worst": 0.027514463290572166
+        },
+        "dV": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "rms_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "worst_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_at_worst": 0.2174161970615387,
+          "expected_at_worst": 0.2174161970615387
+        },
+        "inference_O": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "rms_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "worst_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_at_worst": -0.8032772541046143,
+          "expected_at_worst": -0.8032772541046143
+        }
+      },
+      "normalization_positive_finite": true
+    },
+    "resident/efficient": {
+      "status": "passed",
+      "forward": "passed",
+      "training": "passed",
+      "metrics": {
+        "O": {
+          "passed": true,
+          "max_abs_error": 2.384185791015625e-07,
+          "rms_error": 1.4822040650169755e-08,
+          "max_tolerance_ratio": 0.000573707960204588,
+          "worst_index": [
+            0,
+            2,
+            2,
+            16
+          ],
+          "actual_at_worst": -0.00957526732236147,
+          "expected_at_worst": -0.009575393050909042
+        },
+        "dQ": {
+          "passed": true,
+          "max_abs_error": 2.2538489474754897e-07,
+          "rms_error": 5.906803014608725e-09,
+          "max_tolerance_ratio": 0.0011269245022062523,
+          "worst_index": [
+            1,
+            2,
+            0,
+            11
+          ],
+          "actual_at_worst": -2.2538489474754897e-07,
+          "expected_at_worst": 0.0
+        },
+        "dK": {
+          "passed": true,
+          "max_abs_error": 5.960464477539062e-07,
+          "rms_error": 9.318770020046764e-09,
+          "max_tolerance_ratio": 0.001267011651628209,
+          "worst_index": [
+            1,
+            2,
+            0,
+            12
+          ],
+          "actual_at_worst": -0.0002145998878404498,
+          "expected_at_worst": -0.00021434594236779958
+        },
+        "dV": {
+          "passed": true,
+          "max_abs_error": 3.2186508178710938e-06,
+          "rms_error": 3.7359437508727466e-08,
+          "max_tolerance_ratio": 0.0014542384945450434,
+          "worst_index": [
+            0,
+            0,
+            0,
+            18
+          ],
+          "actual_at_worst": -0.5148008465766907,
+          "expected_at_worst": -0.5148026347160339
+        },
+        "inference_O": {
+          "passed": true,
+          "max_abs_error": 2.384185791015625e-07,
+          "rms_error": 1.4822040650169755e-08,
+          "max_tolerance_ratio": 0.000573707960204588,
+          "worst_index": [
+            0,
+            2,
+            2,
+            16
+          ],
+          "actual_at_worst": -0.00957526732236147,
+          "expected_at_worst": -0.009575393050909042
+        }
+      },
+      "normalization_positive_finite": true
+    },
+    "host/v1": {
+      "status": "passed",
+      "forward": "passed",
+      "training": "passed",
+      "metrics": {
+        "O": {
+          "passed": true,
+          "max_abs_error": 1.2665987014770508e-07,
+          "rms_error": 1.3382195610732152e-08,
+          "max_tolerance_ratio": 0.0004662279284345154,
+          "worst_index": [
+            1,
+            6,
+            823,
+            15
+          ],
+          "actual_at_worst": -0.015858912840485573,
+          "expected_at_worst": -0.015859020873904228
+        },
+        "dQ": {
+          "passed": true,
+          "max_abs_error": 7.450580596923828e-08,
+          "rms_error": 3.5732771754493797e-09,
+          "max_tolerance_ratio": 0.0002623949350060046,
+          "worst_index": [
+            0,
+            5,
+            2,
+            4
+          ],
+          "actual_at_worst": -0.020676685497164726,
+          "expected_at_worst": -0.0206767488270998
+        },
+        "dK": {
+          "passed": true,
+          "max_abs_error": 6.258487701416016e-07,
+          "rms_error": 1.0287571531103988e-08,
+          "max_tolerance_ratio": 0.0009704283378375476,
+          "worst_index": [
+            1,
+            4,
+            0,
+            23
+          ],
+          "actual_at_worst": 0.11881175637245178,
+          "expected_at_worst": 0.1188121810555458
+        },
+        "dV": {
+          "passed": true,
+          "max_abs_error": 3.5762786865234375e-07,
+          "rms_error": 1.0438592387704714e-08,
+          "max_tolerance_ratio": 0.0004264748951221601,
+          "worst_index": [
+            0,
+            0,
+            4,
+            18
+          ],
+          "actual_at_worst": -0.07470165193080902,
+          "expected_at_worst": -0.07470150291919708
+        },
+        "inference_O": {
+          "passed": true,
+          "max_abs_error": 1.2665987014770508e-07,
+          "rms_error": 1.3382195610732152e-08,
+          "max_tolerance_ratio": 0.0004662279284345154,
+          "worst_index": [
+            1,
+            6,
+            823,
+            15
+          ],
+          "actual_at_worst": -0.015858912840485573,
+          "expected_at_worst": -0.015859020873904228
+        }
+      },
+      "normalization_positive_finite": true
+    },
+    "host/v2": {
+      "status": "passed",
+      "forward": "passed",
+      "training": "passed",
+      "metrics": {
+        "O": {
+          "passed": true,
+          "max_abs_error": 1.2665987014770508e-07,
+          "rms_error": 1.3382195610732152e-08,
+          "max_tolerance_ratio": 0.0004662279284345154,
+          "worst_index": [
+            1,
+            6,
+            823,
+            15
+          ],
+          "actual_at_worst": -0.015858912840485573,
+          "expected_at_worst": -0.015859020873904228
+        },
+        "dQ": {
+          "passed": true,
+          "max_abs_error": 7.450580596923828e-08,
+          "rms_error": 3.5732771754493797e-09,
+          "max_tolerance_ratio": 0.0002623949350060046,
+          "worst_index": [
+            0,
+            5,
+            2,
+            4
+          ],
+          "actual_at_worst": -0.020676685497164726,
+          "expected_at_worst": -0.0206767488270998
+        },
+        "dK": {
+          "passed": true,
+          "max_abs_error": 6.258487701416016e-07,
+          "rms_error": 1.0287571531103988e-08,
+          "max_tolerance_ratio": 0.0009704283378375476,
+          "worst_index": [
+            1,
+            4,
+            0,
+            23
+          ],
+          "actual_at_worst": 0.11881175637245178,
+          "expected_at_worst": 0.1188121810555458
+        },
+        "dV": {
+          "passed": true,
+          "max_abs_error": 3.5762786865234375e-07,
+          "rms_error": 1.0438592387704714e-08,
+          "max_tolerance_ratio": 0.0004264748951221601,
+          "worst_index": [
+            0,
+            0,
+            4,
+            18
+          ],
+          "actual_at_worst": -0.07470165193080902,
+          "expected_at_worst": -0.07470150291919708
+        },
+        "inference_O": {
+          "passed": true,
+          "max_abs_error": 1.2665987014770508e-07,
+          "rms_error": 1.3382195610732152e-08,
+          "max_tolerance_ratio": 0.0004662279284345154,
+          "worst_index": [
+            1,
+            6,
+            823,
+            15
+          ],
+          "actual_at_worst": -0.015858912840485573,
+          "expected_at_worst": -0.015859020873904228
+        }
+      },
+      "normalization_positive_finite": true
+    },
+    "host/math": {
+      "status": "passed",
+      "forward": "passed",
+      "training": "passed",
+      "metrics": {
+        "O": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "rms_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "worst_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_at_worst": -0.8032772541046143,
+          "expected_at_worst": -0.8032772541046143
+        },
+        "dQ": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "rms_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "worst_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_at_worst": 0.0,
+          "expected_at_worst": 0.0
+        },
+        "dK": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "rms_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "worst_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_at_worst": 0.027514463290572166,
+          "expected_at_worst": 0.027514463290572166
+        },
+        "dV": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "rms_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "worst_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_at_worst": 0.2174161970615387,
+          "expected_at_worst": 0.2174161970615387
+        },
+        "inference_O": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "rms_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "worst_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_at_worst": -0.8032772541046143,
+          "expected_at_worst": -0.8032772541046143
+        }
+      },
+      "normalization_positive_finite": true
+    },
+    "host/efficient": {
+      "status": "passed",
+      "forward": "passed",
+      "training": "passed",
+      "metrics": {
+        "O": {
+          "passed": true,
+          "max_abs_error": 2.384185791015625e-07,
+          "rms_error": 1.4822040650169755e-08,
+          "max_tolerance_ratio": 0.000573707960204588,
+          "worst_index": [
+            0,
+            2,
+            2,
+            16
+          ],
+          "actual_at_worst": -0.00957526732236147,
+          "expected_at_worst": -0.009575393050909042
+        },
+        "dQ": {
+          "passed": true,
+          "max_abs_error": 2.2538489474754897e-07,
+          "rms_error": 5.906479248653712e-09,
+          "max_tolerance_ratio": 0.0011269245022062523,
+          "worst_index": [
+            1,
+            2,
+            0,
+            11
+          ],
+          "actual_at_worst": -2.2538489474754897e-07,
+          "expected_at_worst": 0.0
+        },
+        "dK": {
+          "passed": true,
+          "max_abs_error": 5.960464477539062e-07,
+          "rms_error": 9.318770020046764e-09,
+          "max_tolerance_ratio": 0.001267011651628209,
+          "worst_index": [
+            1,
+            2,
+            0,
+            12
+          ],
+          "actual_at_worst": -0.0002145998878404498,
+          "expected_at_worst": -0.00021434594236779958
+        },
+        "dV": {
+          "passed": true,
+          "max_abs_error": 3.2186508178710938e-06,
+          "rms_error": 3.7359437508727466e-08,
+          "max_tolerance_ratio": 0.0014542384945450434,
+          "worst_index": [
+            0,
+            0,
+            0,
+            18
+          ],
+          "actual_at_worst": -0.5148008465766907,
+          "expected_at_worst": -0.5148026347160339
+        },
+        "inference_O": {
+          "passed": true,
+          "max_abs_error": 2.384185791015625e-07,
+          "rms_error": 1.4822040650169755e-08,
+          "max_tolerance_ratio": 0.000573707960204588,
+          "worst_index": [
+            0,
+            2,
+            2,
+            16
+          ],
+          "actual_at_worst": -0.00957526732236147,
+          "expected_at_worst": -0.009575393050909042
+        }
+      },
+      "normalization_positive_finite": true
+    }
+  }
+}

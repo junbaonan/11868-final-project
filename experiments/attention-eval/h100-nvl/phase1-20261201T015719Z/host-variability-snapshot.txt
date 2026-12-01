@@ -1,0 +1,28 @@
+2026-12-01T03:00:58Z
+System memory and CPU pressure
+some avg10=9.54 avg60=28.31 avg300=34.46 total=4115271550
+full avg10=9.54 avg60=28.31 avg300=34.46 total=4101662078
+some avg10=0.03 avg60=0.17 avg300=0.36 total=65169342582
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+Cgroup memory events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+NUMA free memory
+/sys/devices/system/node/node1/meminfo:Node 1 MemFree:        322173176 kB
+/sys/devices/system/node/node1/meminfo:Node 1 MemUsed:        866781576 kB
+/sys/devices/system/node/node0/meminfo:Node 0 MemFree:        329908972 kB
+/sys/devices/system/node/node0/meminfo:Node 0 MemUsed:        858796944 kB
+Transparent hugepage settings
+always [madvise] never
+always defer defer+madvise [madvise] never
+Cumulative host faults and compaction
+pgmajfault 10317078
+compact_stall 12061805
+compact_fail 11887114
+thp_fault_fallback 5531
+GPU snapshot
+37 %, 61, 1785 MHz, 33269 MiB
