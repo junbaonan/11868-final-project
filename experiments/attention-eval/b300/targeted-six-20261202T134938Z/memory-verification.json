@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "counts": {
+    "device_allocations_observed": 60,
+    "verified_torch_allocator_reuse": 30
+  },
+  "calibration_peak_bytes": {
+    "pilot": 162240,
+    "before": 162240,
+    "after": 162240
+  }
+}

@@ -1,0 +1,2 @@
+/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so: OK
+/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so: OK

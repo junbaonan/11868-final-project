@@ -1,0 +1,95 @@
+{
+  "rule": "Equal wall budget per eligible cell and repetition, divided by pilot p80 round time including preparation, rounded down to a multiple of six with minimum 24.",
+  "target_s": 6900.0,
+  "repetitions": 3,
+  "warmup_rounds_per_cell": 6,
+  "pilot_rounds_per_cell": 12,
+  "cells": {
+    "b1-n1024": {
+      "backward": {
+        "median_round_s": 0.794142326,
+        "p80_round_s": 0.8010128498,
+        "samples_per_method_rep": 186
+      },
+      "forward": {
+        "median_round_s": 0.297384859,
+        "p80_round_s": 0.3040060116,
+        "samples_per_method_rep": 504
+      },
+      "training": {
+        "median_round_s": 0.7902639389999999,
+        "p80_round_s": 0.8001403604,
+        "samples_per_method_rep": 186
+      }
+    },
+    "b1-n39": {
+      "backward": {
+        "median_round_s": 0.0164434055,
+        "p80_round_s": 0.016657048,
+        "samples_per_method_rep": 9204
+      },
+      "forward": {
+        "median_round_s": 0.0055397384999999995,
+        "p80_round_s": 0.005835122600000001,
+        "samples_per_method_rep": 26274
+      },
+      "training": {
+        "median_round_s": 0.016572387,
+        "p80_round_s": 0.016721233,
+        "samples_per_method_rep": 9168
+      }
+    },
+    "b1-n512": {
+      "backward": {
+        "median_round_s": 0.23883773749999998,
+        "p80_round_s": 0.2415755952,
+        "samples_per_method_rep": 630
+      },
+      "forward": {
+        "median_round_s": 0.0815742605,
+        "p80_round_s": 0.08245839320000001,
+        "samples_per_method_rep": 1854
+      },
+      "training": {
+        "median_round_s": 0.2303191685,
+        "p80_round_s": 0.2317785082,
+        "samples_per_method_rep": 660
+      }
+    },
+    "b128-n39": {
+      "backward": {
+        "median_round_s": 0.3771364575,
+        "p80_round_s": 0.3822199558,
+        "samples_per_method_rep": 396
+      },
+      "forward": {
+        "median_round_s": 0.0602041945,
+        "p80_round_s": 0.060847163600000004,
+        "samples_per_method_rep": 2514
+      },
+      "training": {
+        "median_round_s": 0.3825591305,
+        "p80_round_s": 0.3931191616,
+        "samples_per_method_rep": 390
+      }
+    },
+    "b16-n512": {
+      "backward": {
+        "median_round_s": 2.5976331655,
+        "p80_round_s": 2.6060202865999997,
+        "samples_per_method_rep": 54
+      },
+      "forward": {
+        "median_round_s": 0.8580752995,
+        "p80_round_s": 0.8708145998000001,
+        "samples_per_method_rep": 174
+      },
+      "training": {
+        "median_round_s": 2.5960369224999997,
+        "p80_round_s": 2.6389601722,
+        "samples_per_method_rep": 54
+      }
+    }
+  },
+  "projected_s": 6784.1928102132
+}

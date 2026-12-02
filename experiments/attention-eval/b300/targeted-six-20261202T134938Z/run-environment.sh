@@ -1,0 +1,9 @@
+p=/root/targeted-six-pinned.Ravvry
+export CUDA_HOME="$p/toolkit/usr/local/cuda-12.9"
+export CUPTI_HOME="$p/toolkit/usr/local/cuda-13.2/targets/x86_64-linux"
+export EXPECTED_CUPTI_API=130202
+export CPATH="$p/course-headers"
+export PATH="$p/venv/bin:$CUDA_HOME/bin:$PATH"
+export PROGRESS_LOG=/root/11868-final-project/log/progress.md
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONNOUSERSITE=1

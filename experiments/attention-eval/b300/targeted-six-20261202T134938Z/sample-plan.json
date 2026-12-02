@@ -1,0 +1,95 @@
+{
+  "rule": "Equal wall budget per eligible cell and repetition, divided by pilot p80 round time including preparation, rounded down to a multiple of six with minimum 24.",
+  "target_s": 6900.0,
+  "repetitions": 3,
+  "warmup_rounds_per_cell": 6,
+  "pilot_rounds_per_cell": 12,
+  "cells": {
+    "b1-n1024": {
+      "backward": {
+        "median_round_s": 1.845712585,
+        "p80_round_s": 1.8562261463999998,
+        "samples_per_method_rep": 78
+      },
+      "forward": {
+        "median_round_s": 0.668030577,
+        "p80_round_s": 0.6758442532,
+        "samples_per_method_rep": 222
+      },
+      "training": {
+        "median_round_s": 1.8513369845,
+        "p80_round_s": 1.878444682,
+        "samples_per_method_rep": 78
+      }
+    },
+    "b1-n39": {
+      "backward": {
+        "median_round_s": 0.0233847695,
+        "p80_round_s": 0.0241526346,
+        "samples_per_method_rep": 6348
+      },
+      "forward": {
+        "median_round_s": 0.007807778,
+        "p80_round_s": 0.0080174864,
+        "samples_per_method_rep": 19122
+      },
+      "training": {
+        "median_round_s": 0.0235956995,
+        "p80_round_s": 0.023872325399999998,
+        "samples_per_method_rep": 6420
+      }
+    },
+    "b1-n512": {
+      "backward": {
+        "median_round_s": 0.469906159,
+        "p80_round_s": 0.47394787920000003,
+        "samples_per_method_rep": 318
+      },
+      "forward": {
+        "median_round_s": 0.1529283155,
+        "p80_round_s": 0.1555074942,
+        "samples_per_method_rep": 984
+      },
+      "training": {
+        "median_round_s": 0.4552573055,
+        "p80_round_s": 0.4616332556,
+        "samples_per_method_rep": 330
+      }
+    },
+    "b128-n39": {
+      "backward": {
+        "median_round_s": 0.7697681304999999,
+        "p80_round_s": 0.7750224592,
+        "samples_per_method_rep": 192
+      },
+      "forward": {
+        "median_round_s": 0.1410840315,
+        "p80_round_s": 0.1437310908,
+        "samples_per_method_rep": 1062
+      },
+      "training": {
+        "median_round_s": 0.7696901435000001,
+        "p80_round_s": 0.7735118662,
+        "samples_per_method_rep": 198
+      }
+    },
+    "b16-n512": {
+      "backward": {
+        "median_round_s": 7.780374028000001,
+        "p80_round_s": 7.8450298506,
+        "samples_per_method_rep": 24
+      },
+      "forward": {
+        "median_round_s": 2.6245459315,
+        "p80_round_s": 2.6381424868,
+        "samples_per_method_rep": 54
+      },
+      "training": {
+        "median_round_s": 7.8012936385,
+        "p80_round_s": 7.9077314824,
+        "samples_per_method_rep": 24
+      }
+    }
+  },
+  "projected_s": 6997.305593653199
+}

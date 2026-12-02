@@ -1,0 +1,10 @@
+{
+  "selected": "h100",
+  "reference_plan_projected_b300_round_s": 3420.7253833032,
+  "selected_projected_round_s": 3420.7253833032,
+  "timing_target_s": 6900.0,
+  "planned_samples": 638172,
+  "correctness_passed": 90,
+  "backend_dispatch_passed": 30,
+  "matched_input_cases": 5
+}
