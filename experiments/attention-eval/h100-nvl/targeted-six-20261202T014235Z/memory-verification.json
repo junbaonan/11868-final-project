@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "driver_event_replay_and_allocator_checks": {
+    "device_allocations_observed": 60,
+    "retained_nonzero": 0,
+    "verified_torch_allocator_reuse": 30
+  },
+  "calibration_peak_bytes": {
+    "pilot": 162240,
+    "before": 162240,
+    "after": 162240
+  }
+}

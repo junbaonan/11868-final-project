@@ -1,0 +1,11 @@
+{
+  "timing_files": 45,
+  "pilot_files": 15,
+  "verified_raw_samples": 638172,
+  "rotation_and_counts": "passed",
+  "summary_regeneration": "byte_identical",
+  "full_measurement_worker_wall_s": 7617,
+  "timing_worker_wall_s": 7561,
+  "full_round_wall_s": 7076.217212967,
+  "timed_call_window_s": 6253.235456076
+}

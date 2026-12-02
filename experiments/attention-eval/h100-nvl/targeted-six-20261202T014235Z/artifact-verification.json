@@ -1,0 +1,18 @@
+{
+  "latency_rows": 90,
+  "speedup_rows": 120,
+  "raw_samples": 638172,
+  "memory_calibrations_passed": true,
+  "correctness_failures": 0,
+  "memory_failures": 0,
+  "worker_wall_seconds": {
+    "calibration": 3,
+    "memory": 56,
+    "pilot": 462,
+    "plan": 1,
+    "timing-rep0": 2523,
+    "timing-rep1": 2498,
+    "timing-rep2": 2540,
+    "validation": 36
+  }
+}

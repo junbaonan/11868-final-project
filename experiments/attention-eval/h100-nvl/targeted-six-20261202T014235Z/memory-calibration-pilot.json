@@ -1,0 +1,118 @@
+{
+  "expected_bytes": 162240,
+  "expected_allocations": 6,
+  "passed": true,
+  "metrics": {
+    "peak_live_bytes": 162240,
+    "peak_live_mib": 0.15472412109375,
+    "total_allocated_bytes": 162240,
+    "allocation_count": 6,
+    "retained_bytes": 0,
+    "captured_event_count": 12,
+    "context_id": 1,
+    "other_context_events_excluded": 0,
+    "status": "device_allocations_observed",
+    "torch_base_active_bytes": 0,
+    "torch_base_reserved_bytes": 0,
+    "torch_peak_active_delta_bytes": 0,
+    "torch_peak_reserved_delta_bytes": 0,
+    "events": [
+      {
+        "time": 1796175965942980467,
+        "address": 136434801442816,
+        "bytes": 39936,
+        "context": 1,
+        "device": 0,
+        "operation": 1
+      },
+      {
+        "time": 1796175965943616330,
+        "address": 136434801482752,
+        "bytes": 39936,
+        "context": 1,
+        "device": 0,
+        "operation": 1
+      },
+      {
+        "time": 1796175965943621135,
+        "address": 136434801522688,
+        "bytes": 39936,
+        "context": 1,
+        "device": 0,
+        "operation": 1
+      },
+      {
+        "time": 1796175965943624736,
+        "address": 136434801562624,
+        "bytes": 39936,
+        "context": 1,
+        "device": 0,
+        "operation": 1
+      },
+      {
+        "time": 1796175965943628407,
+        "address": 136434801602560,
+        "bytes": 1248,
+        "context": 1,
+        "device": 0,
+        "operation": 1
+      },
+      {
+        "time": 1796175965943632552,
+        "address": 136434801604096,
+        "bytes": 1248,
+        "context": 1,
+        "device": 0,
+        "operation": 1
+      },
+      {
+        "time": 1796175965944260816,
+        "address": 136434801442816,
+        "bytes": 39936,
+        "context": 1,
+        "device": 0,
+        "operation": 2
+      },
+      {
+        "time": 1796175965944267625,
+        "address": 136434801482752,
+        "bytes": 39936,
+        "context": 1,
+        "device": 0,
+        "operation": 2
+      },
+      {
+        "time": 1796175965944272095,
+        "address": 136434801522688,
+        "bytes": 39936,
+        "context": 1,
+        "device": 0,
+        "operation": 2
+      },
+      {
+        "time": 1796175965944275524,
+        "address": 136434801562624,
+        "bytes": 39936,
+        "context": 1,
+        "device": 0,
+        "operation": 2
+      },
+      {
+        "time": 1796175965944278512,
+        "address": 136434801602560,
+        "bytes": 1248,
+        "context": 1,
+        "device": 0,
+        "operation": 2
+      },
+      {
+        "time": 1796175965944283138,
+        "address": 136434801604096,
+        "bytes": 1248,
+        "context": 1,
+        "device": 0,
+        "operation": 2
+      }
+    ]
+  }
+}
