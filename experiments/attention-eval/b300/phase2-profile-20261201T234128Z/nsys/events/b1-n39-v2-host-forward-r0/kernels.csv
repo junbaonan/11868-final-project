@@ -1,0 +1,2 @@
+start,end,streamId,correlationId,shortName,demangledName,gridX,gridY,gridZ,blockX,blockY,blockZ,registersPerThread,staticSharedMemory,dynamicSharedMemory,localMemoryPerThread
+17747474,17979540,7,34,flash_attention_forward_query_parallel,"void flash_attention_forward_query_parallel<(int)32, (int)32>(const float *, const float *, const float *, float *, float *, float *, int, int, bool)",8,2,1,32,1,1,32,0,16384,0

@@ -1,0 +1,5 @@
+numpy==2.3.5
+numba==0.63.1
+pycuda==2025.1.2
+pytest==9.0.2
+hypothesis==6.148.7

@@ -1,0 +1,31 @@
+{
+  "case": {
+    "name": "b32-n2048",
+    "shape": [
+      32,
+      8,
+      2048,
+      32
+    ],
+    "causal": true,
+    "kind": "random",
+    "seed": 333159,
+    "atol": 0.0002,
+    "rtol": 0.002
+  },
+  "label": "attention/b32-n2048/math/host/forward",
+  "method": "math",
+  "scope": "host",
+  "phase": "forward",
+  "warmups": 3,
+  "inputs_sha256": {
+    "Q": "f9c343c51a6444564ba4d2b9538bf6dd20f3fc03a99738a7ad7ee6499f5c7cc2",
+    "K": "0e741dd4b7d6019395279c72663ef9a90d0607576a29b2e9fc06988bb0fe976d",
+    "V": "d0a417b7a00c7fc9ae175b2ce033d67bdef5cd799fc9dd184262df447e4bfbb6",
+    "dO": "aba43807ed07111fd39fb3e6a4ef64e4391b2ef358f6f7d07820c4580836cb14"
+  },
+  "build_sha256": {
+    "flash_attention.so": "268bf859b3cda6002835da8243495cb4a08b7fd0997ea83556ffb037e38df569",
+    "resident.so": "c29755af06dc89f05de3ef26cfc7b5436a633a82fd980d6f98cbf20d8f3bec47"
+  }
+}

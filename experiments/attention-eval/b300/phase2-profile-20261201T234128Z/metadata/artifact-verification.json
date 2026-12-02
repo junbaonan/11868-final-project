@@ -1,0 +1,31 @@
+{
+  "validated_captures": 128,
+  "matched_h100_captures": 68,
+  "pilot_captures": 8,
+  "exported_event_csvs": 896,
+  "validated_sqlite_exports": 128,
+  "event_group_summary_rows": 1400,
+  "retained_private_files": 1047,
+  "kernel_counts_equal_phase1": 128,
+  "trace_diagnostics": {
+    "Not all NVTX events might have been collected.": 128,
+    "Not all CUDA events might have been collected.": 128,
+    "Hardware tracing used for CUDA tracing.": 128
+  },
+  "checks": [
+    "complete capture matrix",
+    "binary and input digests",
+    "SQLite integrity and loss diagnostics",
+    "raw-to-CSV equality",
+    "launch, transfer and NVTX validation",
+    "Phase 1 kernel count equality",
+    "artifact hashes and privacy scan"
+  ],
+  "total_kernels": 837,
+  "total_copies": 504,
+  "total_runtime_apis": 2531,
+  "total_driver_apis": 0,
+  "total_synchronization_events": 476,
+  "min_phase1_kernel_ratio": 0.8822115384615385,
+  "max_phase1_kernel_ratio": 1.0458047945205478
+}

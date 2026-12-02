@@ -1,0 +1,12 @@
+{
+  "before": {
+    "time_utc": "2026-12-01T23:53:04+00:00",
+    "gpu_csv": "utilization.gpu [%], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\n0 %, 274107 MiB, 2032 MHz, 3996 MHz, 35, 274.26 W",
+    "cpu_pressure": "some avg10=2.29 avg60=2.41 avg300=2.15 total=18381898\nfull avg10=0.13 avg60=0.07 avg300=0.01 total=1273903"
+  },
+  "after": {
+    "time_utc": "2026-12-01T23:53:10+00:00",
+    "gpu_csv": "utilization.gpu [%], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]\n0 %, 274103 MiB, 2032 MHz, 3996 MHz, 35, 288.05 W",
+    "cpu_pressure": "some avg10=2.06 avg60=2.37 avg300=2.14 total=18518443\nfull avg10=0.07 avg60=0.06 avg300=0.01 total=1277898"
+  }
+}

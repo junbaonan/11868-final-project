@@ -1,0 +1,89 @@
+268bf859b3cda6002835da8243495cb4a08b7fd0997ea83556ffb037e38df569  ./flash_attention.so
+c29755af06dc89f05de3ef26cfc7b5436a633a82fd980d6f98cbf20d8f3bec47  ./resident.so
+
+Fatbin elf code:
+================
+arch = sm_103
+code version = [1,8]
+host = linux
+compile_size = 64bit
+
+Resource usage:
+ Common:
+  GLOBAL:0
+
+Fatbin elf code:
+================
+arch = sm_103
+code version = [1,8]
+host = linux
+compile_size = 64bit
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function _Z38flash_attention_forward_query_parallelILi32ELi32EEvPKfS1_S1_PfS2_S2_iib:
+  REG:32 STACK:256 SHARED:1024 LOCAL:0 CONSTANT[0]:953 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z28flash_attention_backward_dkviiPKfS0_S0_S0_S0_S0_S0_PfS1_b:
+  REG:48 STACK:512 SHARED:1024 LOCAL:0 CONSTANT[0]:977 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z27flash_attention_backward_dqiiPKfS0_S0_S0_S0_S0_S0_Pfb:
+  REG:40 STACK:256 SHARED:1024 LOCAL:0 CONSTANT[0]:969 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z23flash_attention_forwardILi32ELi32EEvPKfS1_S1_PfS2_S2_iib:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:953 TEXTURE:0 SURFACE:0 SAMPLER:0
+
+Fatbin ptx code:
+================
+arch = sm_103
+code version = [8,8]
+host = linux
+compile_size = 64bit
+compressed
+ptxasOptions = 
+	linux-vdso.so.1 (0x00007ffc3fd9d000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007735b0edd000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007735b11dd000)
+
+Fatbin elf code:
+================
+arch = sm_103
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = benchmark_attention/resident.cu 
+
+Resource usage:
+ Common:
+  GLOBAL:0
+
+Fatbin elf code:
+================
+arch = sm_103
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = benchmark_attention/resident.cu
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function _Z38flash_attention_forward_query_parallelILi32ELi32EEvPKfS1_S1_PfS2_S2_iib:
+  REG:32 STACK:256 SHARED:1024 LOCAL:0 CONSTANT[0]:953 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z28flash_attention_backward_dkviiPKfS0_S0_S0_S0_S0_S0_PfS1_b:
+  REG:48 STACK:512 SHARED:1024 LOCAL:0 CONSTANT[0]:977 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z27flash_attention_backward_dqiiPKfS0_S0_S0_S0_S0_S0_Pfb:
+  REG:40 STACK:256 SHARED:1024 LOCAL:0 CONSTANT[0]:969 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z23flash_attention_forwardILi32ELi32EEvPKfS1_S1_PfS2_S2_iib:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:953 TEXTURE:0 SURFACE:0 SAMPLER:0
+
+Fatbin ptx code:
+================
+arch = sm_103
+code version = [8,8]
+host = linux
+compile_size = 64bit
+compressed
+identifier = benchmark_attention/resident.cu
+ptxasOptions = -v  --generate-line-info 
+	linux-vdso.so.1 (0x00007ffdca3ea000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007ea449d58000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007ea44a08c000)

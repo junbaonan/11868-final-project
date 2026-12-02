@@ -1,0 +1,13 @@
+Linux 6.8.0-151-generic x86_64 GNU/Linux
+Architecture:                            x86_64
+CPU(s):                                  128
+Model name:                              AMD EPYC 9555 64-Core Processor
+Thread(s) per core:                      1
+Core(s) per socket:                      64
+Socket(s):                               2
+CPU(s) scaling MHz:                      50%
+NUMA node0 CPU(s):                       0-63
+NUMA node1 CPU(s):                       64-127
+cgroup CPU quota: 1360000 100000
+cgroup memory limit bytes: 376999997440
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0

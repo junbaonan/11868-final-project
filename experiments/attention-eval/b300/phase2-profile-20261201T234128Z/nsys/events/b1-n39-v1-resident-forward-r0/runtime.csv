@@ -1,0 +1,4 @@
+start,end,globalTid,correlationId,nameId,returnValue
+9299803,9308813,281595957222443,7,cuProfilerStart,0
+24749210,24797089,281595957222443,10,cudaLaunchKernel_v7000,0
+24814889,25233699,281595957222443,14,cudaDeviceSynchronize_v3020,0

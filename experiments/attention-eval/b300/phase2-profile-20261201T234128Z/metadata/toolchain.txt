@@ -1,0 +1,14 @@
+Native compiler: CUDA 12.9 Update 2, nvcc 12.9.86, generic sm_103.
+Native host flags: -O3 -arch=sm_103 --shared -Xcompiler=-fPIC.
+Native resident flags: -O3 -lineinfo -Xptxas=-v -arch=sm_103 --shared -Xcompiler=-fPIC.
+CUDA 12.9 local extraction uses verified NVIDIA Phase 1 .deb packages. No archived shared objects or venv were activated.
+Nsight Systems: 2025.6.3.541-256337736014v0.
+Nsight Systems .deb SHA256: 3aae3ce86316c07c9d743a0af009a3a8a1819a2f1f016487989e495173d0ce0d.
+Nsight Compute: package 2026.1.1.2-1, binary reported 2026.1.1.0 build 37634170.
+Nsight Compute .deb SHA256: f1ead828efaf27835dd6fbbc2d9f2f058f99490ba034e1f4a037a3ed0188be00.
+Bundled Systems 2025.1.1 compatibility probe yielded no report. The complete validated series uses the same pinned Systems version.
+Pinned Systems ships its own CUDA 13.2 CUPTI library. The CPU-only ATen dispatch checks used the Torch wheel and emitted a bundled CUPTI invalid-device warning. CPU operator assertions passed.
+Observed the selected tool mapping private Nsight Systems target libcupti.so.13.2 in the GPU worker process.
+Built-in Torch CUDA architecture flags: sm_70 sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+Systems SQLite diagnostics report hardware tracing for the CUDA activity stream. This trace path is separate from Nsight Compute's restricted performance-counter API.
+Systems worker's bundled CUPTI library reports API revision 130202 via cuptiGetVersion.

@@ -1,0 +1,31 @@
+{
+  "case": {
+    "name": "b128-n39",
+    "shape": [
+      128,
+      8,
+      39,
+      32
+    ],
+    "causal": true,
+    "kind": "random",
+    "seed": 1291150,
+    "atol": 0.0002,
+    "rtol": 0.002
+  },
+  "label": "attention/b128-n39/math/resident/forward",
+  "method": "math",
+  "scope": "resident",
+  "phase": "forward",
+  "warmups": 3,
+  "inputs_sha256": {
+    "Q": "d09f42a92115e3cc9d3e3fb44f11bf1d549619735b3237444b08bc06645386bd",
+    "K": "4b8213eff89c5f5bf9c1584471a46c38c7cb6c6a36c11fdfc6b10c7553a97de5",
+    "V": "e1013b263d597dd0c2d6f586fdfe330a28b536205e38805478105d8a8908bbd1",
+    "dO": "1e9b565409ec28d829b0e759cb544aa624945d18f0fd3ae2df734d857f6724fb"
+  },
+  "build_sha256": {
+    "flash_attention.so": "268bf859b3cda6002835da8243495cb4a08b7fd0997ea83556ffb037e38df569",
+    "resident.so": "c29755af06dc89f05de3ef26cfc7b5436a633a82fd980d6f98cbf20d8f3bec47"
+  }
+}

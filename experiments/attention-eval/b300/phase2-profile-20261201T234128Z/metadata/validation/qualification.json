@@ -1,0 +1,60 @@
+{
+  "shapes": [
+    [
+      1,
+      39
+    ],
+    [
+      1,
+      1024
+    ],
+    [
+      16,
+      1024
+    ],
+    [
+      1,
+      2048
+    ],
+    [
+      128,
+      39
+    ],
+    [
+      32,
+      2048
+    ]
+  ],
+  "fp64": {
+    "passed": 212,
+    "unsupported": 4
+  },
+  "fp32_method_interface_pairs": 48,
+  "dispatch_checks": 60,
+  "torch_libraries": [
+    "libcuda.so.595.112.07",
+    "libcublas.so.12",
+    "libcublasLt.so.12",
+    "libcupti.so.12",
+    "libnvrtc.so.12",
+    "libcudart.so.12",
+    "libtorch_cuda.so"
+  ],
+  "package_versions": {
+    "torch": "2.8.0+cu128",
+    "numpy": "2.3.5",
+    "nvidia-cuda-runtime-cu12": "12.8.90",
+    "nvidia-cuda-cupti-cu12": "12.8.90",
+    "nvidia-cublas-cu12": "12.8.4.1"
+  },
+  "sm_count": 148,
+  "device_memory_bytes": 287421038592,
+  "cpu_affinity": [
+    64
+  ],
+  "input_manifest_sha256": "fbdcbd6175efd078a515bcf812a2006a2c98a010e01d30d8b4e0c2cae422d3d9",
+  "build_sha256": {
+    "flash_attention.so": "268bf859b3cda6002835da8243495cb4a08b7fd0997ea83556ffb037e38df569",
+    "resident.so": "c29755af06dc89f05de3ef26cfc7b5436a633a82fd980d6f98cbf20d8f3bec47"
+  }
+}

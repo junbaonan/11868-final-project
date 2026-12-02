@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "kernels": 23,
+    "copies": 0,
+    "memsets": 0,
+    "runtime": 25,
+    "driver": 0,
+    "synchronization": 2,
+    "nvtx": 1
+  },
+  "tool_id": "nsys-2025.6.3",
+  "kernel_active_ms": 0.048736,
+  "phase1_kernel_active_ms": 0.053342,
+  "ratio": 0.9136515316261108,
+  "sqlite_quick_check": "ok",
+  "loss_diagnostic": "none detected"
+}

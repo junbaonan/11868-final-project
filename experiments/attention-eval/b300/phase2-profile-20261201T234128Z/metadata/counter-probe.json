@@ -1,0 +1,10 @@
+{
+  "time_utc": "2026-12-01T23:44:53+00:00",
+  "version": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2026 NVIDIA Corporation\nVersion 2026.1.1.0 (build 37634170) (public-release)",
+  "metric": "sm__cycles_elapsed.avg",
+  "exit_status": 1,
+  "hardware_counters": "denied",
+  "diagnostic": "==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM",
+  "driver_admin_only": "RmProfilingAdminOnly: 1",
+  "effective_capabilities": "00000000a80425fb"
+}

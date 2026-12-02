@@ -1,0 +1,956 @@
+{
+  "b1-n39/math/resident/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b1-n39/efficient/resident/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b1-n39/math/host/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b1-n39/efficient/host/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b1-n39/math/resident/backward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::_softmax_backward_data",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b1-n39/efficient/resident/backward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_backward",
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_scaled_dot_product_efficient_attention_backward",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b1-n39/math/resident/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::_softmax_backward_data",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b1-n39/efficient/resident/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_backward",
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_scaled_dot_product_efficient_attention_backward",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b1-n39/math/host/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::_softmax_backward_data",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b1-n39/efficient/host/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_backward",
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_scaled_dot_product_efficient_attention_backward",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b1-n1024/math/resident/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b1-n1024/efficient/resident/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b1-n1024/math/host/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b1-n1024/efficient/host/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b1-n1024/math/resident/backward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::_softmax_backward_data",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b1-n1024/efficient/resident/backward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_backward",
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_scaled_dot_product_efficient_attention_backward",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b1-n1024/math/resident/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::_softmax_backward_data",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b1-n1024/efficient/resident/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_backward",
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_scaled_dot_product_efficient_attention_backward",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b1-n1024/math/host/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::_softmax_backward_data",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b1-n1024/efficient/host/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_backward",
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_scaled_dot_product_efficient_attention_backward",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b16-n1024/math/resident/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b16-n1024/efficient/resident/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b16-n1024/math/host/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b16-n1024/efficient/host/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b16-n1024/math/resident/backward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::_softmax_backward_data",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b16-n1024/efficient/resident/backward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_backward",
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_scaled_dot_product_efficient_attention_backward",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b16-n1024/math/resident/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::_softmax_backward_data",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b16-n1024/efficient/resident/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_backward",
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_scaled_dot_product_efficient_attention_backward",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b16-n1024/math/host/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::_softmax_backward_data",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b16-n1024/efficient/host/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_backward",
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_scaled_dot_product_efficient_attention_backward",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b1-n2048/math/resident/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b1-n2048/efficient/resident/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b1-n2048/math/host/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b1-n2048/efficient/host/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b1-n2048/math/resident/backward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::_softmax_backward_data",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b1-n2048/efficient/resident/backward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_backward",
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_scaled_dot_product_efficient_attention_backward",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b1-n2048/math/resident/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::_softmax_backward_data",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b1-n2048/efficient/resident/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_backward",
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_scaled_dot_product_efficient_attention_backward",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b1-n2048/math/host/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::_softmax_backward_data",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b1-n2048/efficient/host/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_backward",
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_scaled_dot_product_efficient_attention_backward",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b128-n39/math/resident/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b128-n39/efficient/resident/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b128-n39/math/host/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b128-n39/efficient/host/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b128-n39/math/resident/backward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::_softmax_backward_data",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b128-n39/efficient/resident/backward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_backward",
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_scaled_dot_product_efficient_attention_backward",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b128-n39/math/resident/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::_softmax_backward_data",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b128-n39/efficient/resident/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_backward",
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_scaled_dot_product_efficient_attention_backward",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b128-n39/math/host/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::_softmax_backward_data",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b128-n39/efficient/host/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_backward",
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_scaled_dot_product_efficient_attention_backward",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b32-n2048/math/resident/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b32-n2048/efficient/resident/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b32-n2048/math/host/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b32-n2048/efficient/host/forward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b32-n2048/math/resident/backward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::_softmax_backward_data",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b32-n2048/efficient/resident/backward": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_backward",
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_scaled_dot_product_efficient_attention_backward",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b32-n2048/math/resident/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::_softmax_backward_data",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b32-n2048/efficient/resident/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_backward",
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_scaled_dot_product_efficient_attention_backward",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "b32-n2048/math/host/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": true,
+      "efficient": false,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_safe_softmax",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_softmax",
+      "aten::_softmax_backward_data",
+      "aten::scaled_dot_product_attention",
+      "aten::softmax"
+    ]
+  },
+  "b32-n2048/efficient/host/training": {
+    "status": "passed",
+    "enabled_backends": {
+      "math": false,
+      "efficient": true,
+      "flash": false,
+      "cudnn": false
+    },
+    "operators": [
+      "aten::_efficient_attention_backward",
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_scaled_dot_product_efficient_attention_backward",
+      "aten::scaled_dot_product_attention"
+    ]
+  }
+}
